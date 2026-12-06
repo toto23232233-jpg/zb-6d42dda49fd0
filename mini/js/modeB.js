@@ -1,0 +1,64 @@
+'use strict';
+// ===== B｜搶丹擂台 =====
+const POT=14;let B=null;const RO_B=id=>/(麻黃|附子)/.test(FORM[id].need.join())?'<span class="ro">只讀標・不選品</span>':'';
+function bFamilies(){return D.B_FAM.filter(f=>f.formulas.every(x=>FORM[x]))}
+function bList(){show('blist');setChar('walk');const p=$('blistBody');p.innerHTML='';
+ bFamilies().forEach((F,i)=>{const s=SAVE.stars['B'+F.id]||0;const d=document.createElement('div');d.className='lv';
+  d.innerHTML=`<div class="no">${i+1}</div><div class="tx"><div class="tt">${F.name}${F.readOnly?'<span class="tag">只讀標</span>':''}</div><div class="ss">${F.formulas.map(x=>FORM[x].n).join(' vs ')}${F.week?'｜'+F.week:''}</div></div><div class="stars">${'★'.repeat(s)}<span style="color:#cdbd9c">${'★'.repeat(3-s)}</span></div>`;
+  d.onclick=()=>{sfx('sfx_pick');bStart(i)};p.appendChild(d)})}
+const bSet=id=>new Set(FORM[id].need.map(norm));
+function bCands(){const rev=B.revealed.map(norm);return B.F.formulas.filter(id=>{const s=bSet(id);if(!rev.every(h=>s.has(h)))return false;return B.allIn?s.size===new Set(rev).size:true})}
+function bStart(i){clearTimers();const F=bFamilies()[i];
+ B={i,F,meWins:0,bossWins:0,hearts:3,streak:0,score:0,round:0,early:0,over:false,log:[]};
+ show('bplay');showChar(true);setChar('think');$('bFam').textContent=F.name;bRound();SAVE.plays.B++;persist()}
+function bHud(){$('bScore').textContent=B.score;$('bMe').textContent='你 '+'●'.repeat(B.meWins)+'○'.repeat(3-B.meWins)+'　'+'♥'.repeat(B.hearts)+'♡'.repeat(3-B.hearts);$('bBoss').textContent='關主 '+'●'.repeat(B.bossWins)+'○'.repeat(3-B.bossWins);$('bStreak').textContent='連勝 ×'+B.streak}
+function bRound(){B.round++;B.target=pick(B.F.formulas);B.order=shuffle(FORM[B.target].need);B.revealed=[];B.allIn=false;B.idAt=null;B.locked=false;B.rivalAt=null;
+ const pot=$('bPot');pot.innerHTML='';for(let k=0;k<POT;k++){const d=document.createElement('div');d.className='pslot';d.id='ps'+k;pot.appendChild(d)}
+ const ch=$('bChoices');ch.innerHTML='';shuffle(B.F.formulas).forEach(id=>{const b=document.createElement('button');b.className='btn';b.textContent=FORM[id].n;b.onclick=()=>bPress(id,b);ch.appendChild(b)});
+ $('bBell').textContent='';$('bExplain').innerHTML='';let ro=$('bRO');if(!ro){ro=document.createElement('div');ro.id='bRO';ro.className='robar';$('bPot').before(ro)}ro.textContent=B.F.readOnly?'⚠ 這座擂台有含麻黃／附子類的方：只讀標、不選品。':'';ro.style.display=B.F.readOnly?'':'none';$('bNext').classList.add('hidden');
+ bMsg(`第 ${B.round} 局：藥一味一味落進爐。看到能分家的那一味再按！太早按，猜中也只算 10 分。`);bHud();
+ B.speed=Math.max(900,1400-B.round*60);B.tick=every(bDrop,B.speed);later(bDrop,600)}
+function bMsg(t){$('bMsg').textContent=t}
+function bDrop(){if(!B||B.over||B.locked)return;
+ if(B.revealed.length>=B.order.length){if(!B.allIn){B.allIn=true;$('bBell').textContent='🔔 全味已入：爐裡就這些，沒有再加了';sfx('sfx_bell');checkId()}return}
+ const h=B.order[B.revealed.length];B.revealed.push(h);const e=$('ps'+(B.revealed.length-1));e.textContent=h;e.classList.add('on');sfx('sfx_drop');checkId()}
+function checkId(){if(B.idAt!==null)return;if(bCands().length===1){B.idAt=B.revealed.length;
+ const delay=900+Math.random()*1500;B.rivalAt=later(()=>{if(!B.locked)bRivalWins()},delay)}}
+function bPress(id,btn){if(!B||B.over||B.locked)return;const cands=bCands();
+ if(cands.length>1){ // 太早
+  if(id===B.target){B.early++;SAVE.bStats.early++;B.score+=10;sfx('sfx_pick');floatTxt(...rel(btn),'+10 猜的','bad');bMsg('猜中了，但證據還不夠（還有其他兄弟方也說得通），只給 10 分，這局也不算你贏。關主：「猜的不算本事。」');bResolve(true,10,true)}
+  else{bWrong(btn,'還沒到能分家的味就亂按，而且按錯了。')}return}
+ if(id===B.target){const k=B.revealed.length;const pts=Math.round(100*(POT-k)/POT*Math.min(2,1+.1*B.streak));B.score+=pts;B.streak++;
+  sfx('sfx_combo',B.streak);sparks(...rel(btn),30,'#ffd36b');floatTxt(...rel(btn),'+'+pts,'good');shake(false);bResolve(true,pts,false)}
+ else bWrong(btn,'證據已經夠了，但按錯方。')}
+function bWrong(btn,why){B.hearts--;B.streak=0;sfx('sfx_boom');shake(true);smoke(...rel(btn));setChar('sad',true);banner('炸爐！');btn.disabled=true;bMsg(why+'爐壁少一格。');bHud();
+ if(B.hearts<=0){B.locked=true;clearTimers();bShowEvidence(false);return bMatchEnd(false,'爐壁三格都裂了。')}}
+function bRivalWins(){B.locked=true;B.streak=0;B.bossWins++;sfx('sfx_rival');shake(false);banner('關主搶先！');setChar('sad',true);bMsg('關主搶先按了。差味出現就要出手！');bAfter(false)}
+function bResolve(win,pts,early){B.locked=true;if(win&&!early){B.meWins++;banner(B.streak>=3?'連勝 ×'+B.streak+'！':'搶到了！');setChar('cheer',true);bMsg(`搶到了！+${pts} 分（${B.meWins}：${B.bossWins}）。看下面黃框，就是能分家的那一味。`)}/* r3 F9：勝局也更新訊息列 */else if(early){B.streak=0;banner('猜的不算數');setChar('think',true)}bAfter(true)}
+function bAfter(){clearTimers();document.querySelectorAll('#bChoices .btn').forEach(b=>b.disabled=true);SAVE.bStats.rounds++;bHud();bShowEvidence(true);
+ if(B.meWins>=3)return later(()=>bMatchEnd(true),900);if(B.bossWins>=3)return later(()=>bMatchEnd(false,'關主先拿三局。'),900);
+ $('bNext').classList.remove('hidden')}
+function bShowEvidence(){const t=B.target,others=B.F.formulas.filter(x=>x!==t),seen=B.revealed.length;
+ const keyH=FORM[t].need.filter(h=>others.some(o=>!bSet(o).has(norm(h))));
+ B.order.forEach((h,k)=>{const e=$('ps'+k);if(!e)return;e.textContent=h;e.classList.add('on');if(k>=seen)e.classList.add('late');if(keyH.includes(h))e.classList.add('key')});
+ const sub=others.filter(o=>[...bSet(o)].every(h=>bSet(t).has(h)));
+ const isBase=others.some(o=>[...bSet(t)].every(h=>bSet(o).has(h)));
+ let h=`<div class="card" style="margin:6px 0"><b>答案：${FORM[t].n}</b>${isBase?'<span class="tag blue">完整一首</span>':''}${RO_B(t)}<br>`;
+ h+=isBase?`${FORM[t].n}是完整的一首方（效能：${FORM[t].eff}），不是「還沒加完」的半成品；要等全味入爐、確認沒有別的味，才能判定。`:`能分家的味：<b>${keyH.join('、')||'（只差原字）'}</b>（黃框）。`;
+ h+='<div class="small" style="margin-top:4px">'+(seen<B.order.length?`你按的時候爐裡有 ${seen} 味；虛線格是揭曉後才補上的。<br>`:'')+B.F.formulas.map(id=>`${FORM[id].n}${RO_B(id)}：${FORM[id].need.join('、')}`).join('<br>')+'</div></div>';
+ $('bExplain').innerHTML=h}
+function bMatchEnd(win,why){B.over=true;clearTimers();show('bres');showChar(true);
+ const stars=!win?0:(B.hearts===3&&B.early===0?3:B.hearts>=2?2:1);
+ if(win){SAVE.bStats.win++;SAVE.stars['B'+B.F.id]=Math.max(SAVE.stars['B'+B.F.id]||0,stars)}persist();
+ post({type:'result',id:'B'+B.F.id,stars});
+ sfx(win?'sfx_win':'sfx_lose');setChar(win?'cheer':'sad',true);banner(win?'擂台勝！':'再來一場');
+ $('bresBody').innerHTML=`<h2>${win?'擂台勝！':'這場輸了'}　${B.F.name}</h2><div class="bigstars">${starsHtml()}</div>
+ <div class="stats"><div>分數<b>${B.score}</b></div><div>局數<b>${B.meWins}:${B.bossWins}</b></div><div>猜的<b>${B.early}</b></div><div>爐壁<b>${B.hearts}</b></div></div>
+ ${why?`<div class="explain bad">${why}</div>`:''}
+ <div class="card" style="margin:6px 0">${treeHtml(B.F.formulas)}</div>
+ ${B.F.note?`<div class="small">${B.F.note}</div>`:''}
+ <div class="small">★ 贏　★★ 爐壁剩 2 格以上　★★★ 爐壁全滿而且一次都沒有用猜的</div>
+ ${EMBED?'<div class="row" style="margin-top:10px"><button class="btn" id="bToC">接封籤櫃檯 ▶</button><button class="btn alt" id="bMap">回地圖</button></div>'
+ :'<div class="row" style="margin-top:10px"><button class="btn" id="bAgain">再打一場</button><button class="btn alt" id="bToC">到櫃檯封籤 ▶</button><button class="btn alt" id="bBack">選擂台</button></div>'}`;
+ animateStars(stars);
+ if(EMBED){$('bMap').onclick=toMap;$('bToC').onclick=()=>cStart({pool:B.F.formulas,n:1,from:'B',src:'B'+B.F.id,wk:B.F.week});return}$('bAgain').onclick=()=>bStart(B.i);$('bBack').onclick=()=>bList();$('bToC').onclick=()=>cStart({pool:B.F.formulas,n:1,from:'B'})}

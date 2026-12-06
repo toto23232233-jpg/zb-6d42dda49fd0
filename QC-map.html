@@ -1,0 +1,237 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>QC-map｜境界地圖</title><style>html,body{margin:0;padding:0;width:1024px;height:1536px;overflow:hidden;background:#f3e3c4}
+@font-face{font-family:'jf-openhuninn';src:url('fonts/jf-openhuninn-2.1.ttf') format('truetype');font-display:block}
+*{box-sizing:border-box}
+html,body,button,input{font-family:'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif}
+.scr{position:absolute;left:0;top:0;width:1024px;height:1536px;overflow:hidden;background:#f3e3c4;
+ font-family:'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;font-weight:400;font-synthesis:none;color:#3a2415;-webkit-font-smoothing:antialiased}
+.scr>img.base{position:absolute;left:0;top:0;width:1024px;display:block;user-select:none;-webkit-user-drag:none}
+.t{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8px;overflow:hidden;
+ text-align:center}
+.t.top{justify-content:flex-start}
+.t .ln{display:block;white-space:nowrap;line-height:1.3;font-weight:400}
+/* 文字輕壓印感：極淡的下緣亮線，讓字像刻在木牌上，不發光 */
+.t .ln{text-shadow:0 1px 0 rgba(255,248,232,.55)}
+.btn .ln{text-shadow:none}
+.btn{cursor:pointer;border-radius:40px}
+.btn:focus-visible{outline:3px solid #1f3f7a;outline-offset:3px}
+.btn.locked{cursor:not-allowed}
+/* 地圖 */
+.pav{cursor:pointer;border-radius:10px;transition:box-shadow .35s ease, background-color .35s ease}
+.badge{border-radius:18px;padding:0 10px;box-shadow:0 1px 0 rgba(58,36,21,.25), inset 0 1px 0 rgba(255,255,255,.35)}
+.badge-now{background:#7a2e12;border:2px solid #4a1a08}
+.badge-done{background:#efe0bf;border:2px solid #8a5a33}
+.badge .ln{text-shadow:none}
+.plate{background:linear-gradient(#fbf0da,#f4e2c0);border:3px solid #7a4a26;border-radius:12px;
+ box-shadow:inset 0 0 0 2px #f9ecd2, inset 0 0 0 3px rgba(122,74,38,.35), 0 2px 0 rgba(58,36,21,.18)}
+/* 路邊丹爐（選修小遊戲入口）：Q 版木刻小爐＋木牌。比藍色主按鈕小、不發光；小火＝暗紅微光不閃，旺火＝火焰閃動、偶爾冒煙（proto） */
+.furn,button.t.furn{z-index:5;cursor:pointer;border-radius:12px;background:linear-gradient(#f6e2bb,#e9cc98);border:3px solid #6b3d1c;
+ box-shadow:inset 0 0 0 2px #fbefd6,0 3px 0 rgba(58,36,21,.3);overflow:visible}
+.furn::after{content:'';position:absolute;left:-6px;right:-6px;top:-72px;bottom:-8px}
+.furn .ln{text-shadow:none}
+.furn-pot{position:absolute;width:92px;height:58px;pointer-events:none;z-index:5;transform:scale(1.3);transform-origin:50% 100%}
+.furn-pot i{position:absolute;display:block}
+.fp-bowl{left:10px;top:22px;width:72px;height:30px;border-radius:6px 6px 32px 32px;background:linear-gradient(#8a6440,#5a3a22 60%,#3e2614);border:3px solid #2e1c10}
+.fp-lip{left:4px;top:15px;width:84px;height:11px;border-radius:6px;background:#6b4626;border:3px solid #2e1c10;z-index:1}
+.fp-leg{top:48px;width:9px;height:10px;background:#3e2614;border-radius:0 0 4px 4px}
+.fp-leg.l{left:22px}.fp-leg.r{right:22px}
+.fp-fire{left:26px;top:2px;width:40px;height:20px;border-radius:50% 50% 30% 30%;background:radial-gradient(ellipse at 50% 80%,#a3402a 0,#6e2416 55%,rgba(110,36,22,0) 75%);opacity:.75}
+.fp-smoke{left:36px;top:-30px;width:20px;height:26px;border-radius:50%;background:rgba(240,232,220,.0)}
+.furn-pot.hot .fp-fire{left:22px;top:-12px;width:48px;height:32px;opacity:1;border-radius:50% 50% 35% 35%;
+ background:radial-gradient(ellipse at 50% 85%,#fff3c0 0,#ffc24a 30%,#e8602a 62%,rgba(200,60,30,0) 78%)}
+.fp-new{position:absolute;right:-18px;top:-14px;width:40px;height:40px;border-radius:8px;background:#b8432f;color:#fbecd0;font-size:24px;line-height:40px;text-align:center;
+ transform:rotate(8deg);box-shadow:0 2px 0 rgba(58,36,21,.35)}
+/* 丹方卡背面：常用時機面板（暖一點的紙色）＋「現代應用 ▸」 */
+.face.back .panel.usage{background:rgba(255,243,214,.85);border-color:#b0601c}
+.modern-btn,button.t.modern-btn{border-radius:35px;background:#2c4f86;border:3px solid #1b3359;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 3px 0 rgba(27,51,89,.45)}
+.modern-btn .ln{text-shadow:none}
+/* 每日一方 */
+.numcell .ln,.lgwrap{display:flex;align-items:center;gap:8px}
+.numcell .ln{display:flex;align-items:center;gap:8px}
+.numcell .mk{display:inline-flex;width:28px;height:28px}
+.shape-empty{display:inline-block;width:24px;height:24px;margin:2px;border:2px dashed #b49a7c;border-radius:50%}
+.rowtxt .ln{display:flex;align-items:baseline;gap:18px}
+.herb{font-weight:400;font-size:30px;color:#3a2415;letter-spacing:2px;min-width:72px}
+.herb.empty{color:#8a7560}
+.t .lg{display:inline-flex;align-items:center;gap:6px;margin:0 12px}
+.t .lg svg{flex:none}
+/* 闔書作答區：藥味區固定高度可捲動，效能列位置固定 */
+.sheet{position:absolute;background:#f9e5c4;border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:14px;
+ box-shadow:inset 0 0 0 1px rgba(122,74,38,.18)}
+.sheet-row{display:flex;align-items:flex-start;gap:14px}
+.sheet-row.herbs{height:228px}
+.sheet-row.eff{align-items:center}
+.sheet-lb{flex:none;width:80px;height:56px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fbecd0;
+ background:#7a4a26;border-radius:10px;letter-spacing:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;align-content:flex-start;flex:1;height:228px;overflow-y:auto;
+ padding:2px 2px 2px 2px;scrollbar-width:thin;scrollbar-color:#8a5a33 transparent;overscroll-behavior:contain}
+/* 只有內容真的超出（9 味以上）才加上下緣淡出；8 味以內全部看得到、不淡出 */
+.chips.over{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);
+ mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%)}
+.chip{display:inline-flex;align-items:center;gap:4px;height:50px;padding:0 3px 0 14px;border-radius:25px;background:#fdf6e6;
+ border:2px solid #1f3f7a;box-shadow:0 2px 0 rgba(31,63,122,.25)}
+.chip-t{font-size:28px;color:#1f3f7a;letter-spacing:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.chip-x{width:44px;height:44px;border-radius:50%;border:2px solid #8a7560;background:#efe2c8;color:#4a3f36;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;
+ padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+/* 交卷後整份作答鎖住：藏起刪除鈕 */
+#chips.locked .chip-x{display:none}
+#chips.locked .chip{padding-right:14px}
+.addcell{display:inline-flex;align-items:center;height:50px;padding:0 18px;border:2.5px dashed #8a5a33;border-radius:25px;color:#6b3d1c;
+ background:rgba(255,250,238,.6);cursor:pointer;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:2px;white-space:nowrap}
+.add-t{font-size:28px;letter-spacing:2px;white-space:nowrap}
+.add-form{display:inline-flex;align-items:center;gap:6px;height:50px;margin-left:4px;padding:0 2px 0 16px;border:2.5px solid #8a5a33;border-radius:25px;background:#fffaf0}
+#add-inp{width:150px;height:44px;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#1f3f7a;border:none;border-bottom:2px solid #8a5a33;background:transparent;outline:none}
+#add-ok,#add-close{height:44px;min-width:76px;padding:0 10px;border-radius:22px;border:2px solid #7a4a26;background:#f3d9a6;color:#3a2415;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;cursor:pointer}
+#add-close{background:#fbf0da}
+.effline{flex:1;min-width:0;height:56px;display:flex;align-items:center;padding:0 16px;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#1f3f7a;border:none;
+ border-bottom:2.5px solid #8a5a33;background:rgba(255,250,238,.55);border-radius:8px 8px 0 0;outline:none}
+.effline:focus{background:rgba(255,250,238,.9)}
+.effline.empty{color:#6b5a48}
+.effline::placeholder,.inp::placeholder,#add-inp::placeholder{color:#6b5a48;opacity:1}
+/* 闔書：常駐書頁、朱印「闔」、書脊、提示兩格補畫（static 與原型共用；這些就是最終樣子，動畫只負責進場） */
+.cb-page{position:absolute;left:100px;top:474px;width:904px;height:692px;border-radius:4px 10px 10px 4px;
+ background:radial-gradient(rgba(160,110,60,.05) 1px,transparent 1px) 0 0/5px 5px,linear-gradient(90deg,#efdcb9,#f9e7c8 6%,#fae8ca 94%,#f1dcb8);
+ box-shadow:0 0 0 2.5px #3a2415,inset 0 0 0 1.5px rgba(122,74,38,.45)}
+.cb-page::before{content:'';position:absolute;inset:26px 40px 26px 34px;border:2px solid rgba(122,74,38,.28);border-radius:6px;
+ box-shadow:inset 0 0 0 4px rgba(250,232,202,1),inset 0 0 0 5.5px rgba(122,74,38,.18)}
+.cb-page::after{content:'';position:absolute;left:-40px;top:686px;width:940px;height:58px;border-radius:0 0 14px 6px;
+ background:linear-gradient(#5a3418,#5a3418) 0 100%/100% 3px no-repeat,
+  linear-gradient(rgba(150,100,50,.22),rgba(150,100,50,0) 12px),
+  repeating-linear-gradient(180deg,#f8dcab 0 7px,#dcab77 7px 8.5px,#f9ddae 8.5px 13px);
+ box-shadow:0 0 0 2.5px #3a2415}
+.cb-seal{position:absolute;left:806px;top:1004px;width:120px;height:120px;border-radius:10px;background:#b8432f;
+ display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);opacity:.9;pointer-events:none;
+ box-shadow:inset 0 0 0 7px #b8432f,inset 0 0 0 10px #f6e3c4,inset 0 0 14px rgba(90,20,10,.35)}
+.cb-seal-t{font-size:84px;line-height:1;color:#f8e8cc;letter-spacing:0;margin-top:2px}
+.cb-spine{position:absolute;left:0;top:462px;width:170px;height:770px;z-index:16;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.cb-hint{border:3px solid #5a3418;border-radius:14px}
+.cb-hint-lb{background:#f1d9a8}
+.cb-hint-tx{background:#fbefd9}
+/* 原生按鈕：保留木牌外觀（底圖的木牌在下層），只清掉瀏覽器預設樣式 */
+[hidden]{display:none!important}
+button.t{margin:0;border:0;background:transparent;font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+button.t:focus-visible,.card:focus-visible,.qopt:focus-visible,.pbtn:focus-visible,.addcell:focus-visible,.chip-x:focus-visible,#add-ok:focus-visible,#add-close:focus-visible{outline:3px solid #1f3f7a;outline-offset:3px}
+.demo-tag{background:#7a2e12;border:2px solid #4a1a08;border-radius:12px;box-shadow:0 2px 0 rgba(58,36,21,.25)}
+.demo-tag .ln{text-shadow:none}
+.review-tag{background:#3f6b2a;border-color:#27461a}
+#s-closedbook.vopen .cb-seal{visibility:hidden}
+.cover{position:absolute;background:#fbe6c3;border-radius:6px;
+ background-image:radial-gradient(rgba(160,110,60,.05) 1px,transparent 1px);background-size:5px 5px}
+button.btn-sub,.btn-sub{background:linear-gradient(#fbf0da,#f1dcb4);border:2px solid #7a4a26;border-radius:26px;
+ box-shadow:inset 0 0 0 2px #fbf2df,0 2px 0 rgba(58,36,21,.2)}
+button.btn-sub{border:2px solid #7a4a26}
+.btn-sub .ln{text-shadow:none}
+/* 對證／換一題面板（紙面＋細木框，內距一致） */
+.vpanel{position:absolute;z-index:20;display:flex;flex-direction:column;gap:14px;padding:30px 40px;
+ background:linear-gradient(#fcf2de,#f6e4c3);border:4px solid #7a4a26;border-radius:22px;color:#3a2415;
+ box-shadow:inset 0 0 0 3px #fbf2df,inset 0 0 0 5px rgba(122,74,38,.35),inset 0 0 40px rgba(160,110,60,.12),0 6px 0 rgba(58,36,21,.25)}
+.vpanel[hidden],.vdim[hidden],.add-form[hidden]{display:none!important}
+.vdim{position:absolute;inset:0;z-index:19;background:rgba(47,36,28,.38)}
+.vp-title{font-size:40px;letter-spacing:6px;text-align:center;line-height:1.2}
+.vp-title.sm{font-size:36px}
+.vp-sub{font-size:24px;color:#6b3d1c;text-align:center;line-height:1.3;min-height:31px}
+.vp-lb2{font-size:24px;color:#6b3d1c;border-bottom:2px solid rgba(122,74,38,.35);padding-bottom:4px;line-height:1.3}
+.vtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.vtile{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;border:2px solid #8a5a33;border-radius:14px;background:#fffaf0}
+.vtile .vh{font-size:32px;letter-spacing:3px}
+/* 七味（保和丸）：桌面對證改四欄兩列，面板高度不變 */
+.vtiles.n7{grid-template-columns:repeat(4,1fr)}
+/* 丹方卡七味：第二列重畫的格子（樣式取自底圖格框：約 3px 深褐、圓角） */
+.slotbox{position:absolute;border:3px solid #4a2a10;border-radius:16px}
+/* 訂正第二步：七味的選項較長，允許兩行（只在「、」後斷行） */
+.qopt.long{height:auto;min-height:64px;white-space:normal;word-break:keep-all;line-height:1.3;padding:6px 12px;letter-spacing:1px}
+.vmk{display:inline-flex;width:28px;height:28px}
+.vmk:empty{border:2px dashed #b49a7c;border-radius:50%;width:24px;height:24px}
+.vp-eff{font-size:30px;line-height:1.35;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vp-lb{flex:none;font-size:24px;color:#fbecd0;background:#7a4a26;border-radius:10px;padding:4px 14px;letter-spacing:4px}
+.vp-src{font-size:22px;color:#5a3418;line-height:1.5}
+.vp-ans{font-size:28px;letter-spacing:1px;line-height:1.3}
+.vp-btns{margin-top:auto;display:flex;gap:20px;justify-content:center}
+.pbtn{min-width:220px;height:72px;padding:0 30px;border-radius:36px;font:30px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:4px;cursor:pointer}
+.pbtn.main{background:#2c4f86;color:#fbecd0;border:3px solid #1b3359;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 3px 0 rgba(27,51,89,.45)}
+.pbtn.sub{background:#fbf0da;color:#3a2415;border:3px solid #7a4a26;box-shadow:inset 0 0 0 2px #fbf2df,0 3px 0 rgba(58,36,21,.2)}
+.vlist{display:flex;flex-wrap:wrap;gap:8px 12px;max-height:252px;overflow-y:auto;align-content:flex-start;padding:2px}
+.vitem{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;font-size:25px;border:2px solid}
+.vitem.ok{color:#2f5520;border-color:#3f6b2a;background:#eef3df}
+.vitem.ng{color:#7a2e12;border-color:#7a2e12;background:#f9e6d8}
+.vitem.half{color:#6a4700;border-color:#7a5200;background:#fbf0cf}
+.vitem.miss{color:#5c544c;border-color:#8a7560;border-style:dashed;background:#f6ecd8}
+.vitem .vm{font-size:26px}
+.vp-q{font-size:32px;text-align:center;line-height:1.3}
+.qopts{display:flex;flex-direction:column;gap:14px;align-items:stretch;padding:0 60px}
+.qopt{height:64px;border-radius:16px;border:2px solid #7a4a26;background:#fffaf0;font:30px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#3a2415;letter-spacing:3px;cursor:pointer}
+.qopt.wrong{border-color:#7a2e12;background:#f9e6d8;color:#7a2e12}
+.qopt.right{border-color:#3f6b2a;background:#eef3df;color:#2f5520}
+.vp-note{font-size:24px;color:#6b3d1c;text-align:center;line-height:1.3}
+/* 甘草說明卡：紙質木框（同 .vpanel），貼在畫面下方，不蓋到已猜的列與提示 */
+.gcard{left:30px;width:964px;bottom:12px;padding:14px 34px 14px;gap:6px}
+.gc-title{font-size:34px;letter-spacing:4px;text-align:center;line-height:1.25;color:#3a2415}
+.gc-body{display:flex;flex-direction:column;gap:2px}
+.gc-p{margin:0;font-size:23px;line-height:1.4;color:#3a2415}
+.gcard .vp-btns{margin-top:4px}
+.gcard .pbtn{height:58px;min-width:200px}
+.gc-dim{z-index:19;background:rgba(47,36,28,.32)}
+/* 訂正三步 */
+.stp{cursor:pointer;border-radius:12px}
+.stp:disabled{cursor:default}
+.stp:not(:disabled):not(.done){background:#fff3d6;box-shadow:inset 0 0 0 3px #c98a2c}
+.stp-txt.on{cursor:pointer}
+.stp-txt.done{background:rgba(63,107,42,.12);border-radius:12px}
+.stp-num .ln{display:flex;align-items:center;justify-content:center}
+.stp-ok{display:none;width:40px;height:40px;border-radius:50%;background:#3f6b2a;color:#fbecd0;font-size:26px;line-height:40px;text-align:center;text-shadow:none}
+.stp-num.done .stp-n{display:none}
+.stp-num.done .stp-ok{display:inline-block}
+.btn.locked-blue{background:#65564a;border-radius:52px;box-shadow:inset 0 0 0 3px #4a3c30;cursor:not-allowed}
+#btn-redo.done{background:#2c4f86;border-radius:52px}
+.btn.unlocked{background:#f3e3c4;border-radius:44px;box-shadow:inset 0 0 0 3px #7a4a26}
+/* 第 3 輪：旁白兩行（palt＝標點半形）、回地圖小鈕、輪次小標、訂正兩顆按鈕 */
+.btn-back{border-radius:32px}
+.round-tag{background:#2c4f86;border-color:#1b3359}
+.fvar.review .round-tag{display:none}
+.fvar:not(.review) .review-tag{display:none}
+.pen-btncover{background-size:100% 100%;border-radius:0}
+.pen-b{border-radius:48px}
+.pen-b.pen-main{background:#2c4f86;border:3px solid #1b3359;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 3px 0 rgba(27,51,89,.45)}
+.pen-b.btn-sub .ln,.pen-b.pen-main .ln{text-shadow:none}
+.pbtn{white-space:nowrap}
+.vp-done{display:none;align-self:center;font-size:24px;line-height:1.3;color:#2f5520;background:#eef3df;border:2px solid #3f6b2a;border-radius:16px;padding:2px 20px;letter-spacing:2px}
+#daily-verify.done .vp-done{display:block}
+/* 訂正第一步：錯處清單＋方表 */
+.s1-cols{display:flex;gap:24px;flex:1;min-height:0}
+.s1-left{flex:1.55;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.s1-right{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.s1-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
+.e1row{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;border:2px solid #8a5a33;border-radius:14px;background:#fffaf0}
+.e1t{flex:1;min-width:0;font-size:25px;line-height:1.35}
+.e1ok{flex:none;height:56px;padding:0 16px;border-radius:28px;border:2px solid #1b3359;background:#2c4f86;color:#fbecd0;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;white-space:nowrap;cursor:pointer}
+.e1ok:disabled{background:#eef3df;color:#2f5520;border-color:#3f6b2a;cursor:default}
+.e1ok:focus-visible,#s1-done:focus-visible,#s3-ok:focus-visible{outline:3px solid #1f3f7a;outline-offset:3px}
+.s1-herbs{display:flex;flex-direction:column;gap:8px}
+.s1h{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:28px;letter-spacing:3px;border:2px solid #8a5a33;border-radius:12px;background:#fffaf0}
+.s1h.hl{background:#fbf0cf;border:3px solid #b8432f;color:#7a2e12}
+.s1h.hl.seen{border-color:#3f6b2a;background:#eef3df;color:#2f5520}
+.s1-eff{font-size:24px;line-height:1.4;padding:6px 10px;border-radius:10px;border:2px solid transparent}
+.s1-eff.hl{background:#fbf0cf;border-color:#b8432f}
+.s1-eff.hl.seen{background:#eef3df;border-color:#3f6b2a}
+.s1-src{font-size:22px;color:#5a3418;line-height:1.4}
+.pbtn:disabled{background:#d9cbb3;color:#4a3f36;border-color:#8a7560;box-shadow:none;cursor:not-allowed}
+/* 訂正第三步 */
+.s3-memo{font-size:30px;line-height:1.55}
+.s3-memo .note,.s3-key .note{display:block;font-size:22px;color:#5a3418}
+.s3-key{font-size:26px;line-height:1.55}
+</style></head><body><section class="scr" id="s-map" aria-label="境界地圖" style="height:1536px"><img class="base" src="base/QC-map.png" alt="" style="height:1536px"><div class="t " data-role="標題" style="left:129px;top:92px;width:422px;height:82px;" ><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:10px;">照本丹閣</span></div>
+<div class="t " data-role="畫面名" style="left:623px;top:88px;width:315px;height:53px;" ><span class="ln " style="font-size:32px;color:#6b3d1c;letter-spacing:6px;">境界地圖</span></div>
+<div class="t " id="map-week" data-role="週次牌" style="left:627px;top:171px;width:175px;height:37px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">築基・第七週</span></div>
+<button class="t pav pav-lock" data-role="亭牌6 出關" style="left:399px;top:311px;width:207px;height:62px;" type="button" data-pav="出關" data-state="lock" data-f="" aria-label="出關亭：補精氣神・終章，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">出關</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">補精氣神・終章</span></button>
+<button class="t pav pav-lock" data-role="亭牌5 問心" style="left:132px;top:483px;width:203px;height:63px;" type="button" data-pav="問心" data-state="lock" data-f="" aria-label="問心亭：腦神經，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">問心</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">腦神經</span></button>
+<button class="t pav pav-lock" data-role="亭牌4 照鑑" style="left:668px;top:552px;width:208px;height:64px;" type="button" data-pav="照鑑" data-state="lock" data-f="" aria-label="照鑑亭：皮膚・肝火・補腎，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">照鑑</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">皮膚・肝火・補腎</span></button>
+<button class="t pav pav-lock" data-role="亭牌3 結方" style="left:148px;top:697px;width:207px;height:63px;" type="button" data-pav="結方" data-state="lock" data-f="" aria-label="結方亭：痰飲・失眠，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">結方</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">痰飲・失眠</span></button>
+<button class="t pav pav-now" data-role="亭牌2 築基（目前）" style="left:669px;top:786px;width:205px;height:63px;" type="button" data-pav="築基" data-state="now" data-f="round" aria-label="築基亭：脾胃・酸痛，目前所在"><span class="ln " style="font-size:30px;color:#7a2e12;letter-spacing:4px;line-height:1.1;">築基</span><span class="ln " style="font-size:22px;color:#7a2e12;letter-spacing:0px;line-height:1.1;">脾胃・酸痛</span></button>
+<button class="t pav pav-done" data-role="亭牌1 煉氣" style="left:135px;top:913px;width:209px;height:63px;" type="button" data-pav="煉氣" data-state="done" data-f="sijunzi" aria-label="煉氣亭：序章・感冒，已過"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">煉氣</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">序章・感冒</span></button>
+<div class="t badge badge-now" id="map-here" data-role="築基 狀態小牌" style="left:898px;top:800px;width:116px;height:38px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:2px;">你在這</span></div>
+<div class="t badge badge-done" id="map-lq-badge" data-role="煉氣 狀態小牌" style="left:368px;top:928px;width:116px;height:38px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:2px;">已過</span></div>
+<div class="furn-pot cold" id="furn-lq-pot" aria-hidden="true" style="left:590px;top:958px"><i class="fp-smoke"></i><i class="fp-fire"></i><i class="fp-lip"></i><i class="fp-bowl"></i><i class="fp-leg l"></i><i class="fp-leg r"></i><span class="fp-new" hidden>新</span></div><button class="t furn" id="furn-lq" data-role="丹爐 煉氣" style="left:552px;top:1012px;width:168px;height:74px;padding:0 2px;" type="button" data-furn="lq" aria-label="煉氣丹爐・選修小遊戲（不玩也能過關）"><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:0px;line-height:1.12;">煉氣丹爐</span><span class="ln furn-st" style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.12;">★ 0／9</span></button>
+<div class="furn-pot cold" id="furn-zj-pot" aria-hidden="true" style="left:504px;top:748px"><i class="fp-smoke"></i><i class="fp-fire"></i><i class="fp-lip"></i><i class="fp-bowl"></i><i class="fp-leg l"></i><i class="fp-leg r"></i><span class="fp-new" hidden>新</span></div><button class="t furn" id="furn-zj" data-role="丹爐 築基" style="left:466px;top:802px;width:168px;height:74px;padding:0 2px;" type="button" data-furn="zj" aria-label="築基丹爐・選修小遊戲（不玩也能過關）"><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:0px;line-height:1.12;">築基丹爐</span><span class="ln furn-st" style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.12;">★ 0／15</span></button>
+<div class="t plate" data-role="虛線側閣" style="left:758px;top:330px;width:184px;height:68px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.18;">秤量閣・選修</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.18;">第三十二週開放</span></div>
+<div class="t narr" data-role="人物旁白" style="left:113px;top:1235px;width:513px;height:90px;padding:0 4px;" ><span class="ln narr1" style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.35;">第七週進脾胃章，今天讀平胃散。</span><span class="ln narr2" style="font-size:22px;color:#3a2415;letter-spacing:-1.3px;line-height:1.35;">先讀丹方卡，再闔書默寫；每日一方留到課後選做。</span></div>
+<button class="t btn" id="btn-today" data-role="藍色主按鈕" style="left:91px;top:1366px;width:320px;height:76px;" type="button" ><span class="ln " style="font-size:30px;color:#fbecd0;letter-spacing:4px;line-height:1.1;">進今日關卡</span><span class="ln today-sub" style="font-size:22px;color:#fbecd0;letter-spacing:1px;line-height:1.1;">平胃散・第 1 輪</span></button>
+<button class="t btn" id="btn-daily" data-role="米色次按鈕" style="left:433px;top:1370px;width:212px;height:68px;" type="button" ><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:4px;line-height:1.1;">每日一方</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:2px;line-height:1.1;">課後選做</span></button></section></body></html>

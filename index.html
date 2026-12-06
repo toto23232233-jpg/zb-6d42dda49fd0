@@ -1,0 +1,2102 @@
+<!doctype html><html lang="zh-Hant-TW"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>照本丹閣｜可點原型（第 5 輪）</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2210%22 fill=%22%23b8432f%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%2244%22 height=%2244%22 rx=%226%22 fill=%22none%22 stroke=%22%23f8e8cc%22 stroke-width=%223%22/%3E%3C/svg%3E"><style>
+@font-face{font-family:'jf-openhuninn';src:url('fonts/jf-openhuninn-2.1.ttf') format('truetype');font-display:block}
+*{box-sizing:border-box}
+html,body,button,input{font-family:'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif}
+.scr{position:absolute;left:0;top:0;width:1024px;height:1536px;overflow:hidden;background:#f3e3c4;
+ font-family:'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;font-weight:400;font-synthesis:none;color:#3a2415;-webkit-font-smoothing:antialiased}
+.scr>img.base{position:absolute;left:0;top:0;width:1024px;display:block;user-select:none;-webkit-user-drag:none}
+.t{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8px;overflow:hidden;
+ text-align:center}
+.t.top{justify-content:flex-start}
+.t .ln{display:block;white-space:nowrap;line-height:1.3;font-weight:400}
+/* 文字輕壓印感：極淡的下緣亮線，讓字像刻在木牌上，不發光 */
+.t .ln{text-shadow:0 1px 0 rgba(255,248,232,.55)}
+.btn .ln{text-shadow:none}
+.btn{cursor:pointer;border-radius:40px}
+.btn:focus-visible{outline:3px solid #1f3f7a;outline-offset:3px}
+.btn.locked{cursor:not-allowed}
+/* 地圖 */
+.pav{cursor:pointer;border-radius:10px;transition:box-shadow .35s ease, background-color .35s ease}
+.badge{border-radius:18px;padding:0 10px;box-shadow:0 1px 0 rgba(58,36,21,.25), inset 0 1px 0 rgba(255,255,255,.35)}
+.badge-now{background:#7a2e12;border:2px solid #4a1a08}
+.badge-done{background:#efe0bf;border:2px solid #8a5a33}
+.badge .ln{text-shadow:none}
+.plate{background:linear-gradient(#fbf0da,#f4e2c0);border:3px solid #7a4a26;border-radius:12px;
+ box-shadow:inset 0 0 0 2px #f9ecd2, inset 0 0 0 3px rgba(122,74,38,.35), 0 2px 0 rgba(58,36,21,.18)}
+/* 路邊丹爐（選修小遊戲入口）：Q 版木刻小爐＋木牌。比藍色主按鈕小、不發光；小火＝暗紅微光不閃，旺火＝火焰閃動、偶爾冒煙（proto） */
+.furn,button.t.furn{z-index:5;cursor:pointer;border-radius:12px;background:linear-gradient(#f6e2bb,#e9cc98);border:3px solid #6b3d1c;
+ box-shadow:inset 0 0 0 2px #fbefd6,0 3px 0 rgba(58,36,21,.3);overflow:visible}
+.furn::after{content:'';position:absolute;left:-6px;right:-6px;top:-72px;bottom:-8px}
+.furn .ln{text-shadow:none}
+.furn-pot{position:absolute;width:92px;height:58px;pointer-events:none;z-index:5;transform:scale(1.3);transform-origin:50% 100%}
+.furn-pot i{position:absolute;display:block}
+.fp-bowl{left:10px;top:22px;width:72px;height:30px;border-radius:6px 6px 32px 32px;background:linear-gradient(#8a6440,#5a3a22 60%,#3e2614);border:3px solid #2e1c10}
+.fp-lip{left:4px;top:15px;width:84px;height:11px;border-radius:6px;background:#6b4626;border:3px solid #2e1c10;z-index:1}
+.fp-leg{top:48px;width:9px;height:10px;background:#3e2614;border-radius:0 0 4px 4px}
+.fp-leg.l{left:22px}.fp-leg.r{right:22px}
+.fp-fire{left:26px;top:2px;width:40px;height:20px;border-radius:50% 50% 30% 30%;background:radial-gradient(ellipse at 50% 80%,#a3402a 0,#6e2416 55%,rgba(110,36,22,0) 75%);opacity:.75}
+.fp-smoke{left:36px;top:-30px;width:20px;height:26px;border-radius:50%;background:rgba(240,232,220,.0)}
+.furn-pot.hot .fp-fire{left:22px;top:-12px;width:48px;height:32px;opacity:1;border-radius:50% 50% 35% 35%;
+ background:radial-gradient(ellipse at 50% 85%,#fff3c0 0,#ffc24a 30%,#e8602a 62%,rgba(200,60,30,0) 78%)}
+.fp-new{position:absolute;right:-18px;top:-14px;width:40px;height:40px;border-radius:8px;background:#b8432f;color:#fbecd0;font-size:24px;line-height:40px;text-align:center;
+ transform:rotate(8deg);box-shadow:0 2px 0 rgba(58,36,21,.35)}
+/* 丹方卡背面：常用時機面板（暖一點的紙色）＋「現代應用 ▸」 */
+.face.back .panel.usage{background:rgba(255,243,214,.85);border-color:#b0601c}
+.modern-btn,button.t.modern-btn{border-radius:35px;background:#2c4f86;border:3px solid #1b3359;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 3px 0 rgba(27,51,89,.45)}
+.modern-btn .ln{text-shadow:none}
+/* 每日一方 */
+.numcell .ln,.lgwrap{display:flex;align-items:center;gap:8px}
+.numcell .ln{display:flex;align-items:center;gap:8px}
+.numcell .mk{display:inline-flex;width:28px;height:28px}
+.shape-empty{display:inline-block;width:24px;height:24px;margin:2px;border:2px dashed #b49a7c;border-radius:50%}
+.rowtxt .ln{display:flex;align-items:baseline;gap:18px}
+.herb{font-weight:400;font-size:30px;color:#3a2415;letter-spacing:2px;min-width:72px}
+.herb.empty{color:#8a7560}
+.t .lg{display:inline-flex;align-items:center;gap:6px;margin:0 12px}
+.t .lg svg{flex:none}
+/* 闔書作答區：藥味區固定高度可捲動，效能列位置固定 */
+.sheet{position:absolute;background:#f9e5c4;border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:14px;
+ box-shadow:inset 0 0 0 1px rgba(122,74,38,.18)}
+.sheet-row{display:flex;align-items:flex-start;gap:14px}
+.sheet-row.herbs{height:228px}
+.sheet-row.eff{align-items:center}
+.sheet-lb{flex:none;width:80px;height:56px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fbecd0;
+ background:#7a4a26;border-radius:10px;letter-spacing:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;align-content:flex-start;flex:1;height:228px;overflow-y:auto;
+ padding:2px 2px 2px 2px;scrollbar-width:thin;scrollbar-color:#8a5a33 transparent;overscroll-behavior:contain}
+/* 只有內容真的超出（9 味以上）才加上下緣淡出；8 味以內全部看得到、不淡出 */
+.chips.over{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);
+ mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%)}
+.chip{display:inline-flex;align-items:center;gap:4px;height:50px;padding:0 3px 0 14px;border-radius:25px;background:#fdf6e6;
+ border:2px solid #1f3f7a;box-shadow:0 2px 0 rgba(31,63,122,.25)}
+.chip-t{font-size:28px;color:#1f3f7a;letter-spacing:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.chip-x{width:44px;height:44px;border-radius:50%;border:2px solid #8a7560;background:#efe2c8;color:#4a3f36;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;
+ padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+/* 交卷後整份作答鎖住：藏起刪除鈕 */
+#chips.locked .chip-x{display:none}
+#chips.locked .chip{padding-right:14px}
+.addcell{display:inline-flex;align-items:center;height:50px;padding:0 18px;border:2.5px dashed #8a5a33;border-radius:25px;color:#6b3d1c;
+ background:rgba(255,250,238,.6);cursor:pointer;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:2px;white-space:nowrap}
+.add-t{font-size:28px;letter-spacing:2px;white-space:nowrap}
+.add-form{display:inline-flex;align-items:center;gap:6px;height:50px;margin-left:4px;padding:0 2px 0 16px;border:2.5px solid #8a5a33;border-radius:25px;background:#fffaf0}
+#add-inp{width:150px;height:44px;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#1f3f7a;border:none;border-bottom:2px solid #8a5a33;background:transparent;outline:none}
+#add-ok,#add-close{height:44px;min-width:76px;padding:0 10px;border-radius:22px;border:2px solid #7a4a26;background:#f3d9a6;color:#3a2415;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;cursor:pointer}
+#add-close{background:#fbf0da}
+.effline{flex:1;min-width:0;height:56px;display:flex;align-items:center;padding:0 16px;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#1f3f7a;border:none;
+ border-bottom:2.5px solid #8a5a33;background:rgba(255,250,238,.55);border-radius:8px 8px 0 0;outline:none}
+.effline:focus{background:rgba(255,250,238,.9)}
+.effline.empty{color:#6b5a48}
+.effline::placeholder,.inp::placeholder,#add-inp::placeholder{color:#6b5a48;opacity:1}
+/* 闔書：常駐書頁、朱印「闔」、書脊、提示兩格補畫（static 與原型共用；這些就是最終樣子，動畫只負責進場） */
+.cb-page{position:absolute;left:100px;top:474px;width:904px;height:692px;border-radius:4px 10px 10px 4px;
+ background:radial-gradient(rgba(160,110,60,.05) 1px,transparent 1px) 0 0/5px 5px,linear-gradient(90deg,#efdcb9,#f9e7c8 6%,#fae8ca 94%,#f1dcb8);
+ box-shadow:0 0 0 2.5px #3a2415,inset 0 0 0 1.5px rgba(122,74,38,.45)}
+.cb-page::before{content:'';position:absolute;inset:26px 40px 26px 34px;border:2px solid rgba(122,74,38,.28);border-radius:6px;
+ box-shadow:inset 0 0 0 4px rgba(250,232,202,1),inset 0 0 0 5.5px rgba(122,74,38,.18)}
+.cb-page::after{content:'';position:absolute;left:-40px;top:686px;width:940px;height:58px;border-radius:0 0 14px 6px;
+ background:linear-gradient(#5a3418,#5a3418) 0 100%/100% 3px no-repeat,
+  linear-gradient(rgba(150,100,50,.22),rgba(150,100,50,0) 12px),
+  repeating-linear-gradient(180deg,#f8dcab 0 7px,#dcab77 7px 8.5px,#f9ddae 8.5px 13px);
+ box-shadow:0 0 0 2.5px #3a2415}
+.cb-seal{position:absolute;left:806px;top:1004px;width:120px;height:120px;border-radius:10px;background:#b8432f;
+ display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);opacity:.9;pointer-events:none;
+ box-shadow:inset 0 0 0 7px #b8432f,inset 0 0 0 10px #f6e3c4,inset 0 0 14px rgba(90,20,10,.35)}
+.cb-seal-t{font-size:84px;line-height:1;color:#f8e8cc;letter-spacing:0;margin-top:2px}
+.cb-spine{position:absolute;left:0;top:462px;width:170px;height:770px;z-index:16;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.cb-hint{border:3px solid #5a3418;border-radius:14px}
+.cb-hint-lb{background:#f1d9a8}
+.cb-hint-tx{background:#fbefd9}
+/* 原生按鈕：保留木牌外觀（底圖的木牌在下層），只清掉瀏覽器預設樣式 */
+[hidden]{display:none!important}
+button.t{margin:0;border:0;background:transparent;font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+button.t:focus-visible,.card:focus-visible,.qopt:focus-visible,.pbtn:focus-visible,.addcell:focus-visible,.chip-x:focus-visible,#add-ok:focus-visible,#add-close:focus-visible{outline:3px solid #1f3f7a;outline-offset:3px}
+.demo-tag{background:#7a2e12;border:2px solid #4a1a08;border-radius:12px;box-shadow:0 2px 0 rgba(58,36,21,.25)}
+.demo-tag .ln{text-shadow:none}
+.review-tag{background:#3f6b2a;border-color:#27461a}
+#s-closedbook.vopen .cb-seal{visibility:hidden}
+.cover{position:absolute;background:#fbe6c3;border-radius:6px;
+ background-image:radial-gradient(rgba(160,110,60,.05) 1px,transparent 1px);background-size:5px 5px}
+button.btn-sub,.btn-sub{background:linear-gradient(#fbf0da,#f1dcb4);border:2px solid #7a4a26;border-radius:26px;
+ box-shadow:inset 0 0 0 2px #fbf2df,0 2px 0 rgba(58,36,21,.2)}
+button.btn-sub{border:2px solid #7a4a26}
+.btn-sub .ln{text-shadow:none}
+/* 對證／換一題面板（紙面＋細木框，內距一致） */
+.vpanel{position:absolute;z-index:20;display:flex;flex-direction:column;gap:14px;padding:30px 40px;
+ background:linear-gradient(#fcf2de,#f6e4c3);border:4px solid #7a4a26;border-radius:22px;color:#3a2415;
+ box-shadow:inset 0 0 0 3px #fbf2df,inset 0 0 0 5px rgba(122,74,38,.35),inset 0 0 40px rgba(160,110,60,.12),0 6px 0 rgba(58,36,21,.25)}
+.vpanel[hidden],.vdim[hidden],.add-form[hidden]{display:none!important}
+.vdim{position:absolute;inset:0;z-index:19;background:rgba(47,36,28,.38)}
+.vp-title{font-size:40px;letter-spacing:6px;text-align:center;line-height:1.2}
+.vp-title.sm{font-size:36px}
+.vp-sub{font-size:24px;color:#6b3d1c;text-align:center;line-height:1.3;min-height:31px}
+.vp-lb2{font-size:24px;color:#6b3d1c;border-bottom:2px solid rgba(122,74,38,.35);padding-bottom:4px;line-height:1.3}
+.vtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.vtile{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;border:2px solid #8a5a33;border-radius:14px;background:#fffaf0}
+.vtile .vh{font-size:32px;letter-spacing:3px}
+/* 七味（保和丸）：桌面對證改四欄兩列，面板高度不變 */
+.vtiles.n7{grid-template-columns:repeat(4,1fr)}
+/* 丹方卡七味：第二列重畫的格子（樣式取自底圖格框：約 3px 深褐、圓角） */
+.slotbox{position:absolute;border:3px solid #4a2a10;border-radius:16px}
+/* 訂正第二步：七味的選項較長，允許兩行（只在「、」後斷行） */
+.qopt.long{height:auto;min-height:64px;white-space:normal;word-break:keep-all;line-height:1.3;padding:6px 12px;letter-spacing:1px}
+.vmk{display:inline-flex;width:28px;height:28px}
+.vmk:empty{border:2px dashed #b49a7c;border-radius:50%;width:24px;height:24px}
+.vp-eff{font-size:30px;line-height:1.35;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vp-lb{flex:none;font-size:24px;color:#fbecd0;background:#7a4a26;border-radius:10px;padding:4px 14px;letter-spacing:4px}
+.vp-src{font-size:22px;color:#5a3418;line-height:1.5}
+.vp-ans{font-size:28px;letter-spacing:1px;line-height:1.3}
+.vp-btns{margin-top:auto;display:flex;gap:20px;justify-content:center}
+.pbtn{min-width:220px;height:72px;padding:0 30px;border-radius:36px;font:30px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:4px;cursor:pointer}
+.pbtn.main{background:#2c4f86;color:#fbecd0;border:3px solid #1b3359;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 3px 0 rgba(27,51,89,.45)}
+.pbtn.sub{background:#fbf0da;color:#3a2415;border:3px solid #7a4a26;box-shadow:inset 0 0 0 2px #fbf2df,0 3px 0 rgba(58,36,21,.2)}
+.vlist{display:flex;flex-wrap:wrap;gap:8px 12px;max-height:252px;overflow-y:auto;align-content:flex-start;padding:2px}
+.vitem{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;font-size:25px;border:2px solid}
+.vitem.ok{color:#2f5520;border-color:#3f6b2a;background:#eef3df}
+.vitem.ng{color:#7a2e12;border-color:#7a2e12;background:#f9e6d8}
+.vitem.half{color:#6a4700;border-color:#7a5200;background:#fbf0cf}
+.vitem.miss{color:#5c544c;border-color:#8a7560;border-style:dashed;background:#f6ecd8}
+.vitem .vm{font-size:26px}
+.vp-q{font-size:32px;text-align:center;line-height:1.3}
+.qopts{display:flex;flex-direction:column;gap:14px;align-items:stretch;padding:0 60px}
+.qopt{height:64px;border-radius:16px;border:2px solid #7a4a26;background:#fffaf0;font:30px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#3a2415;letter-spacing:3px;cursor:pointer}
+.qopt.wrong{border-color:#7a2e12;background:#f9e6d8;color:#7a2e12}
+.qopt.right{border-color:#3f6b2a;background:#eef3df;color:#2f5520}
+.vp-note{font-size:24px;color:#6b3d1c;text-align:center;line-height:1.3}
+/* 甘草說明卡：紙質木框（同 .vpanel），貼在畫面下方，不蓋到已猜的列與提示 */
+.gcard{left:30px;width:964px;bottom:12px;padding:14px 34px 14px;gap:6px}
+.gc-title{font-size:34px;letter-spacing:4px;text-align:center;line-height:1.25;color:#3a2415}
+.gc-body{display:flex;flex-direction:column;gap:2px}
+.gc-p{margin:0;font-size:23px;line-height:1.4;color:#3a2415}
+.gcard .vp-btns{margin-top:4px}
+.gcard .pbtn{height:58px;min-width:200px}
+.gc-dim{z-index:19;background:rgba(47,36,28,.32)}
+/* 訂正三步 */
+.stp{cursor:pointer;border-radius:12px}
+.stp:disabled{cursor:default}
+.stp:not(:disabled):not(.done){background:#fff3d6;box-shadow:inset 0 0 0 3px #c98a2c}
+.stp-txt.on{cursor:pointer}
+.stp-txt.done{background:rgba(63,107,42,.12);border-radius:12px}
+.stp-num .ln{display:flex;align-items:center;justify-content:center}
+.stp-ok{display:none;width:40px;height:40px;border-radius:50%;background:#3f6b2a;color:#fbecd0;font-size:26px;line-height:40px;text-align:center;text-shadow:none}
+.stp-num.done .stp-n{display:none}
+.stp-num.done .stp-ok{display:inline-block}
+.btn.locked-blue{background:#65564a;border-radius:52px;box-shadow:inset 0 0 0 3px #4a3c30;cursor:not-allowed}
+#btn-redo.done{background:#2c4f86;border-radius:52px}
+.btn.unlocked{background:#f3e3c4;border-radius:44px;box-shadow:inset 0 0 0 3px #7a4a26}
+/* 第 3 輪：旁白兩行（palt＝標點半形）、回地圖小鈕、輪次小標、訂正兩顆按鈕 */
+.btn-back{border-radius:32px}
+.round-tag{background:#2c4f86;border-color:#1b3359}
+.fvar.review .round-tag{display:none}
+.fvar:not(.review) .review-tag{display:none}
+.pen-btncover{background-size:100% 100%;border-radius:0}
+.pen-b{border-radius:48px}
+.pen-b.pen-main{background:#2c4f86;border:3px solid #1b3359;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 3px 0 rgba(27,51,89,.45)}
+.pen-b.btn-sub .ln,.pen-b.pen-main .ln{text-shadow:none}
+.pbtn{white-space:nowrap}
+.vp-done{display:none;align-self:center;font-size:24px;line-height:1.3;color:#2f5520;background:#eef3df;border:2px solid #3f6b2a;border-radius:16px;padding:2px 20px;letter-spacing:2px}
+#daily-verify.done .vp-done{display:block}
+/* 訂正第一步：錯處清單＋方表 */
+.s1-cols{display:flex;gap:24px;flex:1;min-height:0}
+.s1-left{flex:1.55;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.s1-right{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.s1-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
+.e1row{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;border:2px solid #8a5a33;border-radius:14px;background:#fffaf0}
+.e1t{flex:1;min-width:0;font-size:25px;line-height:1.35}
+.e1ok{flex:none;height:56px;padding:0 16px;border-radius:28px;border:2px solid #1b3359;background:#2c4f86;color:#fbecd0;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;white-space:nowrap;cursor:pointer}
+.e1ok:disabled{background:#eef3df;color:#2f5520;border-color:#3f6b2a;cursor:default}
+.e1ok:focus-visible,#s1-done:focus-visible,#s3-ok:focus-visible{outline:3px solid #1f3f7a;outline-offset:3px}
+.s1-herbs{display:flex;flex-direction:column;gap:8px}
+.s1h{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:28px;letter-spacing:3px;border:2px solid #8a5a33;border-radius:12px;background:#fffaf0}
+.s1h.hl{background:#fbf0cf;border:3px solid #b8432f;color:#7a2e12}
+.s1h.hl.seen{border-color:#3f6b2a;background:#eef3df;color:#2f5520}
+.s1-eff{font-size:24px;line-height:1.4;padding:6px 10px;border-radius:10px;border:2px solid transparent}
+.s1-eff.hl{background:#fbf0cf;border-color:#b8432f}
+.s1-eff.hl.seen{background:#eef3df;border-color:#3f6b2a}
+.s1-src{font-size:22px;color:#5a3418;line-height:1.4}
+.pbtn:disabled{background:#d9cbb3;color:#4a3f36;border-color:#8a7560;box-shadow:none;cursor:not-allowed}
+/* 訂正第三步 */
+.s3-memo{font-size:30px;line-height:1.55}
+.s3-memo .note,.s3-key .note{display:block;font-size:22px;color:#5a3418}
+.s3-key{font-size:26px;line-height:1.55}
+
+html,body{margin:0;height:100%;overflow:hidden;
+ background:#2f241c radial-gradient(ellipse at 50% 45%,#5a4230 0%,#3e2d20 55%,#2a1f17 100%) fixed}
+/* 兩側／上下留白：深木色漸層＋淡紙紋，和畫面木框同色系（取代純深色邊） */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.5;
+ background:radial-gradient(rgba(255,236,200,.05) 1px,transparent 1px) 0 0/6px 6px}
+#wrap{position:fixed;left:0;top:0;transform-origin:0 0}
+#stage{position:relative;width:1024px;height:1536px;overflow:hidden;background:#f3e3c4;perspective:2400px}
+.scr{visibility:hidden}
+.scr.on{visibility:visible}
+/* 頁面轉場 */
+.scr.in-right{animation:inR calc(var(--k)*560ms) cubic-bezier(.2,.7,.2,1) both}
+.scr.out-left{animation:outL calc(var(--k)*560ms) cubic-bezier(.4,0,.6,1) both;visibility:visible}
+.scr.in-left{animation:inL calc(var(--k)*560ms) cubic-bezier(.2,.7,.2,1) both}
+.scr.out-right{animation:outR calc(var(--k)*560ms) cubic-bezier(.4,0,.6,1) both;visibility:visible}
+.scr.flip-in{transform-origin:0 50%;animation:flipIn calc(var(--k)*700ms) cubic-bezier(.2,.7,.2,1) both}
+.scr.flip-out{animation:dimOut calc(var(--k)*700ms) ease both;visibility:visible}
+@keyframes inR{from{transform:translateX(100%)}to{transform:none}}
+@keyframes outL{from{transform:none;filter:none}to{transform:translateX(-28%);filter:brightness(.82)}}
+@keyframes inL{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes outR{from{transform:none}to{transform:translateX(28%);filter:brightness(.82)}}
+@keyframes flipIn{from{transform:rotateY(80deg);filter:brightness(.8)}to{transform:none;filter:none}}
+@keyframes dimOut{from{filter:none}to{filter:brightness(.7)}}
+/* 地圖：雲霧前後層視差、亭牌選中、人物待機 */
+/* 霧圖左右無縫、週期 2048px：圖層寬 3072，位移一整個週期（-2048px）再接回，迴圈不跳；速度與先前相同（1024px／45s、／80s） */
+.mist{position:absolute;left:0;width:3072px;height:768px;pointer-events:none;background-repeat:repeat-x;background-size:2048px 768px}
+.mist.m1{top:240px;background-image:url(art/mist-1.png);opacity:.42;animation:drift calc(var(--k)*90s) linear infinite}
+.mist.m2{top:80px;background-image:url(art/mist-2.png);opacity:.30;animation:drift calc(var(--k)*160s) linear infinite reverse}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-2048px)}}
+.patch{position:absolute}
+.char{position:absolute;pointer-events:none}
+/* 待機改成以腳底為軸的輕微呼吸（不再整個上下浮動），腳不離地；四張姿勢同畫布同腳底線，換圖不跳位 */
+.char img{width:100%;height:100%;display:block;transform-origin:50% 99%;animation:bob calc(var(--k)*2.6s) ease-in-out infinite}
+@keyframes bob{0%,100%{transform:none}50%{transform:scaleY(1.012)}}
+/* 訂正屏頭像：底圖圓框內換成 char-sad（圓形裁切；底色取自原頭像底） */
+.pen-por{position:absolute;left:261px;top:242px;width:314px;height:314px;border-radius:50%;overflow:hidden;pointer-events:none;
+  background:radial-gradient(circle at 50% 40%,#8593a6 0%,#6f7f95 70%,#64748a 100%)}
+.pen-por img{position:absolute;left:-2px;top:-6px;width:324px;height:596px}
+.pav:hover{background-color:rgba(255,236,190,.35)}
+.pav.sel{background-color:rgba(255,232,170,.55);box-shadow:0 0 0 3px #c98a2c,0 0 18px 4px rgba(240,190,90,.55);animation:pavPulse calc(var(--k)*900ms) ease-in-out 1}
+@keyframes pavPulse{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+/* 丹方卡翻面 */
+#s-formula{perspective:2400px}
+.card-slot{position:absolute;border-radius:30px;background:#5b4a3c;opacity:.35}
+.card{position:absolute;transform-style:preserve-3d;transition:transform calc(var(--k)*800ms) cubic-bezier(.3,.7,.2,1);cursor:pointer}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:30px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.front{background:url(base/QC-formula.png) no-repeat;background-size:1024px 1536px}
+.face .shift{position:absolute;width:1024px;height:1536px}
+.face.back{transform:rotateY(180deg);background:linear-gradient(#fbf0da,#f3e0bd);border:6px solid #7a4a26;
+ box-shadow:inset 0 0 0 4px #f9ecd2,inset 0 0 0 6px rgba(122,74,38,.4),inset 0 0 60px rgba(160,110,60,.18)}
+.face.back .panel{position:absolute;border-radius:18px;background:rgba(255,250,238,.7);border:2px solid #8a5a33;box-shadow:inset 0 0 0 4px rgba(249,236,210,.9)}
+.flip-hint{background:#7a4a26;border-radius:22px;box-shadow:0 2px 0 rgba(58,36,21,.3)}
+.flip-hint .ln{text-shadow:none}
+/* 丹方卡（平胃散＝今日／四君子湯＝已過複習卡）：只顯示目前那一張 */
+.fvar{display:none}
+.fvar.on{display:block}
+/* 每日一方：逐列揭曉 */
+.inp{position:absolute;border:none;background:transparent;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#1f3f7a;padding:0 12px;outline:none}
+.pend .mk,.pend .fb{opacity:0}
+.rv .mk{animation:pop calc(var(--k)*520ms) cubic-bezier(.3,1.6,.5,1) both}
+.rv .fb{animation:fadeUp calc(var(--k)*420ms) ease both}
+.rv.numcell,.rv.rowtxt{animation:rowFlash calc(var(--k)*700ms) ease both}
+@keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.35);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rowFlash{0%{background:rgba(255,226,160,0)}30%{background:rgba(255,226,160,.6)}100%{background:rgba(255,226,160,0)}}
+/* 闔書進場：翻開空白頁後蓋印（負責人 2026-12-05 14:40 定案；分鏡 ref/闔書定案分鏡-牛頭.md）。全長 2.3s，從 onEnter 起算（前 0.44s 等換頁滑入）：
+   0.44–1.20 藍封面繞左書脊 0°→−88° 後 visibility:hidden；1.20–1.40 停在空白米色頁；1.40–1.62 落印；1.62–1.80 停看印；
+   1.80–2.20 作答欄淡入；2.30 拿掉 .run。米色頁 .cb-page、印 .cb-seal、書脊 .cb-spine 常駐，不在 bookfx 內，從不淡出。 */
+.bookfx{position:absolute;inset:0;pointer-events:none;display:none;z-index:15;perspective:2200px;perspective-origin:560px 820px;
+ clip-path:inset(474px 20px 370px 0)}
+.bookfx.run{display:block}
+.bk-shade{position:absolute;left:100px;top:474px;width:904px;height:692px;opacity:0;border-radius:4px 10px 10px 4px;
+ background:linear-gradient(90deg,rgba(40,28,18,.42),rgba(40,28,18,.18) 45%,rgba(40,28,18,0) 85%);
+ animation:bkShade calc(var(--k)*2300ms) linear both}
+@keyframes bkShade{0%,23.9%{opacity:0}40%{opacity:.45}54.3%,100%{opacity:0}}
+.bk-cover{position:absolute;left:100px;top:474px;width:904px;height:692px;transform-origin:0 50%;transform-style:preserve-3d;
+ animation:bkOpen calc(var(--k)*2300ms) both}
+@keyframes bkOpen{0%,19.13%{transform:rotateY(0deg);visibility:visible;animation-timing-function:cubic-bezier(.45,.05,.35,1)}
+ 52.17%{transform:rotateY(-88deg);visibility:visible}52.2%,100%{transform:rotateY(-88deg);visibility:hidden}}
+.cv{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px 10px 10px 4px}
+.cv-front{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,rgba(0,0,0,.03) 2px 4px),linear-gradient(90deg,#33495f,#3d5873 8%,#3b5672 92%,#344c64);
+ box-shadow:0 0 0 2.5px #22334a,inset 0 0 0 2.5px #22334a,inset 0 0 0 10.5px rgba(20,32,48,.35)}
+/* 印：基本樣式就是最終狀態（scale 1、opacity .9）；.drop 只負責從大到小落下 */
+#s-closedbook.cb-opening .cb-seal{opacity:0}
+.cb-seal.drop{animation:sealDrop calc(var(--k)*220ms) linear both}
+/* r4：落得更有力——從 1.9 倍加速砸下、壓到 0.88、回彈 1.04 再定；壓實那一刻印邊亮一下（暖色外框光），時長不變 */
+@keyframes sealDrop{
+ 0%{opacity:0;transform:rotate(-6deg) scale(1.9);filter:drop-shadow(0 26px 16px rgba(40,20,10,.38));animation-timing-function:cubic-bezier(.6,0,1,.6)}
+ 27%{opacity:.9}
+ 60%{opacity:1;transform:rotate(-6deg) scale(.88);filter:drop-shadow(0 0 10px rgba(255,200,120,.95)) brightness(1.18);animation-timing-function:ease-out}
+ 80%{opacity:.95;transform:rotate(-6deg) scale(1.04);filter:drop-shadow(0 0 4px rgba(255,200,120,.5))}
+ 100%{opacity:.9;transform:rotate(-6deg) scale(1);filter:none}}
+/* 作答欄：翻開期間藏起來、不能點；1.80s 起依序淡入（.sheet → 提示兩格 → 暫存狀態，每項差 0.06s） */
+#s-closedbook.cb-opening .cb-ans{opacity:0;pointer-events:none}
+#s-closedbook.cb-reveal .cb-ans{animation:fadeUp calc(var(--k)*280ms) ease both}
+#s-closedbook.cb-reveal .cb-hint{animation-delay:calc(var(--k)*60ms)}
+#s-closedbook.cb-reveal #cb-status{animation-delay:calc(var(--k)*120ms)}
+#tag-closed.ping{animation:ping calc(var(--k)*700ms) ease}
+@keyframes ping{0%,100%{transform:none}40%{transform:scale(1.12)}}
+.pop-in{animation:popIn calc(var(--k)*260ms) ease-out both}
+.pop-in>*{animation:fadeIn calc(var(--k)*260ms) ease-out both}
+@keyframes popIn{from{transform:translateY(12px)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.chip.new{animation:pop calc(var(--k)*420ms) cubic-bezier(.3,1.6,.5,1) both}
+.shake-x{animation:nudge calc(var(--k)*420ms) ease}
+@keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* 訂正：淡墨＋輕搖 */
+/* 淡墨：正式稿 ink-wash（白＝透明、黑＝深墨）。放大到 135% 讓墨暈外緣蓋到四角，換屏那一刻四角不露硬切；
+   進場時墨從 0.8 倍暈開到 1 倍，退場時再暈開一點並淡出 */
+#ink{position:absolute;inset:0;background:url(art/ink-wash.png) center/135% auto no-repeat,rgba(52,44,38,.28);opacity:0;pointer-events:none;z-index:50}
+#ink.in{animation:inkIn calc(var(--k)*420ms) ease-out both}
+#ink.out{animation:inkOut calc(var(--k)*900ms) ease-in both}
+@keyframes inkIn{from{opacity:0;transform:scale(.8)}to{opacity:.92;transform:none}}
+@keyframes inkOut{from{opacity:.92;transform:none}to{opacity:0;transform:scale(1.12)}}
+.scr.shake{animation:shake calc(var(--k)*620ms) ease-in-out both}
+@keyframes shake{0%,100%{transform:scale(1.03)}15%{transform:translateX(-7px) rotate(-.25deg) scale(1.03)}35%{transform:translateX(6px) rotate(.2deg) scale(1.03)}
+ 55%{transform:translateX(-4px) scale(1.03)}75%{transform:translateX(3px) scale(1.03)}}
+/* 提示 */
+/* 位置由 proto.js 的 toast(msg, at) 依畫面／觸發元件指定，不寫死 */
+#toast{position:absolute;left:0;top:0;z-index:60;padding:14px 28px;border-radius:18px;
+ background:#fbf0da;border:3px solid #7a4a26;box-shadow:0 4px 0 rgba(58,36,21,.25);font:24px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#3a2415;white-space:nowrap;
+ opacity:1;pointer-events:none;display:none}
+#toast.show{display:block}
+#tap{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:4px solid rgba(31,63,122,.85);
+ background:rgba(31,63,122,.18);z-index:70;pointer-events:none;opacity:0}
+#tap.go{animation:tap calc(var(--k)*600ms) ease-out both}
+@keyframes tap{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.3)}}
+/* 丹爐：旺火閃動、每 6 秒冒一縷煙；選中、星星敲進木牌、「新」字籤第一次噴火花 */
+.furn-pot.hot .fp-fire{animation:fpFlick calc(var(--k)*900ms) ease-in-out infinite alternate}
+@keyframes fpFlick{0%{transform:scaleY(1)}100%{transform:scaleY(1.14) translateY(-2px)}}
+.furn-pot.hot .fp-smoke{animation:fpSmoke calc(var(--k)*6s) ease-out infinite}
+@keyframes fpSmoke{0%,70%{background:rgba(240,232,220,0);transform:none}78%{background:rgba(240,232,220,.55)}100%{background:rgba(240,232,220,0);transform:translateY(-30px) scale(1.8)}}
+.furn.sel{animation:pavPulse calc(var(--k)*300ms) ease-in-out 1}
+.furn.knock{animation:knock calc(var(--k)*520ms) cubic-bezier(.3,1.6,.5,1) calc(var(--k)*500ms) both}
+@keyframes knock{0%{transform:none}30%{transform:translateY(5px) scale(.97)}60%{transform:translateY(-3px) scale(1.05)}100%{transform:none}}
+.furn.knock .furn-st{color:#b8432f}
+.fly-star{position:absolute;z-index:31;pointer-events:none;font-size:34px;color:#e0a21a;text-shadow:0 0 8px rgba(255,200,90,.9);animation:flyStar calc(var(--k)*600ms) cubic-bezier(.5,0,.8,.6) both}
+@keyframes flyStar{from{transform:translate(var(--sx),var(--sy)) scale(1.6);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
+.lantern.warm .lt-body{box-shadow:inset 0 3px 0 #7a2e12,inset 0 -3px 0 #7a2e12,0 0 30px 14px rgba(255,200,90,.9)}
+/* 丹爐清單 */
+.mrows{display:flex;flex-direction:column;gap:12px}
+.mrow{display:flex;align-items:center;gap:16px;min-height:88px;padding:8px 20px;border-radius:16px;border:2px solid #7a4a26;background:#fffaf0;font:inherit;color:#3a2415;text-align:left;cursor:pointer}
+.mrow .mr-x{flex:1;min-width:0;display:flex;flex-direction:column}
+.mrow .mr-t{font-size:30px;letter-spacing:2px;line-height:1.25;white-space:nowrap}
+.mrow .mr-s{font-size:22px;color:#5a3418;line-height:1.3;white-space:nowrap}
+.mrow .mr-st{flex:none;font-size:26px;color:#c98a14;white-space:nowrap}
+.mrow .mr-st .e{color:#cdbd9c}
+.mrow .mr-new{flex:none;font-size:22px;color:#fbecd0;background:#b8432f;border-radius:8px;padding:0 8px;line-height:1.4}
+.mrow.locked{cursor:not-allowed;background:#efe5d2;border-style:dashed;color:#4a3f36}
+.mrow.locked .mr-st{color:#5c544c;font-size:24px}
+.mrow:focus-visible,#mini-close:focus-visible,#fm-mclose:focus-visible,.modern-btn:focus-visible{outline:3px solid #1f3f7a;outline-offset:3px}
+.vp-note.mfoot{font-size:22px}
+/* 現代應用 */
+.mnote{text-align:left}
+.mlist{display:flex;flex-direction:column;gap:14px}
+.mitem{border:2px solid #8a5a33;border-radius:14px;background:#fffaf0;padding:12px 18px;display:flex;flex-direction:column;gap:4px}
+.mitem .mt{font-size:26px;line-height:1.45}
+.mitem .mm{font-size:22px;line-height:1.45;color:#5a3418}
+.mitem .lv{display:inline-block;font-size:22px;color:#fbecd0;background:#7a4a26;border-radius:8px;padding:0 8px;margin-right:8px}
+.mlegend{font-size:22px;text-align:left;color:#5a3418}
+.msrc-row{text-align:right}
+.msrc{display:inline-block;min-height:44px;line-height:44px;padding:0 6px;font-size:24px;color:#1f3f7a;text-decoration:underline}
+.msrc:focus-visible{outline:3px solid #1f3f7a;outline-offset:2px}
+.mremind{font-size:24px}
+.mitem a{color:#1f3f7a}
+.mdraft{font-size:22px;color:#7a2e12;text-align:center}
+/* 小遊戲全螢幕疊層（在 #stage 之外、蓋住 dock） */
+#mini-ov{position:fixed;inset:0;z-index:300;background:#2f241c}
+#mini-ov[hidden]{display:none}
+#mini-ov iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#e9dcc1}
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .pend .mk,.pend .fb{opacity:0}
+ .rv .mk,.rv .fb{opacity:1}
+ .bookfx{display:none!important}
+}
+/* ── r4 遊戲感（合稿定案 §4、§6；負責人 22:11「可以重一點、熱一點」）。減少動態時上面的 media query 一律關掉動畫，下列都是靜態終點樣子 ── */
+/* 地圖：回溫小牌、煉氣「回溫中」發光、回溫亭亮框、換輪亮一下 */
+.badge-revisit{background:linear-gradient(#fff0c0,#ffd98a);border:2px solid #b0601c;box-shadow:0 0 0 3px rgba(255,220,150,.7),0 0 16px 4px rgba(255,190,90,.55)}
+.badge-glow{background:linear-gradient(#fff0c0,#ffd98a);border:2px solid #b0601c;
+ box-shadow:0 0 0 3px rgba(255,214,140,.75),0 0 18px 6px rgba(255,186,80,.6);animation:glowBreathe calc(var(--k)*2.4s) ease-in-out infinite}
+@keyframes glowBreathe{0%,100%{box-shadow:0 0 0 3px rgba(255,214,140,.75),0 0 14px 4px rgba(255,186,80,.5)}50%{box-shadow:0 0 0 3px rgba(255,214,140,.9),0 0 24px 9px rgba(255,186,80,.75)}}
+.pav.revisit{background-color:rgba(255,236,180,.5);box-shadow:0 0 0 3px #d9952e,0 0 20px 6px rgba(255,196,96,.55)}
+.pav.lit{background-color:rgba(255,236,180,.6);box-shadow:0 0 0 4px #e0a040,0 0 26px 10px rgba(255,200,100,.7);animation:litPulse calc(var(--k)*700ms) ease-in-out calc(var(--k)*450ms) 2}
+@keyframes litPulse{0%,100%{transform:none}40%{transform:scale(1.07)}}
+/* 小提燈（純 CSS）：終點＝煉氣小牌右側山路；.fly＝從築基那頭沿山路滑過來（等換頁滑入後才起飛） */
+.lantern{position:absolute;left:496px;top:902px;width:40px;height:64px;pointer-events:none;z-index:6}
+.lantern .lt-hook{position:absolute;left:18px;top:0;width:4px;height:12px;border-radius:2px;background:#5a3418}
+.lantern .lt-body{position:absolute;left:2px;top:10px;width:36px;height:40px;border-radius:45%;transform-origin:50% -8px;
+ background:radial-gradient(circle at 50% 42%,#fff3c4 0,#ffc85a 30%,#e0642c 72%,#b8432f 100%);
+ box-shadow:inset 0 3px 0 #7a2e12,inset 0 -3px 0 #7a2e12,0 0 16px 6px rgba(255,190,80,.65);animation:ltSway calc(var(--k)*2.8s) ease-in-out infinite}
+.lantern .lt-tassel{position:absolute;left:17px;top:50px;width:6px;height:13px;border-radius:0 0 3px 3px;background:#b8432f}
+@keyframes ltSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.lantern.fly{animation:ltFly calc(var(--k)*1300ms) cubic-bezier(.35,.6,.3,1) calc(var(--k)*450ms) both}
+.lantern.fly.now{animation-delay:0s}
+@keyframes ltFly{0%{transform:translate(110px,-118px) scale(.7);opacity:0}12%{opacity:1}50%{transform:translate(70px,-44px) scale(.9)}80%{transform:translate(10px,-4px)}100%{transform:none;opacity:1}}
+/* 換輪橫幅 */
+.banner{z-index:8;pointer-events:none;background:linear-gradient(#c24a32,#9a3422);border:3px solid #5a1a08;border-radius:22px;
+ box-shadow:inset 0 0 0 3px rgba(255,220,180,.35),0 0 0 4px rgba(255,214,140,.55),0 6px 0 rgba(58,36,21,.3)}
+.banner .ln{text-shadow:none}
+.banner.pop{animation:bannerPop calc(var(--k)*520ms) cubic-bezier(.3,1.6,.5,1) calc(var(--k)*420ms) both}
+@keyframes bannerPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+/* 粒子：.fx 是一個點，裡面的小點往四周飛散後淡出 */
+.fx{position:absolute;width:0;height:0;pointer-events:none;z-index:30}
+.fx i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#f2b33a;box-shadow:0 0 6px 2px rgba(255,200,90,.7);
+ animation:partFly calc(var(--k)*620ms) cubic-bezier(.2,.7,.3,1) both}
+.fx i.g{background:#5f9a3a;box-shadow:0 0 6px 2px rgba(120,190,80,.6)}
+.fx.big i{width:14px;height:14px;left:-7px;top:-7px;animation-duration:calc(var(--k)*950ms)}
+@keyframes partFly{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+/* 每日一方：連對小牌 */
+.combo{background:#b8432f;border:2px solid #6a1a08;border-radius:19px;z-index:3;box-shadow:0 0 0 3px rgba(255,214,140,.55)}
+.combo .ln{text-shadow:none}
+.combo.bump{animation:bump calc(var(--k)*380ms) cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(.6)}100%{transform:none}}
+/* 闔書交卷揭曉：逐列亮出、答對蓋「到！」、連對、到齊 */
+.vitem{position:relative}
+.vitem.pend{opacity:0}
+.vitem.show{animation:pop calc(var(--k)*360ms) cubic-bezier(.3,1.6,.5,1) both}
+.vitem.ok.hit::after{content:'到！';margin-left:2px;padding:0 8px;height:30px;line-height:30px;font-size:22px;color:#fbecd0;background:#b8432f;border-radius:8px;
+ transform:rotate(-6deg);box-shadow:inset 0 0 0 2px rgba(255,230,200,.6)}
+.vp-combo{position:absolute;right:34px;top:30px;padding:2px 14px;border-radius:18px;background:#b8432f;color:#fbecd0;font-size:26px;letter-spacing:2px;line-height:1.3;
+ box-shadow:0 0 0 3px rgba(255,214,140,.55)}
+.vp-combo.bump{animation:bump calc(var(--k)*380ms) cubic-bezier(.3,1.6,.5,1)}
+.vp-cheer{position:absolute;left:30px;top:24px;font-size:34px;letter-spacing:2px;line-height:1.3;color:#b8432f;transform:rotate(-4deg);
+ text-shadow:0 2px 0 rgba(255,236,200,.9)}
+.vp-cheer.pop{animation:cheerPop calc(var(--k)*600ms) cubic-bezier(.3,1.8,.5,1) both}
+@keyframes cheerPop{0%{transform:rotate(-4deg) scale(2.2);opacity:0}60%{opacity:1}100%{transform:rotate(-4deg) scale(1);opacity:1}}
+/* 「闔」印更有力：壓實那一刻頁面輕震 */
+#s-closedbook.thud{animation:thud calc(var(--k)*240ms) ease-out}
+@keyframes thud{0%{transform:none}30%{transform:translateY(5px)}60%{transform:translateY(-2px)}100%{transform:none}}
+.cb-seal::after{content:'';position:absolute;inset:-8px;border-radius:16px;border:4px solid rgba(184,67,47,.55);opacity:0;pointer-events:none}
+.cb-seal.drop::after{animation:sealRing calc(var(--k)*520ms) ease-out calc(var(--k)*140ms) both}
+@keyframes sealRing{0%{opacity:.85;transform:scale(.9)}100%{opacity:0;transform:scale(1.45)}}
+/* 減少動態下的闔書：分段靜態（米色空白頁 → 蓋「闔」印 → 作答欄），每段 0.7 秒，不翻轉、不位移、不淡入淡出 */
+#s-closedbook.cb-rm1 .cb-seal{visibility:hidden}
+#s-closedbook.cb-rm1 .cb-ans,#s-closedbook.cb-rm2 .cb-ans{visibility:hidden}
+
+/* decide-r3 (a) 音效開關：點擊區 44×44；桌面放在畫面外側（位置由 proto.js fit() 算），手機放頁首右上角的空白帶（隨頁面捲動） */
+#sfx-btn{position:fixed;z-index:90;left:auto;top:8px;width:44px;height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer;
+ display:flex;align-items:flex-start;justify-content:center;padding-top:0;-webkit-tap-highlight-color:transparent}
+#sfx-btn .sfx-ic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border-radius:50%;
+ background:#fbf0da;border:2px solid #7a4a26;box-shadow:inset 0 0 0 2px #fbf2df,0 2px 0 rgba(58,36,21,.25);font-size:22px;line-height:1}
+#sfx-btn.off .sfx-ic{background:#e6dccb;border-color:#8a7560}
+#sfx-btn:focus-visible{outline:none}
+#sfx-btn:focus-visible .sfx-ic{outline:3px solid #1f3f7a;outline-offset:2px}
+#mini-ov:not([hidden])~#sfx-btn{display:none}
+html.phone #sfx-btn{position:absolute;top:0!important;right:0;left:auto!important}
+html.phone #sfx-btn .sfx-ic{width:30px;height:30px;margin-top:1px;font-size:18px;border-width:2px}
+#ui{position:fixed;inset:0;z-index:100;pointer-events:none}
+#ui>*{pointer-events:auto}
+#ui>#toast{pointer-events:none}
+#dock{display:none}
+html.phone,html.phone body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+html.phone #wrap{position:absolute}
+html.phone #dock{display:flex;flex-direction:column;justify-content:flex-start;gap:8px;position:absolute;left:0;right:0;z-index:5;
+ padding:6px 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;font:16px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#3a2415;
+ background:linear-gradient(#f3e3c4,#ecd6ad);border-top:3px solid #7a4a26;box-shadow:inset 0 2px 0 #fbf2df}
+#dock-toast{height:38px;flex:none}
+.dk{display:none;flex-direction:column;gap:8px}
+.dkr{display:flex;gap:8px;align-items:center}
+.dkb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;min-height:46px;padding:4px 8px;border-radius:23px;border:2px solid #7a4a26;background:#fbf0da;color:#3a2415;font:17px/1.2 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;
+ letter-spacing:1px;cursor:pointer;box-shadow:inset 0 0 0 2px #fbf2df,0 2px 0 rgba(58,36,21,.2)}
+.dkb.main{background:#2c4f86;color:#fbecd0;border-color:#1b3359;box-shadow:0 2px 0 rgba(27,51,89,.45)}
+.dkb:disabled,.dkb[aria-disabled="true"]{background:#d9cbb3;color:#4a3f36;border-color:#8a7560;box-shadow:none}
+.dkb.done{background:#eef3df;color:#2f5520;border-color:#3f6b2a}
+.dkb:focus-visible{outline:3px solid #1f3f7a;outline-offset:2px}
+.dk-lb{flex:none;font-size:16px;color:#fbecd0;background:#7a4a26;border-radius:8px;padding:6px 10px;letter-spacing:2px}
+.dk-slot{flex:1;display:flex;min-width:0}
+html.cb-intro #dock .dk-in{visibility:hidden}
+html.phone .dk-slot>input{position:static!important;flex:1;min-width:0;width:auto!important;height:46px!important;font:17px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif!important;
+ padding:0 12px!important;border:2px solid #8a5a33!important;border-radius:10px!important;background:#fffaf0!important;color:#1f3f7a}
+html.phone .dk-slot>input:disabled{background:#efe2c8!important;color:#5c544c}
+.ph-ghost{position:absolute;display:flex;align-items:center;color:#6b5a48;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;padding:0 12px;pointer-events:none}
+.ph-eff{color:#6b5a48}
+.ph-eff.has{color:#1f3f7a}
+.dkb.locked{background:#d9cbb3;color:#4a3f36;border-color:#8a7560;box-shadow:none}
+html.phone #add-btn,html.phone #add-form{display:none!important}
+/* 地圖亭牌：手機上把可點範圍往上下各延伸 20px（畫布座標），換算後約 40px 高 */
+html.phone .pav{overflow:visible}
+html.phone .pav::after{content:'';position:absolute;inset:-20px -6px}
+/* 彈出面板：真實字級，貼視窗下緣，內容超出時面板內捲動 */
+html.phone #ui .vdim{position:fixed;inset:0}
+html.phone #ui .vpanel{position:fixed;left:10px!important;right:10px;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom));
+ width:auto!important;height:auto!important;max-height:calc(100% - 20px);overflow-y:auto;padding:16px 16px;gap:10px;border-width:3px;border-radius:16px}
+html.phone #ui .vp-title{font-size:22px;letter-spacing:3px}
+html.phone #ui .vp-sub,html.phone #ui .vp-lb2,html.phone #ui .vp-note{font-size:15px;min-height:0}
+html.phone #ui .vtiles{gap:8px}
+html.phone #ui .vtile{height:44px;gap:6px}
+html.phone #ui .vtile .vh{font-size:18px;letter-spacing:1px}
+html.phone #ui .vmk,html.phone #ui .vmk svg{width:20px;height:20px}
+html.phone #ui .vmk:empty{width:16px;height:16px}
+html.phone #ui .vp-eff{font-size:17px;gap:8px}
+html.phone #ui .vp-lb{font-size:15px;padding:2px 10px;letter-spacing:2px}
+html.phone #ui .vp-src{font-size:15px}
+html.phone #ui .vp-ans{font-size:17px}
+html.phone #ui .vlist{max-height:none;gap:6px 8px}
+html.phone #ui .vitem{height:auto;min-height:34px;padding:4px 10px;font-size:16px;border-radius:17px;white-space:normal}
+html.phone #ui .vitem .vm{font-size:16px}
+html.phone #ui .vp-btns{gap:10px;margin-top:4px}
+html.phone #ui .pbtn{min-width:0;flex:1;height:48px;padding:0 12px;font-size:17px;letter-spacing:2px;border-width:2px}
+html.phone #ui .vp-q{font-size:18px}
+html.phone #ui .qopts{padding:0;gap:8px}
+html.phone #ui .qopt{height:auto;min-height:48px;padding:6px 8px;font-size:16px;letter-spacing:0;white-space:nowrap;overflow:hidden}
+html.phone #ui .qopt.long{white-space:normal;word-break:keep-all;line-height:1.35}
+html.phone #ui .vtiles.n7{grid-template-columns:repeat(3,1fr)}
+html.phone #ui .gcard{padding:14px 16px}
+html.phone #ui .gc-title{font-size:20px;letter-spacing:2px}
+html.phone #ui .gc-p{font-size:15px;line-height:1.5}
+html.phone #ui .gc-p br{display:none}
+html.phone #ui .s1-cols{flex-direction:column;gap:10px}
+html.phone #ui .s1-list{overflow:visible;gap:6px}
+html.phone #ui .e1row{padding:6px 6px 6px 10px;gap:8px;border-radius:10px}
+html.phone #ui .e1t{font-size:15px;line-height:1.4}
+html.phone #ui .e1ok{height:44px;padding:0 10px;font-size:15px;border-radius:22px}
+html.phone #ui .s1-herbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+html.phone #ui .s1h{height:38px;font-size:16px;letter-spacing:1px;border-radius:8px}
+html.phone #ui .s1-eff{font-size:15px}
+html.phone #ui .s1-src{font-size:13px}
+html.phone #ui .s3-memo{font-size:17px}
+html.phone #ui .s3-key{font-size:16px}
+html.phone #ui .s3-memo .note,html.phone #ui .s3-key .note{font-size:14px}
+html.phone #ui .vp-done{font-size:15px;padding:1px 12px}
+html.phone #ui .vp-combo,html.phone #ui .vp-cheer{position:static;align-self:center;font-size:17px}
+html.phone #ui .vitem.ok.hit::after{font-size:14px;height:22px;line-height:22px;padding:0 6px}
+html.phone #ui .mrow{min-height:56px;padding:6px 12px;gap:10px;border-radius:12px}
+html.phone #ui .mrow .mr-t{font-size:18px;letter-spacing:1px}
+html.phone #ui .mrow .mr-s{font-size:16px}
+html.phone #ui .mrow .mr-st{font-size:16px}
+html.phone #ui .mrow .mr-new{font-size:16px}
+html.phone #ui .mrows{gap:8px}
+html.phone #ui .vp-note.mfoot,html.phone #ui #mini-say{font-size:16px}
+html.phone #ui .mitem{padding:8px 12px;border-radius:10px}
+html.phone #ui .mitem .mt{font-size:17px}
+html.phone #ui .mitem .mm,html.phone #ui .mitem .lv,html.phone #ui .mdraft{font-size:16px}
+html.phone #ui .mnote{font-size:16px}
+html.phone #ui .mlegend,html.phone #ui .msrc,html.phone #ui .mremind{font-size:16px}
+html.phone #ui .msrc{min-height:44px;line-height:44px}
+html.phone #ui #toast{position:fixed;font-size:16px;padding:8px 14px;border-radius:12px;border-width:2px;white-space:normal;max-width:calc(100vw - 24px)}
+html[data-cur="map"] #ui [data-scr]:not([data-scr="map"]){display:none!important}
+html.phone[data-cur="map"] .dk[data-scr="map"]{display:flex}
+html[data-cur="formula"] #ui [data-scr]:not([data-scr="formula"]){display:none!important}
+html.phone[data-cur="formula"] .dk[data-scr="formula"]{display:flex}
+html[data-cur="daily"] #ui [data-scr]:not([data-scr="daily"]){display:none!important}
+html.phone[data-cur="daily"] .dk[data-scr="daily"]{display:flex}
+html[data-cur="closedbook"] #ui [data-scr]:not([data-scr="closedbook"]){display:none!important}
+html.phone[data-cur="closedbook"] .dk[data-scr="closedbook"]{display:flex}
+html[data-cur="penalty"] #ui [data-scr]:not([data-scr="penalty"]){display:none!important}
+html.phone[data-cur="penalty"] .dk[data-scr="penalty"]{display:flex}
+</style></head><body><div id="wrap"><div id="stage" style="--k:1"><section class="scr" id="s-map" aria-label="境界地圖" style="height:1536px"><img class="base" src="base/QC-map.png" alt="" style="height:1536px"><div class="mist m2" aria-hidden="true"></div><div class="mist m1" aria-hidden="true"></div>
+<img class="patch" src="base/QC-map-charpatch.png" alt="" style="left:718px;top:934px;width:287px;height:597px"><div class="char" id="map-char" style="left:696.0px;top:926.0px;width:324.0px;height:596.0px"><img id="map-char-img" src="art/char-walk.png" alt="人物" data-pose="walk"></div>
+<div class="t " data-role="標題" style="left:129px;top:92px;width:422px;height:82px;" ><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:10px;">照本丹閣</span></div>
+<div class="t " data-role="畫面名" style="left:623px;top:88px;width:315px;height:53px;" ><span class="ln " style="font-size:32px;color:#6b3d1c;letter-spacing:6px;">境界地圖</span></div>
+<div class="t " id="map-week" data-role="週次牌" style="left:627px;top:171px;width:175px;height:37px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">築基・第七週</span></div>
+<button class="t pav pav-lock" data-role="亭牌6 出關" style="left:399px;top:311px;width:207px;height:62px;" type="button" data-pav="出關" data-state="lock" data-f="" aria-label="出關亭：補精氣神・終章，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">出關</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">補精氣神・終章</span></button>
+<button class="t pav pav-lock" data-role="亭牌5 問心" style="left:132px;top:483px;width:203px;height:63px;" type="button" data-pav="問心" data-state="lock" data-f="" aria-label="問心亭：腦神經，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">問心</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">腦神經</span></button>
+<button class="t pav pav-lock" data-role="亭牌4 照鑑" style="left:668px;top:552px;width:208px;height:64px;" type="button" data-pav="照鑑" data-state="lock" data-f="" aria-label="照鑑亭：皮膚・肝火・補腎，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">照鑑</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">皮膚・肝火・補腎</span></button>
+<button class="t pav pav-lock" data-role="亭牌3 結方" style="left:148px;top:697px;width:207px;height:63px;" type="button" data-pav="結方" data-state="lock" data-f="" aria-label="結方亭：痰飲・失眠，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">結方</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">痰飲・失眠</span></button>
+<button class="t pav pav-now" data-role="亭牌2 築基（目前）" style="left:669px;top:786px;width:205px;height:63px;" type="button" data-pav="築基" data-state="now" data-f="round" aria-label="築基亭：脾胃・酸痛，目前所在"><span class="ln " style="font-size:30px;color:#7a2e12;letter-spacing:4px;line-height:1.1;">築基</span><span class="ln " style="font-size:22px;color:#7a2e12;letter-spacing:0px;line-height:1.1;">脾胃・酸痛</span></button>
+<button class="t pav pav-done" data-role="亭牌1 煉氣" style="left:135px;top:913px;width:209px;height:63px;" type="button" data-pav="煉氣" data-state="done" data-f="sijunzi" aria-label="煉氣亭：序章・感冒，已過"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">煉氣</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">序章・感冒</span></button>
+<div class="t badge badge-now" id="map-here" data-role="築基 狀態小牌" style="left:898px;top:800px;width:116px;height:38px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:2px;">你在這</span></div>
+<div class="t badge badge-done" id="map-lq-badge" data-role="煉氣 狀態小牌" style="left:368px;top:928px;width:116px;height:38px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:2px;">已過</span></div>
+<div class="t badge badge-revisit" id="map-revisit" data-role="回溫小牌" style="left:623px;top:214px;width:182px;height:36px;" hidden><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:1px;">今日回溫・煉氣</span></div>
+<div class="lantern" id="map-lantern" aria-hidden="true" hidden><span class="lt-hook"></span><span class="lt-body"></span><span class="lt-tassel"></span></div>
+<div class="t banner" id="map-banner" data-role="換輪橫幅" style="left:64px;top:214px;width:540px;height:72px;" hidden role="status"><span class="ln " style="font-size:32px;color:#fbecd0;letter-spacing:3px;">完成一輪！下一站亮燈。</span></div>
+<div class="furn-pot cold" id="furn-lq-pot" aria-hidden="true" style="left:590px;top:958px"><i class="fp-smoke"></i><i class="fp-fire"></i><i class="fp-lip"></i><i class="fp-bowl"></i><i class="fp-leg l"></i><i class="fp-leg r"></i><span class="fp-new" hidden>新</span></div><button class="t furn" id="furn-lq" data-role="丹爐 煉氣" style="left:552px;top:1012px;width:168px;height:74px;padding:0 2px;" type="button" data-furn="lq" aria-label="煉氣丹爐・選修小遊戲（不玩也能過關）"><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:0px;line-height:1.12;">煉氣丹爐</span><span class="ln furn-st" style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.12;">★ 0／9</span></button>
+<div class="furn-pot cold" id="furn-zj-pot" aria-hidden="true" style="left:504px;top:748px"><i class="fp-smoke"></i><i class="fp-fire"></i><i class="fp-lip"></i><i class="fp-bowl"></i><i class="fp-leg l"></i><i class="fp-leg r"></i><span class="fp-new" hidden>新</span></div><button class="t furn" id="furn-zj" data-role="丹爐 築基" style="left:466px;top:802px;width:168px;height:74px;padding:0 2px;" type="button" data-furn="zj" aria-label="築基丹爐・選修小遊戲（不玩也能過關）"><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:0px;line-height:1.12;">築基丹爐</span><span class="ln furn-st" style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.12;">★ 0／15</span></button>
+<div class="t plate" data-role="虛線側閣" style="left:758px;top:330px;width:184px;height:68px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.18;">秤量閣・選修</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.18;">第三十二週開放</span></div>
+<div class="t narr" data-role="人物旁白" style="left:113px;top:1235px;width:513px;height:90px;padding:0 4px;" ><span class="ln narr1" style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.35;">第七週進脾胃章，今天讀平胃散。</span><span class="ln narr2" style="font-size:22px;color:#3a2415;letter-spacing:-1.3px;line-height:1.35;">先讀丹方卡，再闔書默寫；每日一方留到課後選做。</span></div>
+<button class="t btn" id="btn-today" data-role="藍色主按鈕" style="left:91px;top:1366px;width:320px;height:76px;" type="button" ><span class="ln " style="font-size:30px;color:#fbecd0;letter-spacing:4px;line-height:1.1;">進今日關卡</span><span class="ln today-sub" style="font-size:22px;color:#fbecd0;letter-spacing:1px;line-height:1.1;">平胃散・第 1 輪</span></button>
+<div class="vdim" id="mini-dim" hidden></div><div class="vpanel" id="mini-list" role="dialog" aria-modal="true" aria-labelledby="mini-title" hidden style="left:112px;top:280px;width:800px"><div class="vp-title sm" id="mini-title">丹爐・選修</div><div class="vp-note" id="mini-say"></div><div class="mrows" id="mini-rows"></div><div class="vp-note mfoot">選修：不玩也能過關。星星只存在本機。</div><div class="vp-btns"><button type="button" class="pbtn sub" id="mini-close">收起</button></div></div>
+<button class="t btn" id="btn-daily" data-role="米色次按鈕" style="left:433px;top:1370px;width:212px;height:68px;" type="button" ><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:4px;line-height:1.1;">每日一方</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:2px;line-height:1.1;">課後選做</span></button></section>
+<section class="scr" id="s-formula" aria-label="丹方卡" style="height:1536px"><img class="base" src="base/QC-formula.png" alt="" style="height:1536px"><div class="t " data-role="畫面標題" style="left:112px;top:118px;width:420px;height:70px;" ><span class="ln " style="font-size:44px;color:#3a2415;letter-spacing:12px;">丹方卡</span></div>
+<div class="card-slot" style="left:72px;top:217px;width:880px;height:1125px"></div>
+<div class="fvar" data-f="pingwei"><div class="t " data-role="掛牌 境界" style="left:588px;top:128px;width:154px;height:60px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">築基・脾胃</span></div>
+<div class="t " data-role="掛牌 週次" style="left:781px;top:128px;width:153px;height:60px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:2px;">第七週</span></div><div class="card" data-f="pingwei" style="left:72px;top:217px;width:880px;height:1125px" role="button" tabindex="0" aria-label="平胃散丹方卡，按一下翻面"><div class="face front" style="background-position:-72px -217px"><div class="shift" style="left:-72px;top:-217px"><div class="t " data-role="小標 項次" style="left:148px;top:258px;width:138px;height:35px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">基準方 197</span></div>
+<div class="t " data-role="掛牌 關名" style="left:655px;top:268px;width:225px;height:43px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">六味點名・對回方表</span></div>
+<div class="t " data-role="方名" style="left:118px;top:305px;width:460px;height:71px;" ><span class="ln " style="font-size:46px;color:#3a2415;letter-spacing:10px;">平胃散</span></div>
+<div class="t " data-role="緞帶" style="left:621px;top:329px;width:285px;height:47px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">課堂方卡，不是處方</span></div>
+<div class="t " data-role="組成1" style="left:125px;top:418px;width:178px;height:63px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">陳皮</span></div>
+<div class="t " data-role="組成2" style="left:326px;top:417px;width:176px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">厚朴</span></div>
+<div class="t " data-role="組成3" style="left:524px;top:417px;width:177px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">炙甘草</span></div>
+<div class="t " data-role="組成4" style="left:722px;top:418px;width:178px;height:63px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">蒼朮</span></div>
+<div class="t " data-role="組成5" style="left:126px;top:506px;width:214px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">生薑</span></div>
+<div class="t " data-role="組成6" style="left:363px;top:506px;width:199px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">大棗</span></div>
+<div class="t " data-role="組成總數" style="left:585px;top:506px;width:197px;height:64px;" ><span class="ln " style="font-size:26px;color:#6b3d1c;letter-spacing:2px;">共六味</span></div>
+<div class="t " data-role="口訣" style="left:117px;top:598px;width:787px;height:46px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">記法（記憶工具）：陳皮厚朴先上場，炙草蒼朮跟著走，薑棗兩味來收尾</span></div>
+<div class="t " data-role="效能與出處" style="left:118px;top:668px;width:788px;height:109px;" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:2px;line-height:1.5;">效能｜燥濕健脾，理氣和中</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.5;">出自：臺灣中藥典第四版 基準方 197</span></div>
+<div class="t " data-role="白話" style="left:118px;top:798px;width:787px;height:69px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.3;">方名看不出藥味。用的是蒼朮，不是白朮；</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.3;">用陳皮，不是橘皮；甘草要寫成「炙甘草」。</span></div>
+<div class="t " data-role="標籤列" style="left:117px;top:890px;width:789px;height:39px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.2;">築基必修｜第七週｜脾胃章｜闔書題池</span></div>
+<div class="t " data-role="左小面板 標題" style="left:141px;top:966px;width:177px;height:34px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:2px;line-height:1.2;">一句記法</span></div>
+<div class="t " data-role="左小面板 角標" style="left:404px;top:966px;width:79px;height:34px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.2;">記憶</span></div>
+<div class="t " data-role="左小面板 內文" style="left:133px;top:1022px;width:354px;height:174px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">陳皮厚朴先上場，</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">炙草蒼朮跟著走，</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">薑棗兩味來收尾。</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.55;">記法（記憶工具，不是藥典原文）</span></div>
+<div class="t " data-role="右小面板 標題" style="left:543px;top:966px;width:170px;height:34px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:4px;line-height:1.2;">對證</span></div>
+<div class="t " data-role="右小面板 角標" style="left:806px;top:966px;width:79px;height:34px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.2;">原文</span></div>
+<div class="t " data-role="右小面板 內文" style="left:537px;top:1022px;width:355px;height:174px;" ><span class="ln " style="font-size:26px;color:#3a2415;letter-spacing:0px;line-height:1.6;">「燥濕健脾，理氣和中」</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.6;">核對效能欄，用原表寫法</span></div>
+<div class="t demo-tag round-tag" data-role="輪次標記" style="left:300px;top:256px;width:130px;height:40px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:2px;">第 1 輪</span></div></div><div class="t flip-hint" data-role="翻面提示" style="left:576px;top:1045px;width:212px;height:44px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:0px;">翻面看常用時機</span></div></div><div class="face back"><div class="t " data-role="背面 方名" style="left:60px;top:26px;width:760px;height:66px;" ><span class="ln " style="font-size:40px;color:#3a2415;letter-spacing:6px;">平胃散・背面</span></div>
+<div class="panel usage" style="left:60px;top:104px;width:760px;height:415px"></div>
+<div class="t top usage-t" data-role="背面 常用時機" style="left:76px;top:112px;width:728px;height:399px;align-items:flex-start;" ><span class="ln " style="font-size:46px;color:#6b3d1c;letter-spacing:4px;line-height:1.15;">常用時機</span><span class="ln " style="font-size:42px;color:#6b3d1c;letter-spacing:0px;line-height:1.15;">藥典記載的傳統用途</span><span class="ln " style="font-size:42px;color:#3a2415;letter-spacing:0px;line-height:1.15;">・傳統用於脾胃濕阻，化濕、</span><span class="ln " style="font-size:42px;color:#3a2415;letter-spacing:0px;line-height:1.15;">調順脾胃</span><span class="ln " style="font-size:42px;color:#3a2415;letter-spacing:0px;line-height:1.15;">・上腹肚子脹滿、噁心嘔吐、</span><span class="ln " style="font-size:42px;color:#3a2415;letter-spacing:0px;line-height:1.15;">打嗝反酸</span><span class="ln " style="font-size:42px;color:#7a2e12;letter-spacing:0px;line-height:1.15;">想用之前，先問中醫師或藥師。</span><span class="ln " style="font-size:42px;color:#5a3418;letter-spacing:0px;line-height:1.15;">出自：臺灣中藥典第四版 基準方 197</span></div>
+<div class="panel" style="left:60px;top:531px;width:760px;height:177px"></div>
+<div class="t " data-role="背面 記法標題" style="left:84px;top:537px;width:300px;height:32px;align-items:flex-start;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:4px;">一句記法</span></div>
+<div class="t top" data-role="背面 記法內文" style="left:84px;top:569px;width:712px;height:131px;align-items:flex-start;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">陳皮厚朴先上場，</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">炙草蒼朮跟著走，</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">薑棗兩味來收尾。</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">方表：陳皮、厚朴、炙甘草、蒼朮、生薑、大棗</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.15;">記法（記憶工具，不是藥典原文）；答題要對原文。</span></div>
+<div class="panel" style="left:60px;top:718px;width:760px;height:56px"></div>
+<div class="t " data-role="背面 對證內文" style="left:84px;top:722px;width:712px;height:48px;align-items:flex-start;" ><span class="ln " style="font-size:24px;color:#3a2415;letter-spacing:0px;line-height:1.3;">對證｜效能欄原文「燥濕健脾，理氣和中」，用原表寫法</span></div>
+<button class="t btn modern-btn" data-role="現代應用" style="left:60px;top:788px;width:330px;height:70px;" type="button" data-f="pingwei" aria-haspopup="dialog" aria-label="平胃散：現代應用（點開看各則）"><span class="ln " style="font-size:30px;color:#fbecd0;letter-spacing:3px;">現代應用 ▸</span></button>
+<div class="t " data-role="背面 翻回提示" style="left:420px;top:796px;width:400px;height:54px;" ><span class="ln " style="font-size:24px;color:#6b3d1c;letter-spacing:2px;">再按一下翻回正面</span></div></div></div></div>
+<div class="fvar" data-f="sijunzi"><div class="t " data-role="掛牌 境界" style="left:588px;top:128px;width:154px;height:60px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">煉氣・序章</span></div>
+<div class="t " data-role="掛牌 週次" style="left:781px;top:128px;width:153px;height:60px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:2px;">第一週</span></div><div class="card" data-f="sijunzi" style="left:72px;top:217px;width:880px;height:1125px" role="button" tabindex="0" aria-label="四君子湯丹方卡，按一下翻面"><div class="face front" style="background-position:-72px -217px"><div class="shift" style="left:-72px;top:-217px"><div class="t " data-role="小標 項次" style="left:148px;top:258px;width:138px;height:35px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">基準方 006</span></div>
+<div class="t " data-role="掛牌 關名" style="left:655px;top:268px;width:225px;height:43px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">名叫四君・表上六味</span></div>
+<div class="t " data-role="方名" style="left:118px;top:305px;width:460px;height:71px;" ><span class="ln " style="font-size:46px;color:#3a2415;letter-spacing:10px;">四君子湯</span></div>
+<div class="t " data-role="緞帶" style="left:621px;top:329px;width:285px;height:47px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">課堂方卡，不是處方</span></div>
+<div class="t " data-role="組成1" style="left:125px;top:418px;width:178px;height:63px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">人參</span></div>
+<div class="t " data-role="組成2" style="left:326px;top:417px;width:176px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">茯苓</span></div>
+<div class="t " data-role="組成3" style="left:524px;top:417px;width:177px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">炙甘草</span></div>
+<div class="t " data-role="組成4" style="left:722px;top:418px;width:178px;height:63px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">白朮</span></div>
+<div class="t " data-role="組成5" style="left:126px;top:506px;width:214px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">生薑</span></div>
+<div class="t " data-role="組成6" style="left:363px;top:506px;width:199px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">大棗</span></div>
+<div class="t " data-role="組成總數" style="left:585px;top:506px;width:197px;height:64px;" ><span class="ln " style="font-size:26px;color:#6b3d1c;letter-spacing:2px;">共六味</span></div>
+<div class="t " data-role="口訣" style="left:117px;top:598px;width:787px;height:46px;padding:0 2px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:-0.3px;">記法（記憶工具）：人參茯苓先報到，炙甘草白朮接著到，生薑大棗喊「全到！」</span></div>
+<div class="t " data-role="效能與出處" style="left:118px;top:668px;width:788px;height:109px;" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:2px;line-height:1.5;">效能｜益氣健脾</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.5;">出自：臺灣中藥典第四版 基準方 006</span></div>
+<div class="t " data-role="白話" style="left:118px;top:798px;width:787px;height:69px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.3;">名字叫四君子，表上卻是六味。只點四味就交，會被退回。</span></div>
+<div class="t " data-role="標籤列" style="left:117px;top:890px;width:789px;height:39px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.2;">煉氣必修｜序章｜闔書題池｜第六週接六君子湯</span></div>
+<div class="t " data-role="左小面板 標題" style="left:141px;top:966px;width:177px;height:34px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:2px;line-height:1.2;">一句記法</span></div>
+<div class="t " data-role="左小面板 角標" style="left:404px;top:966px;width:79px;height:34px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.2;">記憶</span></div>
+<div class="t " data-role="左小面板 內文" style="left:133px;top:1022px;width:354px;height:174px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">人參、茯苓先報到，</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">炙甘草、白朮接著到，</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">生薑、大棗喊「全到！」</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.55;">記法（記憶工具，不是藥典原文）</span></div>
+<div class="t " data-role="右小面板 標題" style="left:543px;top:966px;width:170px;height:34px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:4px;line-height:1.2;">對證</span></div>
+<div class="t " data-role="右小面板 角標" style="left:806px;top:966px;width:79px;height:34px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.2;">原文</span></div>
+<div class="t " data-role="右小面板 內文" style="left:537px;top:1022px;width:355px;height:174px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:0px;line-height:1.6;">「益氣健脾」</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.6;">核對效能欄，用原表寫法</span></div>
+<div class="t demo-tag round-tag" data-role="輪次標記" style="left:300px;top:256px;width:130px;height:40px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:2px;">第 1 輪</span></div>
+<div class="t demo-tag review-tag" data-role="已過標記" style="left:300px;top:256px;width:160px;height:40px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:2px;">已過・複習</span></div></div><div class="t flip-hint" data-role="翻面提示" style="left:576px;top:1045px;width:212px;height:44px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:0px;">翻面看常用時機</span></div></div><div class="face back"><div class="t " data-role="背面 方名" style="left:60px;top:26px;width:760px;height:66px;" ><span class="ln " style="font-size:40px;color:#3a2415;letter-spacing:6px;">四君子湯・背面</span></div>
+<div class="panel usage" style="left:60px;top:104px;width:760px;height:367px"></div>
+<div class="t top usage-t" data-role="背面 常用時機" style="left:76px;top:112px;width:728px;height:351px;align-items:flex-start;" ><span class="ln " style="font-size:46px;color:#6b3d1c;letter-spacing:4px;line-height:1.15;">常用時機</span><span class="ln " style="font-size:42px;color:#6b3d1c;letter-spacing:0px;line-height:1.15;">藥典記載的傳統用途</span><span class="ln " style="font-size:42px;color:#3a2415;letter-spacing:0px;line-height:1.15;">・傳統用於脾胃氣虛，扶助消化</span><span class="ln " style="font-size:42px;color:#3a2415;letter-spacing:0px;line-height:1.15;">・吃得少、消化不好、臉色偏白、</span><span class="ln " style="font-size:42px;color:#3a2415;letter-spacing:0px;line-height:1.15;">大便稀軟</span><span class="ln " style="font-size:42px;color:#7a2e12;letter-spacing:0px;line-height:1.15;">想用之前，先問中醫師或藥師。</span><span class="ln " style="font-size:42px;color:#5a3418;letter-spacing:0px;line-height:1.15;">出自：臺灣中藥典第四版 基準方 006</span></div>
+<div class="panel" style="left:60px;top:483px;width:760px;height:177px"></div>
+<div class="t " data-role="背面 記法標題" style="left:84px;top:489px;width:300px;height:32px;align-items:flex-start;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:4px;">一句記法</span></div>
+<div class="t top" data-role="背面 記法內文" style="left:84px;top:521px;width:712px;height:131px;align-items:flex-start;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">人參、茯苓先報到，</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">炙甘草、白朮接著到，</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">生薑、大棗喊「全到！」</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">六味點齊，再照方表逐字核對。</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.15;">記法（記憶工具，不是藥典原文）；答題要對原文。</span></div>
+<div class="panel" style="left:60px;top:670px;width:760px;height:56px"></div>
+<div class="t " data-role="背面 對證內文" style="left:84px;top:674px;width:712px;height:48px;align-items:flex-start;" ><span class="ln " style="font-size:24px;color:#3a2415;letter-spacing:0px;line-height:1.3;">對證｜效能欄原文「益氣健脾」，用原表寫法</span></div>
+<button class="t btn modern-btn" data-role="現代應用" style="left:60px;top:740px;width:330px;height:70px;" type="button" data-f="sijunzi" aria-haspopup="dialog" aria-label="四君子湯：現代應用（點開看各則）"><span class="ln " style="font-size:30px;color:#fbecd0;letter-spacing:3px;">現代應用 ▸</span></button>
+<div class="t " data-role="背面 翻回提示" style="left:420px;top:748px;width:400px;height:54px;" ><span class="ln " style="font-size:24px;color:#6b3d1c;letter-spacing:2px;">再按一下翻回正面</span></div></div></div></div>
+<div class="fvar" data-f="baohe"><div class="t " data-role="掛牌 境界" style="left:588px;top:128px;width:154px;height:60px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">築基・脾胃</span></div>
+<div class="t " data-role="掛牌 週次" style="left:781px;top:128px;width:153px;height:60px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:2px;">第七週</span></div><div class="card" data-f="baohe" style="left:72px;top:217px;width:880px;height:1125px" role="button" tabindex="0" aria-label="保和丸丹方卡，按一下翻面"><div class="face front" style="background-position:-72px -217px"><div class="shift" style="left:-72px;top:-217px"><div class="t " data-role="小標 項次" style="left:148px;top:258px;width:138px;height:35px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">基準方 195</span></div>
+<div class="t " data-role="掛牌 關名" style="left:655px;top:268px;width:225px;height:43px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">七味點名・對回方表</span></div>
+<div class="t " data-role="方名" style="left:118px;top:305px;width:460px;height:71px;" ><span class="ln " style="font-size:46px;color:#3a2415;letter-spacing:10px;">保和丸</span></div>
+<div class="t " data-role="緞帶" style="left:621px;top:329px;width:285px;height:47px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">課堂方卡，不是處方</span></div>
+<div class="t " data-role="組成1" style="left:125px;top:418px;width:178px;height:63px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">山楂</span></div>
+<div class="t " data-role="組成2" style="left:326px;top:417px;width:176px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">神麴</span></div>
+<div class="t " data-role="組成3" style="left:524px;top:417px;width:177px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">半夏</span></div>
+<div class="t " data-role="組成4" style="left:722px;top:418px;width:178px;height:63px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">茯苓</span></div>
+<div class="cover" style="left:116px;top:498px;width:790px;height:80px"></div>
+<div class="slotbox" style="left:122px;top:502px;width:184px;height:72px"></div>
+<div class="slotbox" style="left:323px;top:502px;width:182px;height:72px"></div>
+<div class="slotbox" style="left:521px;top:502px;width:183px;height:72px"></div>
+<div class="slotbox" style="left:719px;top:502px;width:184px;height:72px"></div>
+<div class="t " data-role="組成5" style="left:125px;top:506px;width:178px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">陳皮</span></div>
+<div class="t " data-role="組成6" style="left:326px;top:506px;width:176px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">連翹</span></div>
+<div class="t " data-role="組成7" style="left:524px;top:506px;width:177px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">萊菔子</span></div>
+<div class="t " data-role="組成總數" style="left:722px;top:506px;width:178px;height:64px;" ><span class="ln " style="font-size:26px;color:#6b3d1c;letter-spacing:2px;">共七味</span></div>
+<div class="t " data-role="口訣" style="left:117px;top:597px;width:787px;height:51px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.12;">讀法提醒：七個座位，七張名牌。</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.12;">方名不報藥味；從第一味點到第七味，原字才算到。</span></div>
+<div class="t " data-role="效能與出處" style="left:118px;top:668px;width:788px;height:109px;" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:2px;line-height:1.5;">效能｜消積和胃</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.5;">出自：臺灣中藥典第四版 基準方 195</span></div>
+<div class="t " data-role="白話" style="left:118px;top:798px;width:787px;height:69px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.3;">方名看不出藥味；表上七味，少寫一味就會被退回。</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.3;">寫法照方表原字；另列個論的近似藥材不能代寫。</span></div>
+<div class="t " data-role="標籤列" style="left:117px;top:890px;width:789px;height:39px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.2;">築基必修｜第七週｜脾胃章｜闔書題池</span></div>
+<div class="t " data-role="左小面板 標題" style="left:141px;top:966px;width:177px;height:34px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:2px;line-height:1.2;">讀法提醒</span></div>
+<div class="t " data-role="左小面板 角標" style="left:404px;top:966px;width:79px;height:34px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.2;">讀法</span></div>
+<div class="t " data-role="左小面板 內文" style="left:133px;top:1022px;width:354px;height:174px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">七個座位，七張名牌。</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">從第一味點到第七味，</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">每張名牌照方表原字寫。</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.55;">本方不放口訣，直接對方表練。</span></div>
+<div class="t " data-role="右小面板 標題" style="left:543px;top:966px;width:170px;height:34px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:4px;line-height:1.2;">對證</span></div>
+<div class="t " data-role="右小面板 角標" style="left:806px;top:966px;width:79px;height:34px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.2;">原文</span></div>
+<div class="t " data-role="右小面板 內文" style="left:537px;top:1022px;width:355px;height:174px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:0px;line-height:1.6;">「消積和胃」</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.6;">核對效能欄，用原表寫法</span></div>
+<div class="t demo-tag round-tag" data-role="輪次標記" style="left:300px;top:256px;width:130px;height:40px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:2px;">第 1 輪</span></div></div><div class="t flip-hint" data-role="翻面提示" style="left:576px;top:1045px;width:212px;height:44px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:0px;">翻面看常用時機</span></div></div><div class="face back"><div class="t " data-role="背面 方名" style="left:60px;top:26px;width:760px;height:66px;" ><span class="ln " style="font-size:40px;color:#3a2415;letter-spacing:6px;">保和丸・背面</span></div>
+<div class="panel usage" style="left:60px;top:104px;width:760px;height:415px"></div>
+<div class="t top usage-t" data-role="背面 常用時機" style="left:76px;top:112px;width:728px;height:399px;align-items:flex-start;" ><span class="ln " style="font-size:46px;color:#6b3d1c;letter-spacing:4px;line-height:1.15;">常用時機</span><span class="ln " style="font-size:42px;color:#6b3d1c;letter-spacing:0px;line-height:1.15;">藥典記載的傳統用途</span><span class="ln " style="font-size:42px;color:#3a2415;letter-spacing:0px;line-height:1.15;">・傳統用於食積不化、水飲停滯，</span><span class="ln " style="font-size:42px;color:#3a2415;letter-spacing:0px;line-height:1.15;">消積調胃</span><span class="ln " style="font-size:42px;color:#3a2415;letter-spacing:0px;line-height:1.15;">・胸口到上腹悶脹、打嗝反酸、</span><span class="ln " style="font-size:42px;color:#3a2415;letter-spacing:0px;line-height:1.15;">肚子痛拉肚子</span><span class="ln " style="font-size:42px;color:#7a2e12;letter-spacing:0px;line-height:1.15;">想用之前，先問中醫師或藥師。</span><span class="ln " style="font-size:42px;color:#5a3418;letter-spacing:0px;line-height:1.15;">出自：臺灣中藥典第四版 基準方 195</span></div>
+<div class="panel" style="left:60px;top:531px;width:760px;height:177px"></div>
+<div class="t " data-role="背面 記法標題" style="left:84px;top:537px;width:300px;height:32px;align-items:flex-start;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:4px;">讀法提醒</span></div>
+<div class="t top" data-role="背面 記法內文" style="left:84px;top:569px;width:712px;height:131px;align-items:flex-start;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">七張名牌都到齊了嗎？</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">從第一味往下逐一核對，順序和用字都照方表。</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">山楂、神麴、半夏、茯苓、</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.15;">陳皮、連翹、萊菔子</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.15;">本方不放口訣；答題照方表原文。</span></div>
+<div class="panel" style="left:60px;top:718px;width:760px;height:56px"></div>
+<div class="t " data-role="背面 對證內文" style="left:84px;top:722px;width:712px;height:48px;align-items:flex-start;" ><span class="ln " style="font-size:24px;color:#3a2415;letter-spacing:0px;line-height:1.3;">對證｜效能欄原文「消積和胃」，用原表寫法</span></div>
+<button class="t btn modern-btn" data-role="現代應用" style="left:60px;top:788px;width:330px;height:70px;" type="button" data-f="baohe" aria-haspopup="dialog" aria-label="保和丸：現代應用（點開看各則）"><span class="ln " style="font-size:30px;color:#fbecd0;letter-spacing:3px;">現代應用 ▸</span></button>
+<div class="t " data-role="背面 翻回提示" style="left:420px;top:796px;width:400px;height:54px;" ><span class="ln " style="font-size:24px;color:#6b3d1c;letter-spacing:2px;">再按一下翻回正面</span></div></div></div></div>
+<button class="t btn" id="btn-review" data-role="左按鈕" style="left:63px;top:1380px;width:429px;height:73px;" type="button" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.15;">加入複習</span></button>
+<button class="t btn" id="btn-next" data-role="右按鈕" style="left:531px;top:1379px;width:430px;height:74px;" type="button" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;">去闔書</span></button>
+<button class="t btn btn-sub btn-back" id="btn-fm-map" data-role="回地圖" style="left:18px;top:18px;width:170px;height:64px;" type="button" ><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:2px;">回地圖</span></button>
+<div class="vdim" id="fm-dim" hidden></div><div class="vpanel" id="fm-modern" role="dialog" aria-modal="true" aria-labelledby="fm-mtitle" hidden style="left:52px;top:150px;width:920px"><div class="vp-title sm" id="fm-mtitle">現代應用</div><div class="vp-note mnote">研究與產品資料，不是療效保證。</div><div class="vp-note mlegend" id="fm-mlegend">L1＝藥典或官方許可證　L3＝研究文獻</div><div class="mlist" id="fm-mlist"></div><div class="msrc-row"><a class="msrc" id="fm-msrc" href="sources.html" target="_blank" rel="noopener">完整出處（附錄）↗</a></div><div class="mdraft mremind" id="fm-mremind">想用之前，先問中醫師或藥師。</div><div class="mdraft" id="fm-mdraft" hidden></div><div class="vp-btns"><button type="button" class="pbtn main" id="fm-mclose">收起</button></div></div></section>
+<section class="scr" id="s-daily" aria-label="每日一方" style="height:1535px"><img class="base" src="base/QC-daily.png" alt="" style="height:1535px"><div class="t " data-role="畫面標題" style="left:102px;top:96px;width:398px;height:85px;" ><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:10px;">每日一方</span></div>
+<div class="t " data-role="題型牌" style="left:567px;top:86px;width:383px;height:62px;" ><span class="ln " style="font-size:32px;color:#6b3d1c;letter-spacing:8px;">猜藥味</span></div>
+<div class="t " id="daily-date" data-role="日期小章" style="left:577px;top:175px;width:171px;height:46px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">十二月五日</span></div>
+<div class="t " id="daily-state" data-role="狀態小章" style="left:775px;top:175px;width:168px;height:46px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">選做・不計分</span></div>
+<div class="t " data-role="掛牌 章節" style="left:395px;top:259px;width:234px;height:47px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:2px;">課後選做</span></div>
+<div class="t " id="daily-q" data-role="本題" style="left:153px;top:318px;width:714px;height:99px;" ><span class="ln q-name" style="font-size:44px;color:#3a2415;letter-spacing:10px;line-height:1.25;">平胃散</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.25;">看方名，一次猜一味，最多六次</span></div>
+<div class="t " data-role="圖例（形狀＋顏色）" style="left:209px;top:447px;width:602px;height:38px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.2;"><span class="lg"><svg class="shape full" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#3f6b2a" stroke="#3f6b2a" stroke-width="2"/><path d="M7.4 12.4l3.1 3.1 6.1-6.6" fill="none" stroke="#fbecd0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>在方中</span><span class="lg"><svg class="shape half" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#7a5200" stroke-width="2.4"/><path d="M12 2.5 A9.5 9.5 0 0 0 12 21.5 Z" fill="#7a5200"/></svg>炮製字不同</span><span class="lg"><svg class="shape none" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8" fill="none" stroke="#5c544c" stroke-width="3"/></svg>不在方中</span></span></div>
+<div class="t numcell" data-role="第一猜 編號＋形狀" style="left:186px;top:531px;width:83px;height:58px;" data-row="0"><span class="ln " style="font-size:24px;color:#6b3d1c;letter-spacing:0px;"><span class="mk"><span class="shape-empty"></span></span><span class="num">一</span></span></div>
+<div class="t rowtxt" data-role="第一猜 內容" style="left:295px;top:532px;width:543px;height:55px;align-items:flex-start;padding:0 16px;" data-row="0"><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;"><b class="herb empty">＿＿</b><span class="fb" style="color:#6b5a48">還沒猜</span></span></div>
+<div class="t numcell" data-role="第二猜 編號＋形狀" style="left:186px;top:607px;width:84px;height:59px;" data-row="1"><span class="ln " style="font-size:24px;color:#6b3d1c;letter-spacing:0px;"><span class="mk"><span class="shape-empty"></span></span><span class="num">二</span></span></div>
+<div class="t rowtxt" data-role="第二猜 內容" style="left:295px;top:609px;width:543px;height:56px;align-items:flex-start;padding:0 16px;" data-row="1"><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;"><b class="herb empty">＿＿</b><span class="fb" style="color:#6b5a48">還沒猜</span></span></div>
+<div class="t numcell" data-role="第三猜 編號＋形狀" style="left:186px;top:686px;width:84px;height:59px;" data-row="2"><span class="ln " style="font-size:24px;color:#6b3d1c;letter-spacing:0px;"><span class="mk"><span class="shape-empty"></span></span><span class="num">三</span></span></div>
+<div class="t rowtxt" data-role="第三猜 內容" style="left:295px;top:688px;width:543px;height:55px;align-items:flex-start;padding:0 16px;" data-row="2"><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;"><b class="herb empty">＿＿</b><span class="fb" style="color:#6b5a48">還沒猜</span></span></div>
+<div class="t numcell" data-role="第四猜 編號＋形狀" style="left:186px;top:764px;width:84px;height:60px;" data-row="3"><span class="ln " style="font-size:24px;color:#6b3d1c;letter-spacing:0px;"><span class="mk"><span class="shape-empty"></span></span><span class="num">四</span></span></div>
+<div class="t rowtxt" data-role="第四猜 內容" style="left:295px;top:766px;width:543px;height:57px;align-items:flex-start;padding:0 16px;" data-row="3"><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;"><b class="herb empty">＿＿</b><span class="fb" style="color:#6b5a48">還沒猜</span></span></div>
+<div class="t numcell" data-role="第五猜 編號＋形狀" style="left:186px;top:843px;width:84px;height:60px;" data-row="4"><span class="ln " style="font-size:24px;color:#6b3d1c;letter-spacing:0px;"><span class="mk"><span class="shape-empty"></span></span><span class="num">五</span></span></div>
+<div class="t rowtxt" data-role="第五猜 內容" style="left:295px;top:845px;width:543px;height:57px;align-items:flex-start;padding:0 16px;" data-row="4"><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;"><b class="herb empty">＿＿</b><span class="fb" style="color:#6b5a48">還沒猜</span></span></div>
+<div class="t numcell" data-role="第六猜 編號＋形狀" style="left:186px;top:922px;width:84px;height:58px;" data-row="5"><span class="ln " style="font-size:24px;color:#6b3d1c;letter-spacing:0px;"><span class="mk"><span class="shape-empty"></span></span><span class="num">六</span></span></div>
+<div class="t rowtxt" data-role="第六猜 內容" style="left:295px;top:924px;width:543px;height:53px;align-items:flex-start;padding:0 16px;" data-row="5"><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;"><b class="herb empty">＿＿</b><span class="fb" style="color:#6b5a48">還沒猜</span></span></div>
+<div class="t " data-role="提示1 編號" style="left:153px;top:1030px;width:56px;height:32px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.2;">提</span></div>
+<div class="t " data-role="提示1" style="left:234px;top:1031px;width:641px;height:31px;align-items:flex-start;padding:0 12px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.2;">名字很像的藥要分清楚，猜錯會告訴你差在哪。</span></div>
+<div class="t " data-role="提示2 編號" style="left:153px;top:1080px;width:56px;height:33px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.2;">提</span></div>
+<div class="t " data-role="提示2" style="left:234px;top:1082px;width:641px;height:31px;align-items:flex-start;padding:0 12px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.2;">同一味只差炮製字，算半圓。</span></div>
+<div class="t " data-role="提示3 編號" style="left:153px;top:1131px;width:56px;height:34px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.2;">提</span></div>
+<div class="t " data-role="提示3" style="left:234px;top:1132px;width:641px;height:32px;align-items:flex-start;padding:0 12px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.2;">猜完或按「看完整藥味」，對照藥味、效能和出處。</span></div>
+<input class="inp" id="daily-inp" style="left:145px;top:1343px;width:475px;height:54px" placeholder="輸入一味藥名" aria-label="輸入一味藥名" autocomplete="off" enterkeyhint="done">
+<div class="vdim" id="daily-dim" hidden></div><div class="vpanel" id="daily-verify" role="dialog" aria-modal="true" aria-label="對證：平胃散" hidden style="left:110px;top:400px;width:804px;height:650px"><div class="vp-title" id="daily-vtitle">對證・平胃散</div><div class="vp-done" id="daily-done">本題已核對</div><div class="vp-sub" id="daily-score">方表的完整藥味</div><div class="vtiles" id="daily-tiles"><span class="vtile" data-h="陳皮"><span class="vmk"></span><span class="vh">陳皮</span></span><span class="vtile" data-h="厚朴"><span class="vmk"></span><span class="vh">厚朴</span></span><span class="vtile" data-h="炙甘草"><span class="vmk"></span><span class="vh">炙甘草</span></span><span class="vtile" data-h="蒼朮"><span class="vmk"></span><span class="vh">蒼朮</span></span><span class="vtile" data-h="生薑"><span class="vmk"></span><span class="vh">生薑</span></span><span class="vtile" data-h="大棗"><span class="vmk"></span><span class="vh">大棗</span></span></div><div class="vp-eff"><span class="vp-lb">效能</span><span id="daily-eff">燥濕健脾，理氣和中</span></div><div class="vp-src" id="daily-src"><div>第四版（現行）通則〈基準方〉197，印刷頁 128</div><div>第五版（已公告、尚未生效）通則〈基準方〉197，印刷頁 150</div></div><div class="vp-btns"><button type="button" class="pbtn sub" id="daily-back">看我猜的</button><button type="button" class="pbtn main" id="daily-go">收起答案，回地圖</button></div></div>
+<div class="t combo" id="daily-combo" data-role="連對" style="left:706px;top:0px;width:126px;height:38px;" hidden aria-live="polite"><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:1px;">連對 2 味</span></div>
+<button class="t btn" id="btn-submit" data-role="藍色按鈕" style="left:654px;top:1332px;width:233px;height:73px;" type="button" ><span class="ln " style="font-size:30px;color:#fbecd0;letter-spacing:4px;">交答案</span></button>
+<button class="t btn btn-sub" id="btn-full" data-role="次按鈕" style="left:362px;top:1414px;width:300px;height:52px;" type="button" ><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:2px;">看完整藥味</span></button>
+<button class="t btn btn-sub" id="btn-daily-map" data-role="回地圖" style="left:140px;top:1414px;width:200px;height:52px;" type="button" ><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:2px;">回地圖</span></button>
+<div class="vdim gc-dim" id="gc-dim" hidden></div><div class="vpanel gcard" id="gc-card" role="dialog" aria-modal="true" aria-labelledby="gc-title" data-role="甘草說明卡" hidden><div class="gc-title" id="gc-title">原方是炙甘草</div><div class="gc-body" id="gc-body"><p class="gc-p">藥典平胃散基準方寫的是炙甘草，不是生甘草。</p><p class="gc-p">甘草（生）沒經過蜜炙，還能潤肺止咳、祛痰。</p><p class="gc-p">炙甘草是甘草片用蜂蜜拌炒，功能偏補脾和胃、益氣復脈。</p><p class="gc-p">炮製和這項功能出自第五版（已公告、尚未生效）；<br>現行第四版〈甘草〉個論未另列炙甘草炮製品專項。</p><p class="gc-p">為什麼用炙甘草？藥典沒寫原因。</p><p class="gc-p">《醫方集解》的說法是：這方在燥濕之餘，也兼顧補脾和胃。</p></div><div class="vp-btns"><button type="button" class="pbtn main gc-ok" id="gc-ok">知道了</button></div></div></section>
+<section class="scr" id="s-closedbook" aria-label="闔書作答" style="height:1536px"><img class="base" src="base/QC-closedbook.png" alt="" style="height:1536px"><div class="cb-page" aria-hidden="true"></div>
+<div class="cb-seal" id="cb-seal" aria-hidden="true"><span class="cb-seal-t">闔</span></div>
+<div class="t " data-role="畫面標題" style="left:70px;top:121px;width:419px;height:86px;" ><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:10px;">闔書作答</span></div>
+<div class="t " id="cb-week" data-role="掛牌 境界" style="left:563px;top:131px;width:182px;height:70px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">築基・第七週</span></div>
+<div class="t " id="tag-closed" data-role="掛牌 狀態" style="left:778px;top:131px;width:186px;height:71px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">原文已闔上</span></div>
+<div class="t " data-role="題目標籤" style="left:83px;top:288px;width:168px;height:76px;" ><span class="ln " style="font-size:28px;color:#6b3d1c;letter-spacing:2px;">方卡點名</span></div>
+<div class="t " id="cb-q" data-role="本題" style="left:283px;top:263px;width:491px;height:112px;" ><span class="ln q-name" style="font-size:44px;color:#3a2415;letter-spacing:10px;line-height:1.18;">平胃散</span><span class="ln q-practice" style="font-size:22px;color:#7a2e12;letter-spacing:2px;line-height:1.18;">練習・不影響突破</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.18;">憑記憶寫出方中藥味，再寫效能</span></div>
+<div class="t " data-role="說明條" style="left:117px;top:408px;width:790px;height:44px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.2;">闔書作答，不翻原文；不會就先留空（藍字＝你填的）</span></div>
+<div class="sheet cb-ans" data-role="作答區（蓋住原 7 格）" style="left:178px;top:504px;width:728px;height:340px"><div class="sheet-row herbs"><span class="sheet-lb">藥味</span><div class="chips" id="chips"><button type="button" class="addcell" id="add-btn">＋ 加一味</button><div class="add-form" id="add-form" hidden><input id="add-inp" aria-label="藥名" placeholder="藥名" autocomplete="off" enterkeyhint="done"><button type="button" id="add-ok">加入</button><button type="button" id="add-close" aria-label="收起輸入框">收起</button></div></div></div><div class="sheet-row eff"><span class="sheet-lb">效能</span><input class="effline" id="eff-inp" placeholder="寫下效能" aria-label="效能" autocomplete="off"></div></div>
+<div class="t cb-ans cb-hint cb-hint-lb" data-role="提示標籤" style="left:185px;top:855px;width:150px;height:85px;" ><span class="ln " style="font-size:28px;color:#6b3d1c;letter-spacing:6px;">提示</span></div>
+<div class="t cb-ans cb-hint cb-hint-tx" id="cb-hint" data-role="提示內容" style="left:350px;top:855px;width:535px;height:85px;align-items:flex-start;padding:0 20px;" ><span class="ln " style="font-size:24px;color:#3a2415;letter-spacing:0px;">想想：它處理的是哪一個臟腑的濕？</span></div>
+<div class="t cb-ans" id="cb-status" data-role="暫存狀態" style="left:200px;top:958px;width:690px;height:44px;" aria-live="polite"><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;">還沒暫存</span></div>
+<button class="t btn" id="btn-save" data-role="左按鈕" style="left:49px;top:1267px;width:291px;height:90px;" type="button" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:8px;">暫存</span></button>
+<button class="t btn locked" id="btn-orig" data-role="中按鈕（灰，闔書中鎖定）" style="left:372px;top:1267px;width:280px;height:93px;" type="button" aria-disabled="true"><span class="ln " style="font-size:28px;color:#4a3f36;letter-spacing:4px;line-height:1.15;">重看對證</span><span class="ln " style="font-size:22px;color:#3e342c;letter-spacing:2px;line-height:1.15;">闔書中</span></button>
+<button class="t btn" id="btn-hand" data-role="右按鈕" style="left:684px;top:1268px;width:292px;height:90px;" type="button" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:8px;">交卷</span></button>
+<button class="t btn btn-sub btn-back" id="btn-cb-map" data-role="回地圖" style="left:18px;top:18px;width:170px;height:64px;" type="button" ><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:2px;">回地圖</span></button>
+<div class="bookfx" id="bookfx" aria-hidden="true"><div class="bk-shade"></div><div class="bk-cover"><div class="cv cv-front"></div></div></div>
+<img class="cb-spine" src="art/cb-spine.png" alt="" aria-hidden="true">
+<div class="vdim" id="cb-dim" hidden></div><div class="vpanel" id="cb-verify" role="dialog" aria-modal="true" aria-label="對證：平胃散" hidden style="left:112px;top:466px;width:800px;height:780px"><div class="vp-title" id="cb-vtitle">對證・平胃散</div><div class="vp-combo" id="cb-combo" aria-hidden="true" hidden></div><div class="vp-cheer" id="cb-cheer" hidden></div><div class="vp-sub" id="cb-result"></div><div class="vp-lb2">你寫的藥味</div><div class="vlist" id="cb-list"></div><div class="vp-lb2">方表藥味</div><div class="vp-ans" id="cb-ans">陳皮、厚朴、炙甘草、蒼朮、生薑、大棗</div><div class="vp-eff" id="cb-eff"></div><div class="vp-src" id="cb-src"><div>第四版（現行）通則〈基準方〉197，印刷頁 128</div><div>第五版（已公告、尚未生效）通則〈基準方〉197，印刷頁 150</div></div><div class="vp-btns"><button type="button" class="pbtn main" id="cb-next">回地圖</button></div></div><div class="vpanel" id="cb-leave" role="dialog" aria-modal="true" aria-label="回地圖？" hidden style="left:152px;top:560px;width:720px;height:300px"><div class="vp-title sm">回地圖？</div><div class="vp-note">已填的內容會暫存，回來時原文仍闔著。</div><div class="vp-btns"><button type="button" class="pbtn sub" id="cb-leave-stay">繼續作答</button><button type="button" class="pbtn main" id="cb-leave-go">回地圖</button></div></div></section>
+<section class="scr" id="s-penalty" aria-label="訂正" style="height:1536px"><img class="base" src="base/QC-penalty.png" alt="" style="height:1536px"><div class="pen-por" aria-hidden="true"><img id="pen-char" src="art/char-sad.png" alt="" data-pose="sad"></div>
+<div class="t " data-role="畫面標題" style="left:86px;top:115px;width:409px;height:80px;" ><span class="ln " style="font-size:46px;color:#3a2415;letter-spacing:10px;">訂正</span></div>
+<div class="t " id="pen-state" data-role="狀態牌" style="left:561px;top:115px;width:393px;height:80px;" ><span class="ln " style="font-size:28px;color:#6b3d1c;letter-spacing:1px;">訂正中・不影響突破</span></div>
+<div class="t " data-role="頭像旁小牌" style="left:641px;top:304px;width:197px;height:185px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.3;">訂正次數</span><span class="ln " style="font-size:46px;color:#3a2415;letter-spacing:6px;line-height:1.3;">不限</span><span class="ln pen-rest" style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.3;">不影響突破</span></div>
+<div class="t " id="pen-say" data-role="大牌一句話" style="left:98px;top:604px;width:828px;height:105px;" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:0px;">對照平胃散的方表，看看這次哪裡不一樣。</span></div>
+<div class="t " data-role="小標" style="left:264px;top:757px;width:495px;height:60px;" ><span class="ln " style="font-size:32px;color:#6b3d1c;letter-spacing:8px;">訂正三步</span></div>
+<button class="t stp-num stp" data-role="步驟一 編號（按鈕）" style="left:137px;top:892px;width:68px;height:58px;" type="button" data-step="0" aria-pressed="false" aria-label="第一步：對照方表：逐項看這次寫錯、漏寫的地方" disabled><span class="ln " style="font-size:30px;color:#6b3d1c;letter-spacing:0px;"><span class="stp-n">一</span><span class="stp-ok" aria-hidden="true">✓</span></span></button>
+<div class="t stp-txt" data-role="步驟一" style="left:236px;top:890px;width:654px;height:66px;align-items:flex-start;padding:0 16px;" data-step="0"><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;">對照方表：逐項看這次寫錯、漏寫的地方</span></div>
+<button class="t stp-num stp" data-role="步驟二 編號（按鈕）" style="left:137px;top:984px;width:68px;height:59px;" type="button" data-step="1" aria-pressed="false" aria-label="第二步：換一題：考同一首方，答對才算完成" disabled><span class="ln " style="font-size:30px;color:#6b3d1c;letter-spacing:0px;"><span class="stp-n">二</span><span class="stp-ok" aria-hidden="true">✓</span></span></button>
+<div class="t stp-txt" data-role="步驟二" style="left:236px;top:982px;width:654px;height:66px;align-items:flex-start;padding:0 16px;" data-step="1"><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;">換一題：考同一首方，答對才算完成</span></div>
+<button class="t stp-num stp" data-role="步驟三 編號（按鈕）" style="left:137px;top:1077px;width:68px;height:60px;" type="button" data-step="2" aria-pressed="false" aria-label="第三步：記一下：看記法和方表重點，按「記住了」" disabled><span class="ln " style="font-size:30px;color:#6b3d1c;letter-spacing:0px;"><span class="stp-n">三</span><span class="stp-ok" aria-hidden="true">✓</span></span></button>
+<div class="t stp-txt" data-role="步驟三" style="left:236px;top:1074px;width:654px;height:68px;align-items:flex-start;padding:0 16px;" data-step="2"><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;">記一下：看記法和方表重點，按「記住了」</span></div>
+<div class="cover pen-btncover" style="left:160px;top:1200px;width:704px;height:138px;background-image:url(data:image/png;base64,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)"></div>
+<button class="t btn btn-sub pen-b" id="btn-pen-map" data-role="回地圖" style="left:172px;top:1222px;width:320px;height:96px;" type="button" ><span class="ln " style="font-size:36px;color:#3a2415;letter-spacing:6px;">回地圖</span></button>
+<button class="t btn pen-b pen-main" id="btn-redo" data-role="再闔書一次" style="left:532px;top:1222px;width:320px;height:96px;" type="button" hidden><span class="ln " style="font-size:34px;color:#fbecd0;letter-spacing:4px;">再闔書一次</span></button>
+<div class="t " id="pen-foot" data-role="下方小字" style="left:152px;top:1345px;width:718px;height:39px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.2;">訂正只是練習：不影響突破，課程、查庫、對證照常</span></div>
+<div class="vdim" id="pen-dim" hidden></div><div class="vpanel" id="pen-s1" role="dialog" aria-modal="true" aria-label="第一步：對照方表" hidden style="left:40px;top:300px;width:944px;height:900px"><div class="vp-title sm">第一步・對照方表</div><div class="vp-note" id="s1-sub">逐項看完，按「對照過了」</div><div class="s1-cols"><div class="s1-left"><div class="vp-lb2">這次的錯處</div><div class="s1-list" id="s1-list"></div></div><div class="s1-right"><div class="vp-lb2" id="s1-ftitle">方表・平胃散</div><div class="s1-herbs" id="s1-herbs"></div><div class="s1-eff" id="s1-eff"></div><div class="s1-src" id="s1-src"></div></div></div><div class="vp-btns"><button type="button" class="pbtn main" id="s1-done" disabled>這一步完成</button></div></div><div class="vpanel" id="pen-quiz" role="dialog" aria-modal="true" aria-label="第二步：換一題" hidden style="left:52px;top:700px;width:920px;height:492px"><div class="vp-title sm">第二步・換一題</div><div class="vp-q" id="quiz-q">下面哪一張是平胃散的方表？</div><div class="qopts" id="qopts"><button type="button" class="qopt" data-o="a" data-fb="白朮和蒼朮是不同的藥，平胃散用蒼朮。">陳皮、厚朴、炙甘草、白朮、生薑、大棗</button><button type="button" class="qopt" data-o="b" data-ok data-fb="答對了：陳皮、厚朴、炙甘草、蒼朮、生薑、大棗">陳皮、厚朴、炙甘草、蒼朮、生薑、大棗</button><button type="button" class="qopt" data-o="c" data-fb="橘皮和陳皮算不同味，方表寫陳皮。">橘皮、厚朴、炙甘草、蒼朮、生薑、大棗</button></div><div class="vp-note" id="quiz-fb" aria-live="polite">選對才算完成這一步</div></div><div class="vpanel" id="pen-s3" role="dialog" aria-modal="true" aria-label="第三步：記一下" hidden style="left:52px;top:380px;width:920px;height:740px"><div class="vp-title sm">第三步・記一下</div><div class="vp-lb2" id="s3-memo-lb">一句記法</div><div class="s3-memo" id="s3-memo"></div><div class="vp-lb2">方表重點</div><div class="s3-key" id="s3-key"></div><div class="vp-btns"><button type="button" class="pbtn main" id="s3-ok">記住了</button></div></div></section><div id="ink"></div><div id="toast" role="status" aria-live="polite"></div><div id="tap"></div></div></div><div id="ui"></div><div id="dock" aria-label="操作列"><div id="dock-toast" aria-hidden="true"></div><div class="dk" data-scr="map"><div class="dkr"><button type="button" class="dkb main" data-proxy="#btn-today" id="dk-today">進今日關卡</button></div><div class="dkr"><button type="button" class="dkb" data-proxy="#btn-daily" >每日一方（課後選做）</button></div></div><div class="dk" data-scr="formula"><div class="dkr"><button type="button" class="dkb" data-proxy=".fvar.on .card" >翻面</button><button type="button" class="dkb" data-proxy="#btn-review" data-mirror >加入複習</button></div><div class="dkr"><button type="button" class="dkb" data-proxy="#btn-fm-map" >回地圖</button><button type="button" class="dkb main" data-proxy="#btn-next" data-mirror >去闔書</button></div></div><div class="dk" data-scr="daily"><div class="dkr"><span class="dk-slot" data-slot="#daily-inp"></span><button type="button" class="dkb main" data-proxy="#btn-submit" data-mirror style="flex:none;min-width:110px">交答案</button></div><div class="dkr"><button type="button" class="dkb" data-proxy="#btn-full" >看完整藥味</button><button type="button" class="dkb" data-proxy="#btn-daily-map" >回地圖</button></div></div><div class="dk" data-scr="closedbook"><div class="dkr dk-in"><span class="dk-lb">藥味</span><span class="dk-slot" data-slot="#add-inp"></span><button type="button" class="dkb" data-proxy="#add-ok" style="flex:none;min-width:76px">加入</button></div><div class="dkr dk-in"><span class="dk-lb">效能</span><span class="dk-slot" data-slot="#eff-inp"></span></div><div class="dkr"><button type="button" class="dkb" data-proxy="#btn-cb-map" >回地圖</button><button type="button" class="dkb" data-proxy="#btn-save" data-mirror >暫存</button><button type="button" class="dkb" data-proxy="#btn-orig" data-mirror >重看對證</button><button type="button" class="dkb main" data-proxy="#btn-hand" data-mirror >交卷</button></div></div><div class="dk" data-scr="penalty"><div class="dkr"><button type="button" class="dkb" data-proxy="#s-penalty .stp[data-step=&quot;0&quot;]" data-mirror >第一步</button><button type="button" class="dkb" data-proxy="#s-penalty .stp[data-step=&quot;1&quot;]" data-mirror >第二步</button><button type="button" class="dkb" data-proxy="#s-penalty .stp[data-step=&quot;2&quot;]" data-mirror >第三步</button></div><div class="dkr"><button type="button" class="dkb" data-proxy="#btn-pen-map" data-mirror >回地圖</button><button type="button" class="dkb main" data-proxy="#btn-redo" data-mirror >再闔書一次</button></div></div></div><div id="mini-ov" hidden></div><button type="button" id="sfx-btn" aria-label="音效：開" title="音效：開"><span class="sfx-ic" aria-hidden="true">🔊</span></button><script>window.__FD={"pool": ["pingwei", "sijunzi", "baohe"], "f": {"sijunzi": {"id": "sijunzi", "no": "006", "name": "四君子湯", "realm": "煉氣・序章", "week": "第一週", "chap": "序章", "hang": "名叫四君・表上六味", "herbs": ["人參", "茯苓", "炙甘草", "白朮", "生薑", "大棗"], "eff": "益氣健脾", "p4": "113", "p5": "136", "memo": ["人參、茯苓先報到，", "炙甘草、白朮接著到，", "生薑、大棗喊「全到！」"], "plain": ["名字叫四君子，表上卻是六味。只點四味就交，會被退回。"], "cb_hint": "想想：炮製字照方表寫，效能照原文字。", "gc_why": ["為什麼用炙甘草？藥典沒寫原因。"], "swaps": [["白朮", "蒼朮", "蒼朮和白朮是不同的藥，四君子湯用白朮。"], ["茯苓", "赤茯苓", "赤茯苓和茯苓算不同味，方表寫茯苓。"], ["人參", "黨參", "黨參和人參是不同的藥，方表寫人參。"], ["生薑", "乾薑", "乾薑和生薑不同，方表寫生薑。"]], "memo_note": "記法（記憶工具，不是藥典原文）", "memo_title": "一句記法", "src4": "第四版（現行）通則〈基準方〉006，印刷頁 113", "src5": "第五版（已公告、尚未生效）通則〈基準方〉006，印刷頁 136"}, "shaoyao": {"id": "shaoyao", "no": "116", "name": "芍藥甘草湯", "realm": "築基・酸痛", "week": "第九週", "chap": "酸痛章", "hang": "方名就是組成", "herbs": ["白芍", "炙甘草"], "eff": "緩急止痛", "p4": "122", "p5": "144", "memo": ["白芍配炙甘草", "一酸一甜，把緊的放鬆。"], "plain": ["方名直接寫出組成；甘草要寫成「炙甘草」，別漏「炙」字。"], "cb_hint": "想想：炮製字照方表寫，效能照原文字。", "gc_why": ["為什麼用炙甘草？藥典沒寫原因。"], "swaps": [["白芍", "赤芍", "赤芍和白芍不同，方表寫白芍。"]], "memo_note": "記法（記憶工具，不是藥典原文）", "memo_title": "一句記法", "src4": "第四版（現行）通則〈基準方〉116，印刷頁 122", "src5": "第五版（已公告、尚未生效）通則〈基準方〉116，印刷頁 144"}, "pingwei": {"id": "pingwei", "no": "197", "name": "平胃散", "realm": "築基・脾胃", "week": "第七週", "chap": "脾胃章", "hang": "六味點名・對回方表", "herbs": ["陳皮", "厚朴", "炙甘草", "蒼朮", "生薑", "大棗"], "eff": "燥濕健脾，理氣和中", "p4": "128", "p5": "150", "memo": ["陳皮厚朴先上場，", "炙草蒼朮跟著走，", "薑棗兩味來收尾。"], "plain": ["方名看不出藥味。用的是蒼朮，不是白朮；", "用陳皮，不是橘皮；甘草要寫成「炙甘草」。"], "cb_hint": "想想：它處理的是哪一個臟腑的濕？", "gc_why": ["為什麼用炙甘草？藥典沒寫原因。", "《醫方集解》的說法是：這方在燥濕之餘，也兼顧補脾和胃。"], "swaps": [["蒼朮", "白朮", "白朮和蒼朮是不同的藥，平胃散用蒼朮。"], ["陳皮", "橘皮", "橘皮和陳皮算不同味，方表寫陳皮。"], ["生薑", "乾薑", "乾薑和生薑不同，方表寫生薑。"]], "memo_note": "記法（記憶工具，不是藥典原文）", "memo_title": "一句記法", "src4": "第四版（現行）通則〈基準方〉197，印刷頁 128", "src5": "第五版（已公告、尚未生效）通則〈基準方〉197，印刷頁 150"}, "baohe": {"id": "baohe", "no": "195", "name": "保和丸", "realm": "築基・脾胃", "week": "第七週", "chap": "脾胃章", "hang": "七味點名・對回方表", "herbs": ["山楂", "神麴", "半夏", "茯苓", "陳皮", "連翹", "萊菔子"], "eff": "消積和胃", "p4": "128", "p5": "150", "memo": ["七個座位，七張名牌。", "從第一味點到第七味，", "每張名牌照方表原字寫。"], "plain": ["方名看不出藥味；表上七味，少寫一味就會被退回。", "寫法照方表原字；另列個論的近似藥材不能代寫。"], "cb_hint": "想想：炮製字照方表寫，效能照原文字。", "gc_why": [], "swaps": [["陳皮", "橘皮", "回看第五味：方表寫陳皮。陳皮和橘皮分列個論，本題照方表給分。"], ["茯苓", "茯神", "回看第四味：方表寫茯苓。茯神是抱有松根的茯苓菌核，藥典另列個論。"]], "memo_note": "本方不放口訣，直接對方表練。", "memo_title": "讀法提醒", "src4": "第四版（現行）通則〈基準方〉195，印刷頁 128", "src5": "第五版（已公告、尚未生效）通則〈基準方〉195，印刷頁 150"}}, "gc_lines": ["藥典平胃散基準方寫的是炙甘草，不是生甘草。", "甘草（生）沒經過蜜炙，還能潤肺止咳、祛痰。", "炙甘草是甘草片用蜂蜜拌炒，功能偏補脾和胃、益氣復脈。", "炮製和這項功能出自第五版（已公告、尚未生效）；\n現行第四版〈甘草〉個論未另列炙甘草炮製品專項。", "為什麼用炙甘草？藥典沒寫原因。", "《醫方集解》的說法是：這方在燥濕之餘，也兼顧補脾和胃。"], "usage": {"_common": {"title": "常用時機", "title_sub": "藥典記載的傳統用途", "remind": "想用之前，先問中醫師或藥師。", "modern_title": "現代應用", "modern_note": "研究與產品資料，不是療效保證。", "legend": "L1＝藥典或官方許可證　L3＝研究文獻", "link_text": "完整出處（附錄）↗", "draft_note": "", "checked": "2026-12-06"}, "sijunzi": {"usage": ["傳統用於脾胃氣虛，扶助消化", "吃得少、消化不好、臉色偏白、大便稀軟"], "remind": "想用之前，先問中醫師或藥師。", "src_short": "出自：臺灣中藥典第四版 基準方 006", "modern": [{"L": "L1", "card": "成藥內服液：藥味和方表相應；劑型不同，供讀標，不是研究。"}, {"L": "L3", "card": "成人慢性疲勞試驗：和安慰劑比，結果不顯著；製劑不同（只有四味）。"}]}, "pingwei": {"usage": ["傳統用於脾胃濕阻，化濕、調順脾胃", "上腹肚子脹滿、噁心嘔吐、打嗝反酸"], "remind": "想用之前，先問中醫師或藥師。", "src_short": "出自：臺灣中藥典第四版 基準方 197", "modern": [{"L": "L1", "card": "成藥散劑：藥味相同，配比不同；供讀標，不是研究。"}, {"L": "L3", "card": "韓國成人消化不良試驗：六週症狀分數比一般照護組降得多；對照非安慰劑、參與者知道分組、製劑不同。"}]}, "baohe": {"usage": ["傳統用於食積不化、水飲停滯，消積調胃", "胸口到上腹悶脹、打嗝反酸、肚子痛拉肚子"], "remind": "想用之前，先問中醫師或藥師。", "src_short": "出自：臺灣中藥典第四版 基準方 195", "modern": [{"L": "L1", "card": "成藥丸劑：七味比例和方表相同，另加蜂蜜；供讀標，不是研究。"}], "none": "研究：查不到單用保和丸的人體對照研究。"}}};</script><script>(function(){
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+const stage = $('#stage'), wrap = $('#wrap');
+
+/* ── 時鐘：平常用 setTimeout；錄影時由 window.__seek(t) 逐格推進（CSS 動畫一併對齊） ── */
+const CLK = {rec:false, t:0, timers:[], anims:new Map()};
+function sleep(ms, keep){
+  if (RM && !keep) ms = Math.min(ms, 60);
+  if (!CLK.rec) return new Promise(r => setTimeout(r, ms));
+  return new Promise(r => CLK.timers.push({at: CLK.t + ms, r}));
+}
+function syncAnims(){
+  for (const a of document.getAnimations()){
+    if (!CLK.anims.has(a)){ a.pause(); CLK.anims.set(a, CLK.t - (a.currentTime || 0)); }
+    a.currentTime = Math.max(0, CLK.t - CLK.anims.get(a));
+  }
+}
+const tick = () => new Promise(r => setTimeout(r, 0));
+window.__rec = function(){ CLK.rec = true; CLK.t = 0; syncAnims(); };
+window.__seek = async function(t){
+  CLK.t = t;
+  for (let guard = 0; guard < 20; guard++){
+    const due = CLK.timers.filter(x => x.at <= t);
+    if (!due.length) break;
+    CLK.timers = CLK.timers.filter(x => x.at > t);
+    due.forEach(x => x.r());
+    await tick(); await tick();
+    syncAnims();
+  }
+  syncAnims();
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+window.__tap = function(sel){
+  const el = typeof sel === 'string' ? $(sel) : sel;
+  const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1024;
+  const tap = $('#tap');
+  tap.style.left = ((r.left + r.width/2 - sr.left) / k) + 'px';
+  tap.style.top = ((r.top + r.height/2 - sr.top) / k) + 'px';
+  tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go');
+  el.click();
+};
+
+/* ── 縮放 ──
+   桌面（含平板）：1024×1536 畫面依視窗等比縮放、置中，兩側／上下是和畫面同色系的木色背景。
+   手機（寬 ≤ 600，或 ?phone=1；?desktop=1 強制桌面）：畫面填滿寬度貼頂，下方 dock 放真實字級的輸入框與按鈕（見檔尾 PHONE） */
+const QS = new URLSearchParams(location.search);
+const wantPhone = () => QS.has('phone') ? QS.get('phone') !== '0' : QS.has('desktop') ? false : innerWidth <= 600;
+function fit(){
+  if (document.documentElement.classList.contains('phone')){
+    const k = innerWidth / 1024, H = 1536 * k, dock = $('#dock');
+    wrap.style.transform = `scale(${k})`; wrap.style.left = '0px'; wrap.style.top = '0px';
+    dock.style.top = H + 'px'; dock.style.minHeight = Math.max(0, innerHeight - H) + 'px';
+    return;
+  }
+  const k = Math.min(innerWidth / 1024, innerHeight / 1536);
+  wrap.style.transform = `scale(${k})`;
+  wrap.style.left = ((innerWidth - 1024 * k) / 2) + 'px';
+  wrap.style.top = ((innerHeight - 1536 * k) / 2) + 'px';
+  // decide-r3 (a)：音效鈕放畫面右側外緣；兩側沒空間時放上方外緣；都沒有時才放進畫面右上角的空白帶
+  const sb = $('#sfx-btn'); if (!sb) return;
+  const sx = (innerWidth - 1024 * k) / 2, sy = (innerHeight - 1536 * k) / 2, R = sx + 1024 * k;
+  if (sx >= 60){ sb.style.left = (R + 8) + 'px'; sb.style.top = (sy + 8) + 'px'; }
+  else if (sy >= 52){ sb.style.left = (R - 52) + 'px'; sb.style.top = (sy - 50) + 'px'; }
+  else { sb.style.left = (R - 50) + 'px'; sb.style.top = (sy + 2) + 'px'; }
+}
+addEventListener('resize', () => { if (window.__phoneMode) __phoneMode(wantPhone()); fit(); }); fit();
+
+/* ── 本機記錄（localStorage；只存在這台瀏覽器，示意用） ── */
+const LS = {
+  get(k, d){ try { const v = localStorage.getItem('zbdg.' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('zbdg.' + k, JSON.stringify(v)); return true; } catch(e){ return false; } },
+  del(k){ try { localStorage.removeItem('zbdg.' + k); } catch(e){} }
+};
+
+/* ── decide-r3 (a) 主線短音效＋靜音鈕（負責人 2026-12-06 13:40「照建議」） ──
+   只兩個時機：「闔」印壓實＝輕「咚」；交卷揭曉每個「到！」＝短「叮」（一次揭曉最多 6 聲）。其他地方不出聲、不震動。
+   WebAudio 合成，不載外部檔。使用者第一次真的點擊／觸控／按鍵（isTrusted）後才建立／resume AudioContext；
+   之前的呼叫安靜略過、不排隊補播。靜音存 localStorage「zbdg-sfx-muted」（不可用時只記在記憶體），和小遊戲的喇叭鈕各自獨立。 */
+const SND = (() => {
+  const KEY = 'zbdg-sfx-muted', btn = $('#sfx-btn');
+  let muted = false, ac = null, plays = 0, w0 = 0, span = 0;
+  try { muted = localStorage.getItem(KEY) === '1'; } catch(e){}
+  function arm(e){
+    if (!e.isTrusted) return;
+    try {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!ac && C) ac = new C();
+      if (ac && ac.state === 'suspended') ac.resume().catch(() => {});
+    } catch(e){}
+  }
+  ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(t => addEventListener(t, arm, {capture: true, passive: true}));
+  const live = () => !muted && ac && ac.state === 'running';
+  function tone(f, d, vol, at, type, slide){
+    const t = ac.currentTime + (at || 0), o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.02);
+  }
+  const DING = [1047, 1175, 1319, 1568, 1760, 2093];
+  function paint(){
+    if (!btn) return;
+    const lb = muted ? '音效：關' : '音效：開';
+    btn.setAttribute('aria-label', lb); btn.title = lb; btn.classList.toggle('off', muted);
+    btn.firstElementChild.textContent = muted ? '🔇' : '🔊';
+  }
+  if (btn) btn.addEventListener('click', () => {
+    muted = !muted; paint();
+    try { localStorage.setItem(KEY, muted ? '1' : '0'); } catch(e){}
+  });
+  paint();
+  window.__sfx = () => ({muted, ctx: ac ? ac.state : 'none', plays, span: +span.toFixed(3)});
+  return {
+    thud(){ if (!live()) return; try { tone(160, .18, .14, 0, 'sine', .55); tone(95, .22, .09, .01, 'triangle'); plays++; } catch(e){} },
+    // 一次揭曉的叮聲從第一聲起算 1.35 秒內才響（含尾音總長 < 1.5 秒）；錯的藥味夾在中間拖太久時，後面的略過
+    ding(i, at){ if (!live()) return; try { const t = ac.currentTime + (at || 0); if (!i) w0 = t; if (t - w0 > 1.35) return;
+      tone(DING[i % 6], .13, .06, at || 0, 'sine'); plays++; span = t - w0 + .15; } catch(e){} }
+  };
+})();
+
+/* ── 方劑資料與輪換（負責人 2026-12-05 20:02） ──
+   每輪只選一首方：丹方卡 → 闔書 → 交卷 → 訂正全程同一首；本輪結束（過關後回地圖、或訂正後「再闔書一次」／「回地圖」）
+   才換下一首，在 FD.pool（2–3 首）裡輪流。資料全在 build.py FORMULAS（window.__FD），新增一首只要加一筆。
+   localStorage：round＝{n 第幾輪, f 當輪方}；dailyOpen＝{n, f} 上一個做完的輪（每日一方用那一首）。
+   ?fresh 重置回第 1 輪；?f=<id> 強制當輪方（QC／錄影）。 */
+const FD = window.__FD, POOL = FD.pool, FX = id => FD.f[id];
+const QF = QS.get('f');
+const FORCED = QF && FD.f[QF] ? QF : null;
+if (QS.has('fresh')) ['review', 'draft', 'round', 'dailyOpen', 'furnLit'].forEach(LS.del);
+let RS = LS.get('round', null);
+if (!RS || !FD.f[RS.f]) RS = {n: 1, f: POOL[0]};
+if (FORCED) RS.f = FORCED;
+LS.set('round', RS);
+const nextOf = f => POOL[(POOL.indexOf(f) + 1) % POOL.length] || POOL[0];
+function advanceRound(){
+  LS.set('dailyOpen', {n: RS.n, f: RS.f});       // 剛學完的那一首開放每日一方（課後選做）
+  LS.set('furnLit', RS.n);                        // 爐火（R2 負責人核可）：剛交卷回地圖這一刻旺火；進新一輪時 startRound() 清掉
+  RS = {n: RS.n + 1, f: nextOf(RS.f)}; LS.set('round', RS);
+  LS.del('draft'); cb.f = null; lastHand = null;
+  applyRound();
+}
+// 開始新一輪（地圖「進今日關卡」／今日關卡亭牌、訂正後「再闔書一次」）：爐火熄回小火，直到這一輪交卷（advanceRound）
+function startRound(){ LS.del('furnLit'); }
+// 每日一方：當輪闔書過關或訂正做完後才開放，用剛學完的那一首；和當輪方相同時不開（避免先亮出闔書答案）
+function dailyOpenF(){ const d = LS.get('dailyOpen', null); return d && FD.f[d.f] && d.f !== RS.f ? d.f : null; }
+const setLn = (sel, i, t) => { const e = $(sel); if (e) e.querySelectorAll('.ln')[i].textContent = t; };
+const realmOf = F => F.realm.split('・')[0];
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+/* ── r4 地圖：築基留營、提燈回煉氣（合稿定案 §4） ──
+   進度在築基：週次牌固定「築基・第七週」、「你在這」留築基（build.py）。當輪方的境界不是築基（四君子湯＝煉氣）＝回溫輪：
+   週次牌下「今日回溫・煉氣」、煉氣小牌「回溫中」（發光）、小提燈停在煉氣小牌旁（換輪時沿山路滑過去；減少動態／重載直接到位）、
+   點煉氣亭＝今日關卡、點築基亭＝提示先去煉氣亭。其他輪：煉氣「已過」＋四君子湯唯讀複習卡、提燈收起。 */
+const MAP_REALM = '築基';
+const revisitOf = F => realmOf(F) !== MAP_REALM && $(`.pav[data-pav="${realmOf(F)}"]`) ? realmOf(F) : null;
+function paintMap(){
+  const F = FX(RS.f), rv = revisitOf(F), zj = $(`.pav[data-pav="${MAP_REALM}"]`);
+  $('#map-revisit').hidden = !rv;
+  $('#map-lantern').hidden = !rv; $('#map-lantern').classList.remove('fly');
+  $$('.pav[data-state="done"]').forEach(q => {
+    const on = q.dataset.pav === rv, sub = q.querySelectorAll('.ln')[1].textContent;
+    q.classList.toggle('revisit', on);
+    q.setAttribute('aria-label', on ? `${q.dataset.pav}亭：${sub}，今日回溫${F.name}（今日關卡）` : `${q.dataset.pav}亭：${sub}，已過（唯讀複習）`);
+  });
+  const bd = $('#map-lq-badge');
+  bd.classList.toggle('badge-glow', !!rv); bd.classList.toggle('badge-done', !rv);
+  bd.querySelector('.ln').textContent = rv ? '回溫中' : '已過';
+  const zsub = zj.querySelectorAll('.ln')[1].textContent;
+  zj.setAttribute('aria-label', rv ? `${MAP_REALM}亭：${zsub}，目前所在；今天先到${rv}亭回溫${F.name}` : `${MAP_REALM}亭：${zsub}，目前所在（今日關卡）`);
+}
+// 提燈沿山路滑到煉氣小牌旁（減少動態：不播，直接在終點）
+// now＝點築基亭時立刻再飛一次（換輪時等換頁滑入 0.45 秒後才飛）
+function lanternFly(now){ const lt = $('#map-lantern'); if (lt.hidden || RM) return; lt.classList.toggle('now', !!now); restart(lt, 'fly'); }
+// 換輪獎勵：橫幅「完成一輪！下一站亮燈。」＋回溫輪提燈帶路／回築基輪築基亮一下。只在本次操作換輪時觸發，重載不重播
+let bannerSeq = 0;
+function mapReward(){
+  const bn = $('#map-banner'), my = ++bannerSeq, rv = revisitOf(FX(RS.f));
+  bn.hidden = false; restart(bn, 'pop');
+  const lit = rv ? $(`.pav[data-pav="${rv}"]`) : $(`.pav[data-pav="${MAP_REALM}"]`);
+  restart(lit, 'lit');
+  if (rv) lanternFly();
+  sleep(2800, true).then(() => { if (my !== bannerSeq) return; bn.hidden = true; bn.classList.remove('pop'); lit.classList.remove('lit'); });
+}
+// 地圖、丹方卡輪次、闔書、交卷對證：都從當輪那一筆取值
+function applyRound(){
+  const F = FX(RS.f), rv = revisitOf(F);
+  setLn('[data-role="人物旁白"]', 0, rv ? `提燈出發！到${rv}亭回溫${F.name}。` : `${F.week}進${F.chap}，今天讀${F.name}。`);
+  paintMap();
+  setLn('#btn-today', 1, `${F.name}・第 ${RS.n} 輪`);
+  $('#btn-today').setAttribute('aria-label', `進今日關卡：${F.name}，第 ${RS.n} 輪`);
+  const dk = $('#dk-today'); if (dk) dk.textContent = `進今日關卡（${F.name}）`;
+  $$('.round-tag .ln').forEach(l => l.textContent = `第 ${RS.n} 輪`);
+  // 闔書
+  setLn('#cb-week', 0, `${realmOf(F)}・${F.week}`);
+  setLn('#cb-q', 0, F.name);
+  setLn('#cb-hint', 0, F.cb_hint);
+  $('#cb-vtitle').textContent = `對證・${F.name}`; $('#cb-verify').setAttribute('aria-label', `對證：${F.name}`);
+  $('#cb-ans').textContent = F.herbs.join('、');
+  $('#cb-src').innerHTML = `<div>${esc(F.src4)}</div><div>${esc(F.src5)}</div>`;
+}
+
+/* ── 換頁 ── */
+let cur = 'map', busy = false;
+function restart(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+const ANIM_CLS = ['in-right','out-left','in-left','out-right','flip-in','flip-out','shake'];
+const FIRST = {map:'#btn-today', formula:'.fvar.on .card', daily:'#daily-inp', closedbook:'#add-btn', penalty:'#s-penalty .stp[data-step="0"]'};
+function focusFirst(s){
+  const el = $(FIRST[s]);
+  if (el && !CLK.rec) el.focus({preventScroll:true});
+}
+async function go(to, kind){
+  if (busy || to === cur) return;
+  busy = true;
+  hideToast();
+  const a = $('#s-' + cur), b = $('#s-' + to);
+  [a, b].forEach(e => e.classList.remove(...ANIM_CLS));
+  if (kind === 'ink'){
+    const ink = $('#ink');
+    ink.classList.remove('out'); restart(ink, 'in');
+    await sleep(440);
+    a.classList.remove('on'); b.classList.add('on'); cur = to; onEnter(to);
+    ink.classList.remove('in'); restart(ink, 'out');
+    restart(b, 'shake');
+    await sleep(900);
+    ink.classList.remove('out'); b.classList.remove('shake');
+  } else {
+    const [inC, outC, dur] = kind === 'back' ? ['in-left','out-right',560] : kind === 'flip' ? ['flip-in','flip-out',700] : ['in-right','out-left',560];
+    b.style.zIndex = 2; a.style.zIndex = 1;
+    b.classList.add('on', inC); a.classList.add(outC);
+    cur = to; onEnter(to);
+    await sleep(dur + 20);
+    a.classList.remove('on', outC); b.classList.remove(inC);
+    a.style.zIndex = b.style.zIndex = '';
+  }
+  busy = false;
+  // 闔書有翻開動畫（減少動態時是三段靜態）：焦點由 onEnter 在進場結束後移到「＋ 加一味」
+  if (to !== 'closedbook') focusFirst(to);
+}
+/* 提示框：不靠動畫，直接顯示，約 3 秒後收起。
+   位置不寫死（試玩 12-05）：at = {el, side} 貼在觸發元件旁；沒給就用各畫面指定、不壓字的位置（TOAST_AT，畫布座標）。
+   ax／ay＝提示框自身的對齊點（0 左／上、.5 中、1 右／下）。手機模式提示框在 #ui（真實字級），預設放進 dock 上方的提示格 */
+const TOAST_AT = {
+  map:        {x: 512, y: 1215, ax: .5, ay: 1},    // 桌案上方（不壓旁白）
+  formula:    {x: 63,  y: 1370, ax: 0,  ay: 1},    // 「加入複習」按鈕正上方，不蓋卡片內文與「再按一下翻回正面」
+  daily:      {x: 512, y: 1328, ax: .5, ay: 1},    // 輸入條正上方
+  closedbook: {x: 512, y: 1258, ax: .5, ay: 1},    // 三顆按鈕正上方（書頁下緣，無字）
+  penalty:    {x: 512, y: 1200, ax: .5, ay: 1},    // 底部按鈕正上方（第三步之下）
+};
+let toastSeq = 0;
+function stageRect(){ const sr = stage.getBoundingClientRect(); return {sr, k: sr.width / 1024}; }
+function toast(msg, at){
+  const t = $('#toast'), my = ++toastSeq;
+  t.textContent = msg; t.classList.add('show');
+  const {sr, k} = stageRect(), inUi = t.parentElement && t.parentElement.id === 'ui';
+  let P;   // 畫布座標
+  if (at && at.el){
+    const r = at.el.getBoundingClientRect(), x0 = (r.left - sr.left) / k, x1 = (r.right - sr.left) / k,
+          y0 = (r.top - sr.top) / k, y1 = (r.bottom - sr.top) / k;
+    P = at.side === 'below' ? {x: (x0 + x1) / 2, y: y1 + 12, ax: .5, ay: 0}
+      : at.side === 'above' ? {x: (x0 + x1) / 2, y: y0 - 12, ax: .5, ay: 1}
+      : at.side === 'left' ? {x: x0 - 16, y: (y0 + y1) / 2, ax: 1, ay: .5}
+      : {x: x1 + 16, y: (y0 + y1) / 2, ax: 0, ay: .5};
+  } else P = TOAST_AT[cur] || TOAST_AT.map;
+  if (inUi){
+    // 手機：元件旁的提示換算成視窗座標；其他放進 dock 的提示格（不壓畫面文字、不擋輸入框）
+    let vx, vy, ax = P.ax, ay = P.ay;
+    const slot = $('#dock-toast');
+    if (!(at && at.el) && slot && slot.offsetParent){ const r = slot.getBoundingClientRect(); vx = r.left + r.width / 2; vy = r.top + r.height / 2; ax = .5; ay = .5; }
+    else { vx = sr.left + P.x * k; vy = sr.top + P.y * k; }
+    const w = t.offsetWidth, h = t.offsetHeight;
+    let L = vx - ax * w, Tp = vy - ay * h;
+    L = Math.max(8, Math.min(innerWidth - w - 8, L)); Tp = Math.max(8, Math.min(innerHeight - h - 8, Tp));
+    t.style.left = L + 'px'; t.style.top = Tp + 'px';
+  } else {
+    const w = t.offsetWidth, h = t.offsetHeight;
+    let L = P.x - P.ax * w, Tp = P.y - P.ay * h;
+    L = Math.max(12, Math.min(1012 - w, L)); Tp = Math.max(12, Math.min(1524 - h, Tp));
+    t.style.left = L + 'px'; t.style.top = Tp + 'px';
+  }
+  sleep(3000, true).then(() => { if (my === toastSeq) t.classList.remove('show'); });
+}
+function hideToast(){ toastSeq++; $('#toast').classList.remove('show'); }
+
+/* ── 彈出面板（甘草說明卡、兩個對證、訂正三步、回地圖確認）：開著時背景設 inert（滑鼠、Tab 都碰不到），Tab 在面板內循環；
+   關閉後焦點回到打開前的元件（該元件已停用或看不到時，回到該屏的第一個主要控制項）。打開時先清掉殘留的提示框 ── */
+const DIM = {'#gc-card': '#gc-dim', '#daily-verify': '#daily-dim', '#cb-verify': '#cb-dim', '#cb-leave': '#cb-dim',
+             '#pen-quiz': '#pen-dim', '#pen-s1': '#pen-dim', '#pen-s3': '#pen-dim', '#mini-list': '#mini-dim', '#fm-modern': '#fm-dim'};
+const MODAL = {open: []};
+function modalOpen(sel, focusSel){
+  hideToast();
+  const p = $(sel), dim = $(DIM[sel]), ret = document.activeElement;
+  if (dim) dim.hidden = false;
+  p.hidden = false; restart(p, 'pop-in');
+  const keep = new Set([p, dim]), scr = $('#s-' + cur);
+  const bg = (scr ? [...scr.children] : []).concat([$('#dock')]).filter(e => e && !keep.has(e) && !e.inert);
+  bg.forEach(e => e.inert = true);
+  MODAL[sel] = {ret, bg, scr: cur}; MODAL.open.push(sel);
+  const f = $(focusSel); if (f) f.focus({preventScroll:true});
+  if (window.__btnFit) __btnFit();
+}
+function modalClose(sel, restore = true){
+  const p = $(sel), dim = $(DIM[sel]), m = MODAL[sel];
+  p.hidden = true; if (dim) dim.hidden = true;
+  MODAL.open = MODAL.open.filter(x => x !== sel);
+  if (!m) return;
+  m.bg.forEach(e => e.inert = false); delete MODAL[sel];
+  if (!restore) return;
+  const r = m.ret, ok = r && r.isConnected && !r.disabled && !r.inert && r.getClientRects().length && r !== document.body;
+  const t = ok ? r : $(FIRST[m.scr]);
+  if (t && !t.disabled) t.focus({preventScroll:true});
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || !MODAL.open.length) return;
+  const p = $(MODAL.open[MODAL.open.length - 1]);
+  const fs = [...p.querySelectorAll('button,input,a[href],[tabindex]:not([tabindex="-1"])')].filter(x => !x.disabled && x.getClientRects().length);
+  if (!fs.length) return;
+  const i = fs.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0){ e.preventDefault(); fs[fs.length - 1].focus(); }
+  else if (!e.shiftKey && (i === -1 || i === fs.length - 1)){ e.preventDefault(); fs[0].focus(); }
+});
+function setChar(pose, sel = '#map-char-img'){ const im = $(sel); if (im){ im.src = `art/char-${pose}.png`; im.dataset.pose = pose; } }
+
+/* ── 地圖 ── */
+$$('.pav').forEach(p => p.addEventListener('click', async () => {
+  if (busy) return;
+  hideToast();   // 點任何亭牌都先收起上一個提示
+  $$('.pav').forEach(q => q.classList.remove('sel'));
+  restart(p, 'sel');
+  if (p.dataset.state === 'lock'){
+    const r = p.getBoundingClientRect(), {sr, k} = stageRect(), cx = ((r.left + r.right) / 2 - sr.left) / k, top = (r.top - sr.top) / k;
+    toast('這一關還沒開放', {el: p, side: top < 400 ? 'below' : cx < 512 ? 'right' : 'left'});
+    return;
+  }
+  // r4 回溫輪：點築基亭＝提示先去煉氣亭（不換屏），提燈再滑一次、煉氣亭選中光圈
+  const F = FX(RS.f), rv = revisitOf(F);
+  if (rv && p.dataset.pav === MAP_REALM){
+    const lq = $(`.pav[data-pav="${rv}"]`);
+    p.classList.remove('sel'); restart(lq, 'sel'); lanternFly(true);
+    toast(`今天先到${rv}亭回溫${F.name}。`, {el: p, side: 'left'});
+    return;
+  }
+  setChar('cheer');
+  // 築基（你在這）＝今日關卡（當輪那首方）；回溫輪的煉氣亭也＝今日關卡；其他輪煉氣・已過＝四君子湯唯讀複習卡（不併進輪換）
+  if (p.dataset.f === 'round' || p.dataset.pav === rv){ startRound(); showFormula(RS.f, 'round'); } else showFormula(p.dataset.f, 'review');
+  // 等亭牌選中動畫的 750ms 期間鎖住其他入口（另一個亭牌、「進今日關卡」、「每日一方」都先看 busy）
+  busy = true;
+  await sleep(750);
+  busy = false;
+  go('formula', 'slide');
+}));
+$('#btn-today').addEventListener('click', () => { if (busy) return; hideToast(); startRound(); showFormula(RS.f, 'round'); go('formula', 'slide'); });
+// 每日一方＝課後選做：當輪闔書過關或訂正做完才開放
+$('#btn-daily').addEventListener('click', () => {
+  if (busy) return;
+  const f = dailyOpenF();
+  if (!f){ toast('先做完今天的闔書，課後再來。', nearBtn('#btn-daily')); return; }
+  setDaily(f); go('daily', 'slide');
+});
+
+/* ── 丹方卡：mode＝round（今日關卡，右鈕「去闔書」）或 review（煉氣亭唯讀複習卡，右鈕「回地圖」） ── */
+let curF = RS.f, fMode = 'round';
+function showFormula(f, mode){
+  curF = f; fMode = mode || 'round';
+  $$('.fvar').forEach(v => { v.classList.toggle('on', v.dataset.f === f); v.classList.toggle('review', fMode === 'review'); });
+  $$('.card').forEach(c => c.classList.remove('flipped'));
+  const nx = $('#btn-next .ln'); if (nx) nx.textContent = fMode === 'review' ? '回地圖' : '去闔書';
+  paintReview();
+}
+$$('.card').forEach(card => {
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  card.addEventListener('keydown', e => { if (e.target !== card) return; if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); card.classList.toggle('flipped'); } });
+});
+function paintReview(){
+  const list = LS.get('review', []), b = $('#btn-review');
+  if (list.includes(curF)){
+    b.innerHTML = `<span class="ln" style="font-size:28px;color:#3a2415;letter-spacing:2px;line-height:1.15">已加入複習</span>` +
+                  `<span class="ln" style="font-size:22px;color:#5a3418;line-height:1.15">複習清單共 ${list.length} 張</span>`;
+    b.setAttribute('aria-pressed', 'true');
+  } else {
+    b.innerHTML = `<span class="ln" style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.15">加入複習</span>`;
+    b.setAttribute('aria-pressed', 'false');
+  }
+}
+$('#btn-review').addEventListener('click', () => {
+  const list = LS.get('review', []);
+  if (list.includes(curF)){ toast(`這張已在複習清單（共 ${list.length} 張）`); return; }
+  list.push(curF); LS.set('review', list);
+  paintReview();
+  toast(`已加入複習（共 ${list.length} 張）`);
+});
+// 主線：丹方卡 → 闔書 → 交卷（每日一方改為課後選做，不在主線上）
+$('#btn-next').addEventListener('click', () => fMode === 'review' ? go('map', 'back') : go('closedbook', 'flip'));
+$('#btn-fm-map').addEventListener('click', () => go('map', 'back'));
+
+/* ── 藥味同義／相異表 EQUIV（每日一方 judge、闔書交卷、訂正第一步共用，只此一份） ──
+   依據見 fix-report-牛頭-r3〈EQUIV 規則表〉 */
+const EQUIV = {
+  // 同一味：算全對（每日一方實心●／闔書 ✓），旁註「方表寫○○」
+  //   負責人裁定：半夏＝製半夏、何首烏＝製何首烏、紫草＝紫根、紅參／白參＝人參（13:32）；
+  //   同名異寫、同基源＝同一味：厚樸＝厚朴、紅棗＝大棗、炙草＝炙甘草（12-05 20:01 常設裁定）
+  same: [['半夏', '製半夏'], ['何首烏', '製何首烏'], ['紫草', '紫根'], ['人參', '紅參', '白參'],
+         ['厚朴', '厚樸'], ['大棗', '紅棗'], ['炙甘草', '炙草']],
+  // 少了炮製字：黃半圓＋甘草說明卡（甘草／生甘草 vs 炙甘草；負責人 12-05 13:29／13:34；炮製不同，不是同名異寫）
+  zhi: {'甘草': '炙甘草', '生甘草': '炙甘草'},
+  // 不同味：灰空心圈＋一句提示（方中有對應那一味時才補提示）
+  diff: [
+    ['橘皮', '陳皮', '不在方中；橘皮不是陳皮，本方用陳皮'],
+    ['赤茯苓', '茯苓', '不在方中；赤茯苓和茯苓不同'],
+    ['茯神', '茯苓', '不在方中；茯神和茯苓不同'],
+    ['白朮', '蒼朮', '不在方中，和蒼朮別混'],
+    ['蒼朮', '白朮', '不在方中，和白朮別混'],
+    ['乾薑', '生薑', '不在方中，本方用生薑'], ['炮薑', '生薑', '不在方中，本方用生薑'],
+    ['甘草片', '炙甘草', '不在方中，方表寫「炙甘草」'],
+    ['赤芍', '白芍', '不在方中；赤芍和白芍不同'], ['白芍', '赤芍', '不在方中；白芍和赤芍不同'],
+    ['黨參', '人參', '不在方中；黨參和人參不同'], ['西洋參', '人參', '不在方中；西洋參和人參不同'],
+    // r3b 保和丸：橘紅另列個論（第四版〈橘紅〉398＝乾燥外層果皮；〈陳皮〉312＝乾燥成熟陳年果皮；第五版 411／324）
+    ['橘紅', '陳皮', '不在方中；橘紅和陳皮分列個論'],
+    // ── 第 4 欄 'w'＝「請用方表的寫法」：負責人 2026-12-05 22:08 裁：用方表寫法。不給 ✓、也不說「不同」（kind 記為 variant）；
+    //    寫成方表原字才給 ✓（判分不放寬）
+    // 炒白朮／麩炒白朮：藥典〈白朮〉飲片只收白朮（第四版、第五版都查不到炒製品），不合併
+    ['炒白朮', '白朮', '請用方表的寫法：白朮', 'w'], ['麩炒白朮', '白朮', '請用方表的寫法：白朮', 'w'],
+    // 法半夏：兩版全文 0 筆（〔未收載〕）；半夏麴：只在〈基準方〉養心湯處方出現，無單味個論。story.md 156 行取嚴不併
+    ['法半夏', '半夏', '請用方表的寫法：半夏', 'w'], ['半夏麴', '半夏', '請用方表的寫法：半夏', 'w'],
+    // 山里紅：〈山楂〉個論列為基原之一（第四版 25、第五版 26）；青翹／老翹：〈連翹〉個論的採收習稱（第四版 311、第五版 323）；
+    // 蘿蔔子：〈萊菔子〉基原為蘿蔔的種子（第四版 341、第五版 354），「蘿蔔子」字樣〔未記載〕；
+    // 神麯／六神麴：兩版 0 筆，神麴無單味個論〔未收載〕。以上一律空心圈，依負責人 2026-12-05 22:08 裁示照方表寫法
+    ['山里紅', '山楂', '請用方表的寫法：山楂', 'w'],
+    ['青翹', '連翹', '請用方表的寫法：連翹', 'w'], ['老翹', '連翹', '請用方表的寫法：連翹', 'w'],
+    ['蘿蔔子', '萊菔子', '請用方表的寫法：萊菔子', 'w'],
+    ['神麯', '神麴', '請用方表的寫法：神麴', 'w'], ['六神麴', '神麴', '請用方表的寫法：神麴', 'w'], ['六神麯', '神麴', '請用方表的寫法：神麴', 'w'],
+  ],
+  // 簡體／異體字：沒有核對過的字表之前一律不合併（空心圈）。這裡只用來辨認，好給「請用方表的寫法」這句提示
+  variant: {'苍': '蒼', '术': '朮', '陈': '陳', '姜': '薑', '枣': '棗', '参': '參', '乌': '烏', '红': '紅', '归': '歸', '黄': '黃', '芪': '耆'},
+};
+// 判一味：回傳 {k: full|half|none, fb, hit（方表上的哪一味）, kind: same|zhi|diff|variant|'', rel（易混的那一味）}
+function judgeHerb(h, need){
+  if (need.includes(h)) return {k: 'full', fb: '在方中', hit: h, kind: ''};
+  for (const g of EQUIV.same) if (g.includes(h)){ const m = need.find(n => g.includes(n)); if (m) return {k: 'full', fb: `在方中（方表寫「${m}」）`, hit: m, kind: 'same'}; }
+  const zh = EQUIV.zhi[h];   if (zh && need.includes(zh)) return {k: 'half', fb: h === '甘草' ? '少了「炙」字，方表寫「炙甘草」' : '算半圓；原方是炙甘草', hit: zh, kind: 'zhi'};
+  for (const [x, y, fb, w] of EQUIV.diff) if (x === h && need.includes(y)) return {k: 'none', fb, hit: null, kind: w ? 'variant' : 'diff', rel: y};
+  const conv = [...h].map(c => EQUIV.variant[c] || c).join('');
+  if (conv !== h){ const J2 = judgeHerb(conv, need); if (J2.k !== 'none') return {k: 'none', fb: '請用方表的寫法', hit: null, kind: 'variant', rel: J2.hit}; }
+  return {k: 'none', fb: '不在方中', hit: null, kind: ''};
+}
+const RANK = {none: 0, half: 1, full: 2};
+
+/* ── 每日一方（課後選做）：用剛學完的那一首；每次輸入一味，逐次判分、逐列揭曉；做完顯示「本題已核對」就停 ── */
+const SH = {
+  full:'<svg class="shape full" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#3f6b2a" stroke="#3f6b2a" stroke-width="2"/><path d="M7.4 12.4l3.1 3.1 6.1-6.6" fill="none" stroke="#fbecd0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  half:'<svg class="shape half" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#7a5200" stroke-width="2.4"/><path d="M12 2.5 A9.5 9.5 0 0 0 12 21.5 Z" fill="#7a5200"/></svg>',
+  none:'<svg class="shape none" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8" fill="none" stroke="#5c544c" stroke-width="3"/></svg>'};
+const FBC = {full:'#3f6b2a', half:'#7a5200', none:'#5c544c'};
+const SHN = {full:'實心圓', half:'半圓', none:'空心圈'};
+/* r4 遊戲感：粒子（純 CSS 小點，aria-hidden、不吃點擊，約 0.7 秒後移除）。減少動態不產生。
+   host＝放粒子的容器（position 非 static），x／y＝容器內座標（未縮放的 CSS px），big＝到齊時的大爆發 */
+const CN = ['零', '一', '兩', '三', '四', '五', '六', '七', '八', '九', '十'];
+function burst(host, x, y, big){
+  if (RM || !host) return;
+  const fx = document.createElement('span'); fx.className = 'fx' + (big ? ' big' : ''); fx.setAttribute('aria-hidden', 'true');
+  fx.style.left = x + 'px'; fx.style.top = y + 'px';
+  const n = big ? 22 : 9, R = big ? 150 : 46;
+  for (let i = 0; i < n; i++){
+    const a = (i / n) * Math.PI * 2 + (i % 2 ? .25 : 0), r = R * (.6 + .4 * ((i * 37) % 10) / 10);
+    const d = document.createElement('i'); d.style.setProperty('--dx', (Math.cos(a) * r).toFixed(1) + 'px'); d.style.setProperty('--dy', (Math.sin(a) * r).toFixed(1) + 'px');
+    if (i % 3 === 1) d.className = 'g';
+    fx.appendChild(d);
+  }
+  host.appendChild(fx);
+  sleep(big ? 1100 : 760, true).then(() => fx.remove());
+}
+// 容器內座標：el 中心相對 host（含縮放：桌面 #stage 有 scale，手機 #ui 不縮放）
+function centerIn(el, host, ax = .5){
+  const r = el.getBoundingClientRect(), h = host.getBoundingClientRect(), k = h.width / (host.offsetWidth || h.width) || 1;
+  return [(r.left + r.width * ax - h.left) / k, (r.top + r.height / 2 - h.top) / k];
+}
+const daily = {guesses: [], done: false, f: null, need: [], streak: 0};
+// r4 連對：完全對（實心圓）才加 1，從第二味起在那一列右端顯示「連對 N 味」；半圓／空心圈或新題歸零；重複提交本來就不算一次
+function dailyCombo(i){
+  const c = $('#daily-combo'); if (!c) return;
+  if (daily.streak < 2 || i == null){ c.hidden = true; return; }
+  // 手機：畫面內文字會放大（phoneFit），列尾放不下小牌 → 改用 dock 上方的提示格（真實字級）
+  if (PH.on){ c.hidden = true; toast(`連對 ${daily.streak} 味`); return; }
+  const row = $(`#s-daily .rowtxt[data-row="${i}"]`);
+  c.querySelector('.ln').textContent = `連對 ${daily.streak} 味`;
+  c.hidden = false; c.style.top = (row.offsetTop + (row.offsetHeight - c.offsetHeight) / 2) + 'px';
+  restart(c, 'bump');
+}
+// 換每日一方的那一首：題名、對證（方表、效能、出處）、甘草說明卡都從那一筆取值
+function setDaily(f){
+  if (daily.f === f) return;
+  const F = FX(f); daily.f = f; daily.need = F.herbs;
+  setLn('#daily-q', 0, F.name);
+  // 方表超過六味（保和丸七味）：仍是最多六次回饋，六猜後翻出全部藥味；提示「不必猜完」，不暗示六猜要猜完
+  setLn('#daily-q', 1, F.herbs.length > 6 ? '看方名，一次猜一味，最多六次，不必猜完' : '看方名，一次猜一味，最多六次');
+  $('#daily-tiles').classList.toggle('n7', F.herbs.length > 6);
+  $('#daily-vtitle').textContent = `對證・${F.name}`; $('#daily-verify').setAttribute('aria-label', `對證：${F.name}`);
+  $('#daily-tiles').innerHTML = F.herbs.map(h => `<span class="vtile" data-h="${esc(h)}"><span class="vmk"></span><span class="vh">${esc(h)}</span></span>`).join('');
+  $('#daily-eff').textContent = F.eff;
+  $('#daily-src').innerHTML = `<div>${esc(F.src4)}</div><div>${esc(F.src5)}</div>`;
+  // 甘草說明卡只在方表有炙甘草時才會打開；沒有炙甘草的方（保和丸）不寫「基準方寫的是炙甘草」
+  const gl = F.herbs.includes('炙甘草') ? FD.gc_lines.slice(0, 4).map((t, i) => i === 0 ? `藥典${F.name}基準方寫的是炙甘草，不是生甘草。` : t).concat(F.gc_why) : [];
+  $('#gc-body').innerHTML = gl.map(t => `<p class="gc-p">${esc(t).replace(/\n/g, '<br>')}</p>`).join('');
+  dailyReset();
+}
+function dailyReset(){
+  daily.guesses = []; daily.done = false; daily.streak = 0; dailyCombo(null);
+  $$('#s-daily .numcell').forEach(n => { n.classList.remove('rv'); n.querySelector('.mk').innerHTML = '<span class="shape-empty"></span>'; });
+  $$('#s-daily .rowtxt').forEach(r => { r.classList.remove('rv'); r.querySelector('.ln').innerHTML = '<b class="herb empty">＿＿</b><span class="fb" style="color:#6b5a48">還沒猜</span>'; });
+  $('#daily-inp').value = ''; $('#daily-inp').disabled = false;
+  $('#btn-submit .ln').textContent = '交答案';
+  setLn('#daily-state', 0, '選做・不計分');
+  $('#daily-verify').classList.remove('done');
+  if (!$('#daily-verify').hidden) modalClose('#daily-verify', false);
+  if (!$('#gc-card').hidden) modalClose('#gc-card', false);
+  gcDone = null;
+}
+/* 甘草說明卡：按「知道了」才關，關掉前不能繼續猜 */
+let gcDone = null;
+function openGc(){
+  return new Promise(r => {
+    gcDone = r;
+    $('#daily-inp').disabled = true;
+    modalOpen('#gc-card', '#gc-ok');
+  });
+}
+$('#gc-ok').addEventListener('click', () => {
+  if (!daily.done) $('#daily-inp').disabled = false;
+  modalClose('#gc-card');
+  const r = gcDone; gcDone = null; if (r) r();
+});
+async function dailySubmit(){
+  if (busy) return;
+  if (daily.done){ openDailyVerify(); return; }
+  const inp = $('#daily-inp'), v = inp.value.replace(/\s/g, '');
+  if (!v){ toast('先輸入一味藥名，空白不算一次'); inp.focus(); return; }
+  if (daily.guesses.some(g => g.h === v)){ toast('這一味猜過了，換一味'); inp.select(); return; }
+  const i = daily.guesses.length;
+  if (i >= 6) return;
+  hideToast();   // 新的一猜：先清掉上一個提示（試玩：「猜過了」殘留到對證）
+  const J = judgeHerb(v, daily.need), k = J.k, hit = J.hit;
+  // 同一味只佔一格：方表上同一味再猜到（例如甘草之後又猜生甘草），沒有比之前好就不佔次數、不重開說明卡；
+  // 從半圓補成實心圓可以（算一次猜測）
+  if (hit){
+    const prev = bestOf(hit);
+    if (prev && RANK[k] <= RANK[prev]){ toast('這一味剛才已經算過'); inp.select(); return; }
+  }
+  const gc = J.kind === 'zhi' && hit === '炙甘草', fb = J.fb;
+  daily.guesses.push({h: v, k, hit});
+  inp.value = '';
+  const num = $(`#s-daily .numcell[data-row="${i}"]`), row = $(`#s-daily .rowtxt[data-row="${i}"]`);
+  num.querySelector('.mk').innerHTML = SH[k];
+  const ln = row.querySelector('.ln');
+  ln.innerHTML = `<b class="herb"></b><span class="fb" style="color:${FBC[k]}"></span>`;
+  ln.querySelector('.herb').textContent = v; ln.querySelector('.fb').textContent = fb;
+  num.setAttribute('aria-label', `第${i+1}猜：${v}，${SHN[k]}，${fb}`);
+  busy = true;
+  restart(num, 'rv'); restart(row, 'rv');
+  // r4：猜對一味 → 格緣短促粒子＋勾（勾畫在實心圓裡）；連對計數
+  daily.streak = k === 'full' ? daily.streak + 1 : 0;
+  dailyCombo(i);
+  if (k === 'full'){ const host = $('#s-daily'), [x, y] = centerIn(num, host, 1); burst(host, x, y); }
+  await sleep(560);
+  if (gc) await openGc();
+  busy = false;
+  if (daily.guesses.length >= 6){ await sleep(300); finishDaily(); }
+  else inp.focus({preventScroll:true});
+}
+function finishDaily(){
+  daily.done = true;
+  $('#daily-inp').disabled = true;
+  $('#btn-submit .ln').textContent = '看完整藥味';
+  setLn('#daily-state', 0, '本題已核對');
+  $('#daily-verify').classList.add('done');
+  openDailyVerify();
+}
+// 某一味目前最好的結果（實心圓不會被後面較差的猜測蓋掉）
+function bestOf(hit){
+  let b = null;
+  daily.guesses.forEach(g => { if (g.hit === hit && (!b || RANK[g.k] > RANK[b])) b = g.k; });
+  return b;
+}
+function openDailyVerify(){
+  const hits = new Map();
+  daily.guesses.forEach(g => { if (g.hit) hits.set(g.hit, bestOf(g.hit)); });
+  $$('#daily-verify .vtile').forEach(t => {
+    const k = hits.get(t.dataset.h);
+    t.querySelector('.vmk').innerHTML = k ? SH[k] : '';
+    t.setAttribute('aria-label', t.dataset.h + (k ? `，你猜到了（${SHN[k]}）` : '，這次沒猜到'));
+  });
+  const full = [...hits.values()].filter(k => k === 'full').length;
+  $('#daily-score').textContent = daily.guesses.length
+    ? `你猜了 ${daily.guesses.length} 次，完全對的有 ${full} 味；虛線圈是這次沒猜到的`
+    : '這次沒有猜；下面是方表的完整藥味';
+  modalOpen('#daily-verify', '#daily-go');
+}
+$('#btn-submit').addEventListener('click', dailySubmit);
+$('#daily-inp').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); dailySubmit(); } });
+$('#btn-full').addEventListener('click', () => { if (busy) return; if (!daily.done) finishDaily(); else openDailyVerify(); });
+$('#daily-back').addEventListener('click', () => modalClose('#daily-verify'));
+// 做完就停，不自動播下一題（story.md G）：收起答案回地圖
+$('#daily-go').addEventListener('click', () => { modalClose('#daily-verify', false); go('map', 'back'); });
+$('#btn-daily-map').addEventListener('click', () => { if (busy) return; go('map', 'back'); });
+
+/* ── 闔書作答（練習・不影響突破）：考當輪那一首；從空白開始；藥味區固定高度可捲動；暫存在本機 ── */
+const normEff = t => t.replace(/[\s，,、。．.；;]/g, '');   // 效能比對：不計空白與標點
+const chips = $('#chips'), addBtn = $('#add-btn'), addForm = $('#add-form'), addInp = $('#add-inp'), effInp = $('#eff-inp');
+const cb = {handed: false, dirty: false, f: null, passed: false};
+let lastHand = null;   // 最近一次交卷結果（訂正三步依這份產生）
+function makeChip(t, anim){
+  const c = document.createElement('span'); c.className = 'chip' + (anim ? ' new' : '');
+  c.innerHTML = '<span class="chip-t"></span><button class="chip-x" type="button">×</button>';
+  c.querySelector('.chip-t').textContent = t;
+  c.querySelector('.chip-x').setAttribute('aria-label', '刪除' + t);
+  return c;
+}
+const herbsNow = () => $$('#chips .chip-t').map(c => c.textContent.trim());
+function setStatus(t){ $('#cb-status .ln').textContent = t; }
+function markDirty(){ if (!cb.handed){ cb.dirty = true; if (LS.get('draft', null)) setStatus('有修改還沒暫存'); } }
+// 藥味區 220px：8 味以內＋輸入框全部看得到；超出時才捲動並加上下緣淡出
+function chipsFit(){ const over = chips.scrollHeight > chips.clientHeight + 1; chips.classList.toggle('over', over); if (over) chips.scrollTop = chips.scrollHeight; else chips.scrollTop = 0; }
+function openAdd(){ addBtn.hidden = true; addForm.hidden = false; addInp.focus({preventScroll:true}); chipsFit(); }
+function closeAdd(){ addForm.hidden = true; addBtn.hidden = false; addInp.value = ''; chipsFit(); }
+function addOne(){
+  if (cb.handed || cbIntro) return;
+  const v = addInp.value.replace(/\s/g, '');
+  if (!v){ closeAdd(); addBtn.focus({preventScroll:true}); return; }
+  if (herbsNow().includes(v)){ toast('這一味已經寫過了'); addInp.select(); return; }
+  chips.insertBefore(makeChip(v, true), addBtn);
+  addInp.value = ''; addInp.focus({preventScroll:true});
+  chipsFit();
+  markDirty();
+}
+chips.addEventListener('click', e => {
+  const x = e.target.closest('.chip-x'); if (!x || cb.handed) return;
+  const c = x.closest('.chip'), next = c.nextElementSibling;
+  c.remove(); markDirty(); chipsFit();
+  (next && next.querySelector ? (next.querySelector('.chip-x') || next) : addBtn).focus({preventScroll:true});
+});
+addBtn.addEventListener('click', openAdd);
+$('#add-ok').addEventListener('click', addOne);
+$('#add-close').addEventListener('click', () => { closeAdd(); addBtn.focus({preventScroll:true}); });
+addInp.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); addOne(); }
+  if (e.key === 'Escape'){ closeAdd(); addBtn.focus({preventScroll:true}); }
+});
+effInp.addEventListener('input', () => { markDirty(); if (window.__effSync) __effSync(); });
+function hhmm(t){ const d = new Date(t); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+function saveDraft(){
+  // 加味欄裡打了字但還沒按「加入」的，也一起存
+  const pend = addInp.value.replace(/\s/g, ''), hs = herbsNow();
+  if (pend && !hs.includes(pend)) hs.push(pend);
+  const d = {f: RS.f, n: RS.n, herbs: hs, eff: effInp.value, t: Date.now()};
+  return LS.set('draft', d) ? d : null;
+}
+$('#btn-save').addEventListener('click', () => {
+  if (cbIntro) return;   // r3 F1：開書蓋印期間不能暫存
+  if (cb.handed){ toast('已交卷，這份不用再暫存'); return; }
+  const d = saveDraft();
+  if (d){ cb.dirty = false; setStatus(`已暫存（${hhmm(d.t)}），重新整理也會接著寫`); toast('已暫存'); }
+  else toast('這個瀏覽器不能暫存');
+});
+function cbReset(){
+  cb.handed = false; cb.dirty = false; cb.passed = false; cb.f = RS.f; revealSeq++;
+  $('#cb-combo').hidden = true; $('#cb-cheer').hidden = true;
+  $$('#chips .chip').forEach(c => c.remove()); closeAdd(); effInp.value = '';
+  effInp.disabled = false; effInp.readOnly = false; addBtn.disabled = false; $('#add-ok').disabled = false;
+  chips.classList.remove('locked'); $$('#chips .chip-x').forEach(x => x.disabled = false);
+  const o = $('#btn-orig'); o.classList.add('locked'); o.classList.remove('unlocked'); o.setAttribute('aria-disabled', 'true');
+  o.querySelectorAll('.ln')[1].textContent = '闔書中';
+  if (!$('#cb-verify').hidden) modalClose('#cb-verify', false);
+  if (!$('#cb-leave').hidden) modalClose('#cb-leave', false);
+  $('#s-closedbook').classList.remove('vopen');
+  // 草稿帶方別（f）：和當輪方不符的舊草稿不還原
+  const d = LS.get('draft', null);
+  if (d && d.f === RS.f && Array.isArray(d.herbs) && (d.herbs.length || d.eff)){
+    d.herbs.forEach(h => chips.insertBefore(makeChip(h, false), addBtn));
+    effInp.value = d.eff || '';
+    setStatus(`已暫存（${hhmm(d.t)}）：上次的作答已還原`);
+  } else setStatus('還沒暫存');
+  chipsFit();
+  if (window.__effSync) __effSync();
+}
+$('#btn-orig').addEventListener('click', () => {
+  if (!cb.handed){ restart($('#btn-orig'), 'shake-x'); toast('交卷後才能重看對證'); return; }
+  showCbVerify();
+});
+/* r4 交卷揭曉（作答中完全不判；交卷後才逐味揭曉）：清單一列一列亮出，答對 ✓ 的蓋「到！」並噴少量粒子；
+   連對累加（右上角「連對 N」，取這次最長的一串）；全對時左上角「六位到齊！／七位到齊！」＋較大爆發。
+   減少動態：全部同時出現、「到！」與計數直接是最後的樣子，沒有粒子。重看對證不重播 */
+let revealSeq = 0;
+async function cbReveal(allOk, n){
+  const my = ++revealSeq, items = $$('#cb-list .vitem'), combo = $('#cb-combo'), cheer = $('#cb-cheer'), panel = $('#cb-verify');
+  let run = 0, best = 0;
+  const setCombo = v => { combo.hidden = v < 2; combo.textContent = `連對 ${v}`; };
+  const fin = () => {
+    items.forEach(it => { it.classList.remove('pend'); if (it.classList.contains('ok')) it.classList.add('hit'); });
+    run = 0; best = 0; items.forEach(it => { run = it.classList.contains('ok') ? run + 1 : 0; best = Math.max(best, run); });
+    setCombo(best);
+    cheer.textContent = `${CN[n] || n}位到齊！`; cheer.hidden = !allOk;
+  };
+  combo.hidden = true; cheer.hidden = true; cheer.classList.remove('pop');
+  // decide-r3：每個「到！」一聲短「叮」，一次揭曉最多 6 聲；減少動態時「到！」同時出現，叮聲照樣錯開 0.09 秒（音效不受動態偏好影響）
+  let dings = 0;
+  if (RM){ fin(); items.filter(it => it.classList.contains('ok')).slice(0, 6).forEach((it, i) => SND.ding(i, i * .09)); return; }
+  items.forEach(it => it.classList.add('pend'));
+  await sleep(280);   // 等面板彈出
+  for (const it of items){
+    if (my !== revealSeq || panel.hidden){ if (my === revealSeq) fin(); return; }
+    it.classList.remove('pend'); restart(it, 'show');
+    if (it.classList.contains('ok')){
+      it.classList.add('hit'); run++; best = Math.max(best, run);
+      if (dings < 6) SND.ding(dings++);
+      if (run >= 2){ setCombo(run); restart(combo, 'bump'); }
+      const [x, y] = centerIn(it, panel, .9); burst(panel, x, y);
+    } else run = 0;
+    await sleep(150);
+  }
+  if (my !== revealSeq) return;
+  fin();
+  if (allOk){ restart(cheer, 'pop'); const [x, y] = centerIn(cheer, panel); burst(panel, x, y, true); }
+}
+// 對證開著時暫時藏起「闔」印（試玩：視窗右側露出一角紅印）；關掉後印仍在
+function showCbVerify(){ $('#s-closedbook').classList.add('vopen'); modalOpen('#cb-verify', '#cb-next'); }
+$('#btn-hand').addEventListener('click', () => {
+  if (busy || cbIntro) return;   // r3 F1：印落下前不能交卷
+  if (cb.handed){ showCbVerify(); return; }
+  const F = FX(RS.f), NEED = F.herbs, EFF = F.eff;
+  // 加味欄裡打了字但沒按「加入」：交卷前自動加入（不清掉、不判漏寫）
+  const pend = addInp.value.replace(/\s/g, '');
+  let autoAdded = '';
+  if (pend && !herbsNow().includes(pend)){ chips.insertBefore(makeChip(pend, false), addBtn); autoAdded = pend; }
+  const got = herbsNow(), eff = effInp.value.trim();
+  if (!got.length && !eff){ toast('還沒寫任何內容，先寫再交'); return; }
+  cb.handed = true; LS.del('draft'); closeAdd();
+  // 交卷後整份作答鎖住：刪除鈕停用並藏起、效能框唯讀、不能再加味
+  effInp.readOnly = true; addBtn.disabled = true; $('#add-ok').disabled = true;
+  chips.classList.add('locked'); $$('#chips .chip-x').forEach(x => x.disabled = true);
+  // 逐味打勾／打叉：你寫的每一味＋方表上漏寫的
+  const list = $('#cb-list'); list.innerHTML = '';
+  const item = (cls, mark, text) => { const s = document.createElement('span'); s.className = 'vitem ' + cls;
+    s.innerHTML = `<span class="vm" aria-hidden="true">${mark}</span><span class="vt"></span>`; s.querySelector('.vt').textContent = text; list.appendChild(s); };
+  // 與每日一方共用 judgeHerb／EQUIV：全對 ✓（同名異寫附「方表寫○○」）、少「炙」字 ◐（黃，不算全對）、不在方中 ✗
+  // 同一味只列一列：方表上同一味寫了好幾種寫法（例如甘草＋生甘草、甘草＋炙甘草），只取最好的那一個判，其餘併在同一列註明
+  const all = got.map(h => [h, judgeHerb(h, NEED)]), best = new Map();
+  all.forEach(([h, J]) => { if (J.hit && (!best.has(J.hit) || RANK[J.k] > RANK[best.get(J.hit)[1].k])) best.set(J.hit, [h, J]); });
+  const js = all.filter(([h, J]) => !J.hit || best.get(J.hit)[0] === h);
+  const extra = hit => all.filter(([h, J]) => J.hit === hit && best.get(hit)[0] !== h).map(([h]) => h);
+  js.forEach(([h, J]) => {
+    const ex = J.hit ? extra(J.hit) : [], exs = ex.length ? `；另寫的${ex.join('、')}是同一味，不另計` : '';
+    if (J.k === 'full'){
+      const note = [J.kind === 'same' ? `方表寫${J.hit}` : '', exs.replace(/^；/, '')].filter(Boolean);
+      item('ok', '✓', note.length ? `${h}（${note.join('；')}）` : h);
+    }
+    else if (J.k === 'half') item('half', '◐', J.kind === 'zhi' ? `${h}（認出甘草；方表寫炙甘草${exs}）` : `${h}（方表寫${J.hit}${exs}）`);
+    else if (J.kind === 'variant') item('ng', '✗', `${h}（${J.fb.startsWith('請用方表的寫法') ? J.fb : '請用方表的寫法'}）`);
+    // r3 F8：易混藥和訂正第一步用同一句型「方表寫「○」，兩者不同」（原本這裡寫「和蒼朮別混」、訂正寫「兩者不同」）
+    else item('ng', '✗', J.kind === 'diff' && J.rel ? `${h}（不在方中；方表寫「${J.rel}」，兩者不同）` : h + '（不在方中）');
+  });
+  const hitSet = new Set(js.filter(([, J]) => J.hit).map(([, J]) => J.hit));
+  const miss = NEED.filter(n => !hitSet.has(n));
+  miss.forEach(n => item('miss', '✗', '漏寫 ' + n));
+  const effOk = normEff(eff) === normEff(EFF);
+  $('#cb-eff').innerHTML = `<span class="vp-lb">效能</span><span class="ve"></span>`;
+  $('#cb-eff .ve').textContent = (effOk ? '✓ ' : '✗ ') + (eff ? `你寫「${eff}」` : '沒寫') + (effOk ? '' : `；原表「${EFF}」`);
+  const wrong = js.some(([, J]) => J.k === 'none'), halves = js.filter(([, J]) => J.k === 'half');
+  const allOk = !miss.length && !wrong && !halves.length && effOk;
+  const onlyZhi = !miss.length && !wrong && effOk && halves.length && halves.every(([, J]) => J.kind === 'zhi');
+  $('#cb-result').textContent = allOk ? `${F.name}闔書完成；課後可玩每日一方。`
+    : onlyZhi ? '差一個字（炙）；其他都對，先訂正一下（不影響突破）'
+    : '有寫錯或漏寫，先訂正一下（不影響突破）';
+  cb.passed = allOk;
+  lastHand = {f: RS.f, n: RS.n, rows: js.map(([h, J]) => ({h, J})), miss, effOk, eff};
+  $('#cb-next').textContent = allOk ? '回地圖' : '前往訂正';
+  $('#cb-next').dataset.to = allOk ? 'map' : 'penalty';
+  const o = $('#btn-orig'); o.classList.remove('locked'); o.classList.add('unlocked'); o.removeAttribute('aria-disabled');
+  o.querySelectorAll('.ln')[1].textContent = '可對照';
+  setStatus('已交卷；按「重看對證」可再打開對證');
+  showCbVerify();
+  cbReveal(allOk, NEED.length);
+  if (autoAdded) toast(`輸入框裡的「${autoAdded}」已一起交出`, {el: $('#cb-verify .vp-title'), side: 'below'});
+});
+$('#cb-next').addEventListener('click', async () => {
+  if (busy) return;
+  const to = $('#cb-next').dataset.to;
+  if (revealSeq) { revealSeq++; $$('#cb-list .vitem.pend').forEach(it => it.classList.remove('pend')); }
+  modalClose('#cb-verify', false); $('#s-closedbook').classList.remove('vopen');
+  if (to === 'map'){
+    // 過關：本輪結束 → 開放每日一方（這一首）、今日關卡換下一首
+    cheerNext = cb.passed;   // 全對回地圖：人物歡呼約 2.5 秒再回走路
+    advanceRound(); mapReward();
+    await go('map', 'back');
+    toastNewRound();
+  } else go('penalty', 'ink');
+});
+// 手機：提示放進 dock 上方的提示格（不壓旁白）；桌面：貼在「進今日關卡」上方
+const nearBtn = sel => PH.on ? undefined : {el: $(sel), side: 'above'};
+function toastNewRound(){ toast(`今日關卡換成${FX(RS.f).name}（第 ${RS.n} 輪）；每日一方已開放`, nearBtn('#btn-today')); }
+// 中途回地圖：有作答先確認，已填的內容暫存；回來後原文仍鎖住
+$('#btn-cb-map').addEventListener('click', () => {
+  if (busy) return;
+  const hasWork = !cb.handed && (herbsNow().length || effInp.value.trim() || addInp.value.trim());
+  if (!hasWork){ go('map', 'back'); return; }
+  modalOpen('#cb-leave', '#cb-leave-stay');
+});
+$('#cb-leave-stay').addEventListener('click', () => modalClose('#cb-leave'));
+$('#cb-leave-go').addEventListener('click', () => {
+  const d = saveDraft(); modalClose('#cb-leave', false);
+  if (d){ cb.dirty = false; setStatus(`已暫存（${hhmm(d.t)}），回來會接著寫`); }
+  go('map', 'back');
+});
+
+/* ── 訂正（舊名已全面改掉；洗髓只留給日後正式提交越過紅線）：練習寫錯只要訂正，不影響突破。
+   「前往訂正」一次就進場，三步已展開、第一步可按；三步依序解鎖。內容都依剛交卷的那一首與真實錯處產生。
+   中途按「回地圖」不算完成、本輪不結束；回來不保留進度（要從闔書重來）。 ── */
+const pen = {done: [false, false, false], complete: false, f: null, items: [], picks: []};
+// 直接開 #penalty（QC／錄影）沒有交卷紀錄時，用當輪方的第一組易混藥當示範錯處
+function sampleHand(){
+  const F = FX(RS.f), [t, w] = F.swaps[0];
+  return {f: RS.f, n: RS.n, rows: [{h: w, J: judgeHerb(w, F.herbs)}], miss: [t], effOk: true, eff: F.eff, sample: true};
+}
+// r4（負責人 2026-12-05 22:08 裁：用方表寫法）：單一／多個同一句型，例：寫成「青翹」「老翹」：請用方表的寫法，寫「連翹」
+const pendTxt = (hs, rel) => `寫成${hs.map(x => `「${x}」`).join('')}：請用方表的寫法，寫「${rel}」`;
+// 第一步的錯處清單：寫錯的、漏寫的、只差炮製字的、效能（易混藥寫錯和對應的漏寫合成一項）
+function penItems(H){
+  const F = FX(H.f), items = [], used = new Set(), pend = {};
+  H.rows.forEach(({h, J}) => {
+    if (J.k === 'half') items.push({t: `寫成「${h}」；方表寫「${J.hit}」（只差炮製字）`, hl: [J.hit]});
+    else if (J.k === 'none' && J.kind === 'variant' && J.rel){
+      // r3c／r4：照方表寫法的那幾種寫法（含簡體／異體字）一律同一句，同一目標味合併成一項；不說「不同」「別混」
+      if (H.miss.includes(J.rel)) used.add(J.rel);
+      const it = pend[J.rel];
+      if (it){ it.hs.push(h); it.t = pendTxt(it.hs, J.rel); }
+      else { pend[J.rel] = {t: pendTxt([h], J.rel), hl: [J.rel], h, hs: [h], rel: J.rel}; items.push(pend[J.rel]); }
+    }
+    else if (J.k === 'none'){
+      if (J.rel && H.miss.includes(J.rel) && !used.has(J.rel)){
+        used.add(J.rel);
+        items.push({t: `寫成「${h}」；方表寫「${J.rel}」，兩者不同`, hl: [J.rel], h, rel: J.rel});
+      } else if (J.rel) items.push({t: `寫成「${h}」，不在方中；方表寫「${J.rel}」，兩者不同`, hl: [J.rel], h});   // r3 F8：同交卷對證句型
+      else items.push({t: `「${h}」不在方表裡`, hl: [], h});
+    }
+  });
+  H.miss.filter(n => !used.has(n)).forEach(n => items.push({t: `漏寫「${n}」`, hl: [n], miss: n}));
+  if (!H.effOk) items.push({t: H.eff ? `效能寫「${H.eff}」；方表寫「${F.eff}」` : `效能沒寫；方表寫「${F.eff}」`, hl: [], eff: true});
+  return items;
+}
+// 第二步：三選一，每個錯項只換一味易混藥；依錯因挑（這次寫了那味易混藥優先，其次是寫錯／漏寫的那一味）
+function pickSwaps(H){
+  const F = FX(H.f), wrote = new Set(H.rows.map(r => r.h)), bad = new Set(H.miss);
+  H.rows.forEach(r => { if (r.J.rel) bad.add(r.J.rel); if (r.J.k === 'half') bad.add(r.J.hit); });
+  return F.swaps.map((s, i) => ({s, i, sc: wrote.has(s[1]) ? 2 : bad.has(s[0]) ? 1 : 0}))
+    .sort((a, b) => b.sc - a.sc || a.i - b.i).slice(0, 2).map(x => x.s);
+}
+function penReset(){
+  const H = lastHand && lastHand.f ? lastHand : sampleHand(), F = FX(H.f);
+  pen.f = H.f; pen.done = [false, false, false]; pen.complete = false;
+  pen.items = penItems(H); pen.picks = pickSwaps(H);
+  setChar('sad', '#pen-char');
+  ['#pen-quiz', '#pen-s1', '#pen-s3'].forEach(s => { if (!$(s).hidden) modalClose(s, false); });
+  setLn('#pen-state', 0, '訂正中・不影響突破');
+  setLn('#pen-say', 0, `對照${F.name}的方表，看看這次哪裡不一樣。`);
+  $$('#s-penalty .stp').forEach(b => { b.classList.remove('done'); b.setAttribute('aria-pressed', 'false'); });
+  $$('#s-penalty .stp-txt').forEach(n => n.classList.remove('done', 'on'));
+  $('#btn-redo').hidden = true;
+  stepLock();
+  // 第一步：錯處清單＋方表（對應的味標出來）
+  $('#s1-ftitle').textContent = `方表・${F.name}`;
+  const hl = new Set(pen.items.flatMap(x => x.hl));
+  $('#s1-herbs').innerHTML = F.herbs.map(h => `<div class="s1h${hl.has(h) ? ' hl' : ''}" data-h="${esc(h)}">${esc(h)}</div>`).join('');
+  $('#s1-eff').className = 's1-eff' + (pen.items.some(x => x.eff) ? ' hl' : '');
+  $('#s1-eff').textContent = `效能｜${F.eff}`;
+  $('#s1-src').textContent = F.src4;
+  $('#s1-sub').textContent = (H.sample ? '（直接開訂正頁，沒有交卷紀錄：以下是示範錯處）' : '') + `共 ${pen.items.length} 項，逐項看完按「對照過了」`;
+  $('#s1-list').innerHTML = pen.items.map((x, i) => `<div class="e1row"><span class="e1t">${esc(x.t)}</span>` +
+    `<button type="button" class="e1ok" data-i="${i}">對照過了</button></div>`).join('');
+  $('#s1-done').disabled = !!pen.items.length;
+  // 第二步：題目與選項（a、c 錯項；b 正解，data-ok）
+  $('#quiz-q').textContent = `下面哪一張是${F.name}的方表？`;
+  const swap = (t, w) => F.herbs.map(h => h === t ? w : h).join('、');
+  const opts = [[pen.picks[0][0], pen.picks[0][1], pen.picks[0][2], 'a'], [null, null, '答對了：' + F.herbs.join('、'), 'b'], pen.picks[1] ? [...pen.picks[1], 'c'] : null].filter(Boolean);
+  const lg = F.herbs.length > 6 ? ' long' : '';   // 七味：選項允許兩行
+  $('#qopts').innerHTML = opts.map(([t, w, fb, k]) => `<button type="button" class="qopt${lg}" data-o="${k}"${t ? '' : ' data-ok'} data-fb="${esc(fb)}">${esc(t ? swap(t, w) : F.herbs.join('、'))}</button>`).join('');
+  // 第三步：一句記法（記憶工具）＋方表重點
+  $('#s3-memo-lb').textContent = F.memo_title;
+  $('#s3-memo').innerHTML = F.memo.map(esc).join('<br>') + `<span class="note">${esc(F.memo_note)}</span>`;
+  $('#s3-key').innerHTML = `方表：${esc(F.herbs.join('、'))}<br>效能：${esc(F.eff)}<br>${F.plain.map(esc).join('')}<span class="note">${esc(F.src4)}</span>`;
+}
+// 三步依序解鎖：只有第一個還沒完成的那一步可以按
+function stepLock(){
+  const nx = pen.done.indexOf(false);
+  $$('#s-penalty .stp').forEach(b => { const i = +b.dataset.step; b.disabled = pen.complete || i !== nx; });
+  $$('#s-penalty .stp-txt').forEach(t => t.classList.toggle('on', !pen.complete && +t.dataset.step === nx));
+}
+function penCheck(i){
+  pen.done[i] = true;
+  const b = $(`#s-penalty .stp[data-step="${i}"]`); b.classList.add('done'); b.setAttribute('aria-pressed', 'true');
+  const tx = $(`#s-penalty .stp-txt[data-step="${i}"]`); tx.classList.add('done'); tx.classList.remove('on');
+  if (pen.done.every(Boolean)){
+    pen.complete = true;
+    setLn('#pen-state', 0, '已訂正');
+    setChar('think', '#pen-char');   // 三步做完：回神想一想，回地圖也接 think
+    setLn('#pen-say', 0, '三步都完成了：再闔書一次，或回地圖。');
+    $('#btn-redo').hidden = false;
+    stepLock();
+    $('#btn-redo').focus({preventScroll:true});
+  } else { stepLock(); const nb = $(`#s-penalty .stp[data-step="${pen.done.indexOf(false)}"]`); if (nb) nb.focus({preventScroll:true}); }
+}
+$$('#s-penalty .stp').forEach(b => b.addEventListener('click', () => {
+  const i = +b.dataset.step;
+  if (pen.complete || pen.done[i] || i !== pen.done.indexOf(false)) return;
+  if (i === 0) modalOpen('#pen-s1', pen.items.length ? '#s1-list .e1ok' : '#s1-done');
+  else if (i === 1){
+    $$('#pen-quiz .qopt').forEach(o => o.classList.remove('wrong', 'right'));
+    $('#quiz-fb').textContent = '選對才算完成這一步';
+    modalOpen('#pen-quiz', '#pen-quiz .qopt');
+  } else modalOpen('#pen-s3', '#s3-ok');
+}));
+$$('#s-penalty .stp-txt').forEach(t => t.addEventListener('click', () => $(`#s-penalty .stp[data-step="${t.dataset.step}"]`).click()));
+$('#s1-list').addEventListener('click', e => {
+  const b = e.target.closest('.e1ok'); if (!b || b.disabled) return;
+  const x = pen.items[+b.dataset.i]; x.seen = true;
+  b.disabled = true; b.textContent = '✓ 已對照';
+  x.hl.forEach(h => { const t = $(`#s1-herbs .s1h[data-h="${h}"]`); if (t) t.classList.add('seen'); });
+  if (x.eff) $('#s1-eff').classList.add('seen');
+  const left = pen.items.filter(y => !y.seen).length;
+  $('#s1-done').disabled = left > 0;
+  const nx = $('#s1-list .e1ok:not(:disabled)');
+  (nx || $('#s1-done')).focus({preventScroll:true});
+});
+$('#s1-done').addEventListener('click', () => { if ($('#s1-done').disabled) return; modalClose('#pen-s1', false); penCheck(0); });
+$('#qopts').addEventListener('click', async e => {
+  const o = e.target.closest('.qopt'); if (!o) return;
+  // 回饋文字取自題目資料（build.py FORMULAS swaps → data-fb），不寫死
+  if (o.hasAttribute('data-ok')){
+    if (pen.done[1]) return;
+    o.classList.add('right'); $('#quiz-fb').textContent = o.dataset.fb;
+    await sleep(700);
+    modalClose('#pen-quiz', false); penCheck(1);
+  } else {
+    o.classList.add('wrong');
+    $('#quiz-fb').textContent = o.dataset.fb || '不對，再試一次';
+  }
+});
+$('#s3-ok').addEventListener('click', () => { modalClose('#pen-s3', false); penCheck(2); });
+// 三步做完：「再闔書一次」＝換下一首方的新一輪（先到那一首的丹方卡）；「回地圖」＝本輪結束、今日關卡換下一首。
+// 還沒做完按「回地圖」：不算完成，本輪不結束
+$('#btn-redo').addEventListener('click', () => {
+  if (busy || !pen.complete) return;
+  advanceRound(); startRound(); showFormula(RS.f, 'round'); go('formula', 'slide');
+});
+$('#btn-pen-map').addEventListener('click', async () => {
+  if (busy) return;
+  if (pen.complete){ advanceRound(); mapReward(); await go('map', 'back'); toastNewRound(); }
+  else go('map', 'back');
+});
+
+/* ── 丹方卡背面「現代應用 ▸」：點開才看到各則。R2（選定.md）：每則＝L chip＋一句 card（限制寫在句內）；
+   查不到的寫 none（無 chip）；出處、證號、研究對象等全在附錄 sources.html（tools/sources.py 由 usage.json 產生）。 ── */
+$$('.modern-btn').forEach(b => {
+  b.addEventListener('click', e => { e.stopPropagation(); openModern(b.dataset.f); });
+  b.addEventListener('keydown', e => e.stopPropagation());
+});
+function openModern(f){
+  const U = FD.usage[f], C = FD.usage._common || {}, F = FX(f);
+  $('#fm-mtitle').textContent = `${C.modern_title || '現代應用'}・${F.name}`;
+  const note = document.querySelector('#fm-modern .mnote');
+  if (note){ note.textContent = C.modern_note || ''; note.hidden = !C.modern_note; }
+  const items = (U.modern || []).map(m => `<div class="mitem"><div class="mt"><span class="lv">${esc(m.L)}</span>${esc(m.card || m.text)}</div></div>`);
+  if (U.none) items.push(`<div class="mitem mnone"><div class="mt">${esc(U.none)}</div></div>`);
+  $('#fm-mlist').innerHTML = items.join('') || '<div class="mitem"><div class="mm">目前沒有收錄。</div></div>';
+  const lg = $('#fm-mlegend'); if (lg){ lg.textContent = C.legend || ''; lg.hidden = !C.legend; }
+  const a = $('#fm-msrc'); if (a){ a.setAttribute('href', 'sources.html#' + f); a.textContent = C.link_text || '完整出處（附錄）↗'; a.setAttribute('aria-label', `${F.name}的完整出處（附錄，另開分頁）`); }
+  const extra = $('#fm-mdraft');
+  if (extra){ extra.textContent = C.draft_note || ''; extra.hidden = !extra.textContent; }
+  modalOpen('#fm-modern', '#fm-mclose');
+}
+$('#fm-mclose').addEventListener('click', () => modalClose('#fm-modern'));
+
+/* ── 路邊丹爐：選修小遊戲（mini/，iframe 疊層）。主線按鈕、亭牌、輪換都不讀小遊戲紀錄 → 不玩也能過關 ──
+   開放規則：週次 ≤ 進度週（預設第七週＝週次牌；?wk=12 可改，驗鎖定用）。含當輪方的開卷關（A 開卷、B 擂台會逐味亮出藥味），
+   當輪闔書過關或訂正完前顯示「今日闔書後開」（比照 dailyOpenF：今日關卡換到別首後才開）；A 闔書暖身關不受限。
+   爐火（R2，負責人核可）：只有「剛交卷回到地圖」旺火（furnLit＝剛完成的輪 n，且當輪＝n+1）；進新一輪（startRound）熄回小火。
+   每日一方的解鎖（dailyOpenF）不變。舊存檔（有 dailyOpen、沒有 furnLit）＝小火。星星取最大值存 zbdg.mini（{id: stars}）。 */
+const PROG_WK = Math.max(1, Math.min(40, parseInt(QS.get('wk'), 10) || 7));
+const CNW = n => n <= 10 ? CN[n] .replace('兩', '二') : n < 20 ? '十' + (n % 10 ? CN[n % 10].replace('兩', '二') : '') : CN[Math.floor(n / 10)].replace('兩', '二') + '十' + (n % 10 ? CN[n % 10].replace('兩', '二') : '');
+const MINI = {
+  lq: {realm: '煉氣', rows: [
+    {id: 'A0', q: 'a=0', wk: 2, t: '四君新手爐', mode: 'A 差味爆爐', open: true, pool: ['006']},
+    {id: 'A1', q: 'a=1', wk: 6, t: '四君⇄六君', mode: 'A 差味爆爐', open: true, pool: ['006', '009']},
+    {id: 'A2', q: 'a=2', wk: 6, t: '六君⇄香砂', mode: 'A 差味爆爐', open: true, pool: ['009', '093']}]},
+  zj: {realm: '築基', rows: [
+    {id: 'A3', q: 'a=3', wk: 7, t: '平胃⇄不換金', mode: 'A 差味爆爐', open: true, pool: ['197', '169']},
+    {id: 'A6', q: 'a=6', wk: 11, t: '敗毒三兄弟', mode: 'A 差味爆爐', open: false, pool: ['028', '030', '171']},
+    {id: 'Bb4', q: 'bf=b4', wk: 11, t: '敗毒雙爐', mode: 'B 搶丹擂台', open: true, pool: ['028', '030']},
+    {id: 'A4', q: 'a=4', wk: 12, t: '三兄弟暖身', mode: 'A 差味爆爐', open: false, pool: ['006', '009', '093']},
+    {id: 'Bx1', q: 'bf=x1', wk: 12, t: '四君三兄弟', mode: 'B 搶丹擂台', open: true, pool: ['006', '009', '093']}]}
+};
+const MS = {key: null, frame: null, gained: 0, got: false, pushed: false, ret: null};
+const miniStars = () => LS.get('mini', {}) || {};
+const miniSeen = () => LS.get('miniSeen', []) || [];
+const furnHot = () => { const l = LS.get('furnLit', null); return typeof l === 'number' && l === RS.n - 1; };
+function rowState(r){
+  if (r.wk > PROG_WK) return {lock: true, why: `第${CNW(r.wk)}週開放`};
+  if (r.open && r.pool.includes(FX(RS.f).no)) return {lock: true, why: '今日闔書後開'};
+  return {lock: false};
+}
+function paintFurn(key){
+  const M = MINI[key], st = miniStars(), seen = miniSeen(), hot = furnHot();
+  const got = M.rows.reduce((a, r) => a + Math.min(3, st[r.id] || 0), 0), max = M.rows.length * 3;
+  const b = $('#furn-' + key), pot = $(`#furn-${key}-pot`);
+  b.querySelector('.furn-st').textContent = `★ ${got}／${max}`;
+  const news = hot ? M.rows.filter(r => !rowState(r).lock && !seen.includes(r.id) && !st[r.id]) : [];
+  pot.classList.toggle('hot', hot); pot.classList.toggle('cold', !hot);
+  pot.querySelector('.fp-new').hidden = !news.length;
+  b.setAttribute('aria-label', `${M.realm}丹爐・選修小遊戲（不玩也能過關），星星 ${got}／${max}` + (news.length ? '，有新關' : '') + (hot ? '' : '，小火'));
+  // 「新」字籤第一次亮起時噴一次火花（減少動態不噴）
+  const sp = LS.get('miniSpark', []) || [], fresh = news.filter(r => !sp.includes(r.id));
+  if (fresh.length && cur === 'map'){ LS.set('miniSpark', sp.concat(fresh.map(r => r.id))); burstAt(pot.querySelector('.fp-new'), false); }
+}
+function paintFurns(){ Object.keys(MINI).forEach(paintFurn); }
+function burstAt(el, big){ if (!el || el.hidden) return; const [x, y] = centerIn(el, stage); burst(stage, x, y, big); }
+function openFurn(key){
+  const M = MINI[key], st = miniStars(), hot = furnHot();
+  $('#mini-title').textContent = `${M.realm}丹爐・選修`;
+  $('#mini-say').textContent = hot ? '爐火熱好了，順路練一爐？' : '今日關卡先去，小爐一直都在。';
+  const seen = miniSeen();
+  $('#mini-rows').innerHTML = M.rows.map(r => {
+    const s = rowState(r), n = Math.min(3, st[r.id] || 0), isNew = hot && !s.lock && !seen.includes(r.id) && !n;
+    const sub = `第${CNW(r.wk)}週・${r.mode}・${r.mode[0] === 'B' ? '擂台' : r.open ? '開卷' : '闔書'}`;
+    const right = s.lock ? `<span class="mr-st">${s.why}</span>` : (isNew ? '<span class="mr-new">新</span>' : '') + `<span class="mr-st" aria-label="${n} 顆星">${'★'.repeat(n)}<span class="e">${'★'.repeat(3 - n)}</span></span>`;
+    return `<button type="button" class="mrow${s.lock ? ' locked' : ''}" data-id="${r.id}"${s.lock ? ' aria-disabled="true"' : ''} aria-label="${esc(r.t)}，${esc(sub)}，${s.lock ? esc(s.why) : n + ' 顆星'}">` +
+      `<span class="mr-x"><span class="mr-t">${esc(r.t)}</span><span class="mr-s">${esc(sub)}</span></span>${right}</button>`;
+  }).join('');
+  MS.key = key;
+  modalOpen('#mini-list', '#mini-rows .mrow:not(.locked)') ;
+  if (!document.activeElement || !document.activeElement.closest('#mini-list')) $('#mini-close').focus({preventScroll:true});
+  // 打開清單＝看過這些新關（「新」字籤收起）
+  LS.set('miniSeen', [...new Set(seen.concat(M.rows.filter(r => !rowState(r).lock).map(r => r.id)))]);
+}
+$$('.furn').forEach(b => b.addEventListener('click', async () => {
+  if (busy || MS.frame) return;
+  hideToast(); restart(b, 'sel');
+  busy = true; await sleep(300); busy = false;
+  openFurn(b.dataset.furn);
+}));
+$('#mini-close').addEventListener('click', () => { modalClose('#mini-list', false); $('#furn-' + MS.key).focus({preventScroll:true}); paintFurns(); });
+$('#mini-rows').addEventListener('click', e => {
+  const r = e.target.closest('.mrow'); if (!r) return;
+  const row = MINI[MS.key].rows.find(x => x.id === r.dataset.id), s = rowState(row);
+  if (s.lock){ restart(r, 'shake-x'); return; }
+  modalClose('#mini-list', false); paintFurns();
+  openMini(row);
+});
+async function openMini(row){
+  const ov = $('#mini-ov'), ink = $('#ink');
+  ink.classList.remove('out'); restart(ink, 'in');
+  await sleep(300);
+  MS.gained = 0; MS.got = false; MS.row = row;
+  const fr = document.createElement('iframe');
+  fr.title = `小遊戲：${row.t}`; fr.src = `mini/index.html?embed=1&${row.q}`;   // 相對路徑：zip 解壓後 file:// 也能開；不用 fetch
+  ov.innerHTML = ''; ov.appendChild(fr); ov.hidden = false; MS.frame = fr;
+  // 疊層開著：背後地圖、dock、#ui 都設 inert
+  MS.bg = [wrap, $('#dock'), $('#ui')].filter(x => x && !x.inert); MS.bg.forEach(x => x.inert = true);
+  try { history.pushState({zbdgMini: 1}, ''); MS.pushed = true; } catch(err){ MS.pushed = false; }
+  ink.classList.remove('in'); restart(ink, 'out');
+  fr.addEventListener('load', () => { try { fr.contentWindow.focus(); } catch(err){} });
+  sleep(900).then(() => ink.classList.remove('out'));
+}
+function closeMini(fromPop){
+  if (!MS.frame) return;
+  const ov = $('#mini-ov');
+  ov.hidden = true; ov.innerHTML = ''; MS.frame = null;
+  (MS.bg || []).forEach(x => x.inert = false); MS.bg = null;
+  if (!fromPop && MS.pushed && history.state && history.state.zbdgMini){ MS.skipPop = true; history.back(); }
+  MS.pushed = false;
+  backToMap();
+}
+// 回地圖：星星敲進木牌、角色有星 cheer／沒星 think、提燈原地暖亮一下（不跟去）
+function backToMap(){
+  const key = MS.key, b = $('#furn-' + key), stars = MS.lastStars || 0;
+  paintFurns();
+  b.focus({preventScroll:true});
+  setChar(MS.got && stars > 0 ? 'cheer' : 'think');
+  const my = ++cheerSeq;
+  sleep(2500, true).then(() => { if (my === cheerSeq && cur === 'map' && !MS.frame) setChar('walk'); });
+  if (MS.gained > 0){
+    restart(b, 'knock');
+    if (!RM){
+      const [x, y] = centerIn(b.querySelector('.furn-st'), stage);
+      for (let i = 0; i < Math.min(3, MS.gained); i++){
+        const s = document.createElement('span'); s.className = 'fly-star'; s.textContent = '★'; s.setAttribute('aria-hidden', 'true');
+        s.style.left = (x - 14 + i * 16) + 'px'; s.style.top = (y - 20) + 'px';
+        s.style.setProperty('--sx', (-60 + i * 50) + 'px'); s.style.setProperty('--sy', '-160px'); s.style.animationDelay = (i * 120) + 'ms';
+        stage.appendChild(s); sleep(1200, true).then(() => s.remove());
+      }
+    }
+    toast(`收工！星星帶回地圖了（★ +${MS.gained}）`, PH.on ? undefined : {el: b, side: b.getBoundingClientRect().left < innerWidth / 2 ? 'right' : 'left'});
+  }
+  const lt = $('#map-lantern');
+  if (!lt.hidden){ restart(lt, 'warm'); sleep(1200, true).then(() => lt.classList.remove('warm')); }
+  MS.lastStars = 0;
+}
+addEventListener('message', e => {
+  // 只接受疊層裡那個 iframe 送來的訊息（file:// 的 origin 是 "null"，不能拿 origin 判斷）
+  if (!MS.frame || e.source !== MS.frame.contentWindow) return;
+  const d = e.data; if (!d || d.src !== 'zbdg-mini' || d.v !== 1) return;
+  if (d.type === 'result' && typeof d.id === 'string' && /^[A-Za-z0-9-]{1,12}$/.test(d.id)){
+    const n = Math.max(0, Math.min(3, d.stars | 0)), st = miniStars(), old = st[d.id] || 0;
+    if (n > old){ st[d.id] = n; LS.set('mini', st); if (/^(A|B)/.test(d.id)) MS.gained += n - old; }
+    MS.got = true; MS.lastStars = Math.max(MS.lastStars || 0, n);
+  } else if (d.type === 'close') closeMini(false);
+});
+addEventListener('popstate', () => { if (MS.skipPop){ MS.skipPop = false; return; } if (MS.frame) closeMini(true); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (MS.frame){ closeMini(false); return; }
+  if (MODAL.open.includes('#mini-list')) $('#mini-close').click();
+  else if (MODAL.open.includes('#fm-modern')) $('#fm-mclose').click();
+});
+window.__mini = () => ({stars: miniStars(), open: !!MS.frame, src: MS.frame && MS.frame.getAttribute('src'), hot: furnHot(), wk: PROG_WK,
+  rows: Object.fromEntries(Object.entries(MINI).map(([k, M]) => [k, M.rows.map(r => r.id + ':' + (rowState(r).why || 'open'))]))});
+
+/* ── 進場 ── */
+async function onEnter(s){
+  document.documentElement.dataset.cur = s;
+  if (s === 'daily'){ dailyDate(); if (daily.done) dailyReset(); }
+  if (s === 'closedbook'){
+    if (cb.handed || cb.f !== RS.f || !$$('#chips .chip').length) cbReset();
+    const fx = $('#bookfx'), sec = $('#s-closedbook'), seal = $('#cb-seal');
+    const my = ++cbSeq, alive = () => my === cbSeq && cur === 'closedbook';
+    cbLock(my);   // r3 F1：封面／空白頁／落印前，畫面與手機 dock 都不能輸入、不能送出；印落下後才開放
+    if (RM){
+      // 減少動態：分段靜態 米色空白頁 → 蓋「闔」印 → 作答欄（各約 0.7 秒；不翻轉、不位移、不淡入淡出；期間作答欄不能點）
+      sec.classList.remove('cb-rm2'); sec.classList.add('cb-rm1');
+      await sleep(700, true); if (!alive()) return cbFxEnd();
+      sec.classList.remove('cb-rm1'); sec.classList.add('cb-rm2'); SND.thud();   // decide-r3：印出現＝咚
+      await sleep(700, true); if (!alive()) return cbFxEnd();
+      cbFxEnd(); cbUnlock(my);
+      if (!busy) focusFirst('closedbook');
+      return;
+    }
+    // 翻開空白頁後蓋印（全長 2.3s，時間點見 build.py 的 .bookfx 註解）：
+    // 0.44–1.20 封面翻開後藏起 → 1.40 落印 → 1.54 印壓實、「原文已闔上」輕點 → 1.80 作答欄淡入 → 2.30 收掉 bookfx、焦點移到「＋ 加一味」
+    seal.classList.remove('drop'); sec.classList.remove('cb-reveal'); sec.classList.add('cb-opening');
+    restart(fx, 'run');
+    await sleep(1400); if (!alive()) return cbFxEnd(); seal.classList.add('drop');
+    // r4：印壓實那一刻（1.54s）頁面輕震一下、印邊亮一下（sealDrop 64%）、印底一圈淡紅墨暈（::after）
+    await sleep(140); if (!alive()) return cbFxEnd(); restart($('#tag-closed'), 'ping'); restart(sec, 'thud'); SND.thud();   // decide-r3：印壓實＝咚
+    await sleep(260); if (!alive()) return cbFxEnd(); sec.classList.remove('cb-opening'); sec.classList.add('cb-reveal');
+    await sleep(500); if (!alive()) return cbFxEnd();
+    cbFxEnd(); cbUnlock(my);
+    if (!busy) focusFirst('closedbook');
+  }
+  if (s === 'penalty') penReset();
+  if (s === 'map'){
+    $$('.pav').forEach(q => q.classList.remove('sel'));
+    paintFurns();
+    if (cheerNext && !lastWasPenalty){
+      cheerNext = false; setChar('cheer');
+      const my = ++cheerSeq;
+      sleep(2500, true).then(() => { if (my === cheerSeq && cur === 'map' && $('#map-char-img').dataset.pose === 'cheer') setChar('walk'); });
+    } else setChar(lastWasPenalty ? 'think' : 'walk');
+  }
+  lastWasPenalty = (s === 'penalty');
+}
+let lastWasPenalty = false, cheerNext = false, cheerSeq = 0;
+// r3 F6：每日一方的日期小章依當天日期（台灣時間；瀏覽器不支援時區時用本機日期），例：十二月六日
+function dailyDate(){
+  const el = $('#daily-date .ln'); if (!el) return;
+  let m, d;
+  try { const p = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric'}).formatToParts(new Date());
+        m = +p.find(x => x.type === 'month').value; d = +p.find(x => x.type === 'day').value; }
+  catch (e){ const t = new Date(); m = t.getMonth() + 1; d = t.getDate(); }
+  const N = '〇一二三四五六七八九十', cn = n => n <= 10 ? N[n] : n < 20 ? '十' + N[n - 10] : N[Math.floor(n / 10)] + '十' + (n % 10 ? N[n % 10] : '');
+  const t = cn(m) + '月' + cn(d) + '日'; if (el.textContent !== t) el.textContent = t;
+}
+window.__dailyDate = dailyDate;
+let cbSeq = 0;
+// r3 F1：開書蓋印期間的輸入鎖。cbIntro＝正在播的那一次進場序號（0＝沒鎖）。
+// 鎖住時 html 加 .cb-intro：手機 dock 的藥味／效能兩列藏起且 inert，暫存、交卷、加入按鈕停用；畫面上的 addOne／暫存／交卷也直接擋掉。
+let cbIntro = 0;
+function cbLock(my){
+  cbIntro = my; document.documentElement.classList.add('cb-intro');
+  const a = document.activeElement; if (a && a.closest && a.closest('#s-closedbook, #dock')) a.blur();
+  $$('#dock .dk[data-scr="closedbook"] .dk-in').forEach(r => r.inert = true);
+  if (document.documentElement.classList.contains('phone')) phSync();   // 不直接讀 PH：深連結 #closedbook 進場時 PH 還沒宣告
+}
+function cbUnlock(my){
+  if (my && cbIntro !== my) return;
+  cbIntro = 0; document.documentElement.classList.remove('cb-intro');
+  $$('#dock .dk[data-scr="closedbook"] .dk-in').forEach(r => r.inert = false);
+  if (document.documentElement.classList.contains('phone')) phSync();   // 不直接讀 PH：深連結 #closedbook 進場時 PH 還沒宣告
+}
+window.__cbIntro = () => cbIntro;
+function cbFxEnd(){   // 收尾：只拿掉動畫用的 class；米色頁、印、書脊、作答欄留在原位
+  if (cur !== 'closedbook') cbUnlock(0);   // r3 F1：進場中途離開闔書，鎖跟著解（下次進場會重新上鎖）
+  $('#bookfx').classList.remove('run');
+  $('#s-closedbook').classList.remove('cb-opening', 'cb-reveal', 'cb-rm1', 'cb-rm2', 'thud');   // .drop 留著無妨：落印播完的樣子就是印的基本樣式
+}
+
+/* 起始：開地圖；網址加 #daily、#penalty 等可直接開某屏（各屏都能獨立走通；#daily 不受課後解鎖限制，供 QC／錄影） */
+const start = (location.hash || '#map').slice(1);
+cur = $('#s-' + start) ? start : 'map';
+applyRound();
+showFormula(RS.f, 'round');
+setDaily(FORCED || dailyOpenF() || RS.f);
+dailyDate();
+cbReset(); penReset();
+$('#s-' + cur).classList.add('on');
+paintFurns();
+lastWasPenalty = (cur === 'penalty');   // 直接開 #penalty 時，回地圖一樣接 think
+document.documentElement.dataset.cur = cur;
+if (cur === 'closedbook') onEnter('closedbook');   // 深連結 #closedbook 也走同一個進場（蓋印重播／減少動態三段）
+window.__go = go;
+window.__round = () => ({n: RS.n, f: RS.f, daily: dailyOpenF(), dailyF: daily.f});
+
+/* ── PHONE：手機模式 ──
+   1) 彈出面板（甘草說明卡、兩個對證、換一題）與提示框移到 #ui，用真實 CSS 字級（內文 ≥ 15px、按鈕 ≥ 44px）。
+   2) 三個輸入框移到 dock（真實字級 17px，不會觸發 iOS 放大）；畫面上原位置留一個提示／鏡像。
+   3) dock 按鈕代按畫面上的按鈕（data-proxy），文字與停用狀態跟著同步（data-mirror）。
+   4) 畫面內文字在不溢出的前提下放大，目標有效字級 ≥ 11px（phoneFit）。 */
+const PH = {on: false, moved: [], ghosts: [], mo: null, raf: 0};
+const UI_MOVE = [['#gc-dim', 'daily'], ['#gc-card', 'daily'], ['#daily-dim', 'daily'], ['#daily-verify', 'daily'], ['#cb-dim', 'closedbook'], ['#cb-verify', 'closedbook'],
+                 ['#cb-leave', 'closedbook'], ['#mini-dim', 'map'], ['#mini-list', 'map'], ['#fm-dim', 'formula'], ['#fm-modern', 'formula'], ['#pen-dim', 'penalty'], ['#pen-quiz', 'penalty'], ['#pen-s1', 'penalty'], ['#pen-s3', 'penalty'], ['#toast', '']];
+function moveTo(el, parent){
+  const mark = document.createComment('ph:' + el.id); el.parentNode.insertBefore(mark, el);
+  PH.moved.push([el, mark]); parent.appendChild(el);
+}
+function phoneOn(){
+  if (PH.on) return; PH.on = true;
+  document.documentElement.classList.add('phone');
+  UI_MOVE.forEach(([sel, scr]) => { const el = $(sel); if (scr) el.dataset.scr = scr; moveTo(el, $('#ui')); });
+  $$('#dock .dk-slot').forEach(slot => {
+    const el = $(slot.dataset.slot);
+    if (el.id === 'daily-inp' || el.id === 'eff-inp'){
+      const g = document.createElement('div'); g.className = el.id === 'eff-inp' ? 'effline ph-eff' : 'ph-ghost';
+      if (el.id === 'daily-inp') g.setAttribute('style', el.getAttribute('style'));
+      g.textContent = '在下方輸入';
+      el.parentNode.insertBefore(g, el); PH.ghosts.push(g);
+      if (el.id === 'eff-inp') PH.effGhost = g;
+    }
+    moveTo(el, slot);
+    el.addEventListener('focus', phFocus);
+  });
+  PH.mo = new MutationObserver(phSchedule);
+  PH.mo.observe(stage, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'disabled', 'aria-disabled', 'hidden']});
+  phSync(); fit(); phoneFit();
+  document.fonts && document.fonts.ready.then(phoneFit);
+}
+function phoneOff(){
+  if (!PH.on) return; PH.on = false;
+  PH.mo.disconnect();
+  PH.moved.reverse().forEach(([el, mark]) => { mark.parentNode.insertBefore(el, mark); mark.remove(); el.removeEventListener('focus', phFocus); delete el.dataset.scr; });
+  PH.moved = []; PH.ghosts.forEach(g => g.remove()); PH.ghosts = []; PH.effGhost = null;
+  $$('#stage .t .ln[data-fs0]').forEach(l => { l.style.fontSize = l.dataset.fs0; l.style.letterSpacing = l.dataset.ls0; l.removeAttribute('data-fs0'); l.removeAttribute('data-ls0'); });
+  $('#toast').style.cssText = '';
+  document.documentElement.classList.remove('phone');
+  fit();
+}
+window.__phoneMode = on => on ? phoneOn() : phoneOff();
+// 鍵盤跳出：讓輸入框捲進可視範圍
+function phFocus(e){ const el = e.target; setTimeout(() => el.scrollIntoView({block: 'nearest', behavior: 'smooth'}), 320); }
+if (window.visualViewport) visualViewport.addEventListener('resize', () => { const a = document.activeElement; if (PH.on && a && a.closest && a.closest('#dock')) a.scrollIntoView({block: 'nearest'}); });
+window.__effSync = () => { const g = PH.effGhost; if (!g) return; g.textContent = effInp.value || '在下方輸入效能'; g.classList.toggle('has', !!effInp.value); };
+function phSchedule(){ if (PH.raf) return; PH.raf = requestAnimationFrame(() => { PH.raf = 0; phSync(); phoneFit(); }); }
+// dock：代按＋同步文字／狀態
+$$('#dock [data-proxy]').forEach(b => b.addEventListener('click', () => { const t = $(b.dataset.proxy); if (t && !t.disabled) t.click(); }));
+function phSync(){
+  $$('#dock [data-mirror]').forEach(b => {
+    const t = $(b.dataset.proxy); if (!t) return;
+    const ls = [...t.querySelectorAll('.ln')].map(x => x.textContent.trim()).filter(Boolean);
+    let txt = ls[0] || t.textContent.trim();
+    if (t.id === 'btn-orig') b.classList.toggle('locked', t.classList.contains('locked'));
+    if (t.classList.contains('stp')) txt = b.textContent.replace(/\s*✓$/, '') + (t.classList.contains('done') ? ' ✓' : '');
+    if (b.textContent !== txt) b.textContent = txt;
+    b.disabled = !!t.disabled;
+    b.hidden = !!t.hidden;
+    b.setAttribute('aria-disabled', t.getAttribute('aria-disabled') === 'true' ? 'true' : 'false');
+    b.classList.toggle('done', t.classList.contains('done'));
+  });
+  // 非鏡像的代按鈕（如「加入」）也跟著停用：交卷後不能再加味
+  $$('#dock [data-proxy]:not([data-mirror])').forEach(b => { const t = $(b.dataset.proxy); if (t && 'disabled' in t) b.disabled = !!t.disabled; });
+  const ai = $('#add-inp'); if (ai) ai.disabled = addBtn.disabled;
+  // r3 F1：開書蓋印期間，暫存／交卷／加入停用（印落下後 cbUnlock 再同步一次）
+  if (cbIntro) $$('#dock [data-proxy="#btn-hand"], #dock [data-proxy="#btn-save"], #dock [data-proxy="#add-ok"]').forEach(b => { b.disabled = true; b.setAttribute('aria-disabled', 'true'); });
+  window.__effSync();
+  btnFit();
+}
+// 按鈕字不換行（手機 390：主按鈕不得有單一字落單換行）：放不下就逐 px 縮字，最小 12px
+function btnFit(){
+  $$('#dock .dkb, #ui .pbtn, #ui .e1ok, #ui .qopt').forEach(b => {
+    if (!b.getClientRects().length) return;
+    b.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(b).fontSize), n = 0;
+    while (b.scrollWidth > b.clientWidth + 1 && fs > 12 && n++ < 12){ fs -= 1; b.style.fontSize = fs + 'px'; }
+  });
+}
+window.__btnFit = () => { if (PH.on) btnFit(); };
+// 畫面內文字：在框內放得下的範圍內放大到有效 ≥ 11px（不改框、不換行）
+function phoneFit(){
+  if (!PH.on) return;
+  const k = innerWidth / 1024, T = Math.ceil(11 / k);
+  $$('#stage .t').forEach(box => {
+    if (!box.clientWidth) return;
+    const lines = [...box.children].filter(c => c.classList.contains('ln'));
+    if (!lines.length) return;
+    lines.forEach(l => { if (!l.dataset.fs0){ l.dataset.fs0 = l.style.fontSize || getComputedStyle(l).fontSize; l.dataset.ls0 = l.style.letterSpacing || ''; } });
+    // 放不下目標字級時，先把字距收成 1px（只在手機模式），換一點字級
+    const cs = getComputedStyle(box), aw = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ah = box.clientHeight;
+    const want = lines.map(l => Math.max(parseFloat(l.dataset.fs0), T));
+    let r = 1;
+    lines.forEach(l => { l.style.letterSpacing = l.dataset.ls0; });
+    for (let it = 0; it < 5; it++){
+      if (it === 1) lines.forEach(l => { if (parseFloat(l.dataset.ls0) > 1) l.style.letterSpacing = '1px'; });
+      lines.forEach((l, i) => { l.style.fontSize = Math.max(parseFloat(l.dataset.fs0), Math.floor(want[i] * r)) + 'px'; });
+      const mw = Math.max(...lines.map(l => l.scrollWidth)), sh = lines.reduce((a, l) => a + l.offsetHeight, 0);
+      const f = Math.min(aw / mw, ah / sh);
+      if (f >= 1) break;
+      r *= f * 0.98;
+    }
+    // 收不下就退回原字級（原設計保證放得下）
+    const mw = Math.max(...lines.map(l => l.scrollWidth)), sh = lines.reduce((a, l) => a + l.offsetHeight, 0);
+    if (mw > aw + 1 || sh > ah + 1) lines.forEach(l => { l.style.fontSize = l.dataset.fs0; l.style.letterSpacing = l.dataset.ls0; });
+  });
+}
+if (wantPhone()) phoneOn();
+window.__type = async function(sel, text, gap){
+  const el = $(sel); el.focus({preventScroll:true}); el.value = '';
+  for (const ch of text){ el.value += ch; el.dispatchEvent(new Event('input', {bubbles:true})); await sleep(gap || 160); }
+};
+})();
+</script></body></html>

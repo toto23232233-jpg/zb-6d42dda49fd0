@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>照本丹閣・小遊戲測試版</title>
+<link rel="stylesheet" href="css/game.css">
+</head><body>
+<div id="app">
+ <canvas id="fx"></canvas><div id="float"></div><div id="banner"></div>
+ <img id="char" src="assets/char-walk.png" alt="">
+
+ <!-- 主選單 -->
+ <section class="view" id="v-menu">
+  <div class="top"><div class="plate title">照本丹閣・小遊戲</div><button class="iconbtn" data-sound aria-label="音效">🔊</button></div>
+  <div class="menu">
+   <div class="hero"><h1>只差一味</h1><p>大部分一樣，少數幾味就分家</p></div>
+   <div class="mode" id="goA"><div class="ic" style="background:#c8461a">爆</div><div><h3>A 差味爆爐</h3><p>消消樂：點爆丹單的藥，別家磚碰了就炸爐。客人會改單！</p></div><span class="st" id="mA"></span></div>
+   <div class="mode" id="goB"><div class="ic" style="background:#3e2a7a">搶</div><div><h3>B 搶丹擂台</h3><p>藥一味味落爐，跟關主搶答是哪一首。猜的不算本事。</p></div><span class="st" id="mB"></span></div>
+   <div class="mode" id="goC"><div class="ic" style="background:#2d6a2f">籤</div><div><h3>C 封籤櫃檯</h3><p>先問紅旗、該轉介就拉鈴；再讀標找碴，蓋同方／部分吻合／不同方。</p></div><span class="st" id="mC"></span></div>
+   <div class="row" style="justify-content:center;margin-top:8px"><button class="btn alt" id="howA">A 怎麼玩</button><button class="btn alt" id="howB">B 怎麼玩</button><button class="btn alt" id="howC">C 怎麼玩</button></div>
+   <div class="row" style="justify-content:center;margin-top:10px"><button class="btn gold" data-fb>✍ 回饋（匿名）</button><button class="btn alt" id="clearSave">清除本機紀錄</button></div>
+   <div class="foot">助教測試版（不公開）。練習用：不是診斷、不是處方、不是選品建議；有紅旗請轉介。方表依臺灣中藥典第四版（現行）／第五版（已公告、2027-07-01 生效）通則〈基準方〉；成藥字號為 2026-12-05 轉錄。星星只存在這支手機，不上傳。</div>
+  </div>
+ </section>
+
+ <!-- A 選關 -->
+ <section class="view hidden" id="v-alist">
+  <div class="top"><button class="iconbtn" data-menu aria-label="回選單">⌂</button><div class="plate title">A 差味爆爐・選關</div><button class="iconbtn" data-sound>🔊</button></div>
+  <div class="menu" id="alistBody"></div>
+ </section>
+ <!-- A 遊戲 -->
+ <section class="view hidden" id="v-aplay">
+  <div class="top"><button class="iconbtn" data-menu aria-label="回選單">⌂</button><div class="plate title" id="aLv"></div><button class="iconbtn" data-sound>🔊</button></div>
+  <div class="card tgtcard">
+   <div class="tgt"><span class="lab" id="aTag"></span><span class="nm" id="aTgt"></span><span class="sc" id="aScore">0</span></div>
+   <div class="meters"><span class="plate" id="aTime" style="font-size:15px;padding:1px 8px"></span><span class="plate" id="aCombo" style="font-size:15px;padding:1px 8px"></span><span style="flex:1"></span><span class="hearts" id="aWall"></span></div>
+   <div class="slots" id="aSlots"></div>
+   <div class="meters"><span>火候</span><div class="bar" id="aFire"><i></i></div></div>
+   <div class="meters hidden" id="aRival"><span id="aRivalLbl"></span><div class="bar rival" id="aRivalBar"><i></i></div></div>
+  </div>
+  <div class="boardwrap" id="aBoardWrap"><div id="board"></div></div>
+  <div class="bottom"><div class="msg" id="aMsg"></div><button class="btn alt" id="aHint">提示</button><button class="btn" id="aSeal">封爐</button><button class="btn hidden" id="aRetry">重來</button></div>
+ </section>
+ <section class="view hidden" id="v-ares"><div class="top"><button class="iconbtn" data-menu>⌂</button><div class="plate title">A 結算</div><button class="iconbtn" data-fb>✍</button></div><div class="res" id="aresBody"></div></section>
+
+ <!-- B -->
+ <section class="view hidden" id="v-blist">
+  <div class="top"><button class="iconbtn" data-menu>⌂</button><div class="plate title">B 搶丹擂台・選擂台</div><button class="iconbtn" data-sound>🔊</button></div>
+  <div class="menu" id="blistBody"></div>
+ </section>
+ <section class="view hidden" id="v-bplay">
+  <div class="top"><button class="iconbtn" data-menu>⌂</button><div class="plate title" id="bFam"></div><div class="plate" id="bStreak"></div><div class="plate" id="bScore">0</div></div>
+  <div class="arena">
+   <div class="vs"><div class="side" id="bMe"></div><b>VS</b><div class="side" id="bBoss"></div></div>
+   <div class="pot" id="bPot"></div>
+   <div class="bell" id="bBell"></div>
+   <div class="choices" id="bChoices"></div>
+   <div id="bExplain" style="overflow-y:auto"></div>
+   <button class="btn gold hidden" id="bNext">下一局 ▶</button>
+  </div>
+  <div class="bottom"><div class="msg" id="bMsg"></div></div>
+ </section>
+ <section class="view hidden" id="v-bres"><div class="top"><button class="iconbtn" data-menu>⌂</button><div class="plate title">B 結算</div><button class="iconbtn" data-fb>✍</button></div><div class="res" id="bresBody"></div></section>
+
+ <!-- C -->
+ <section class="view hidden" id="v-cplay">
+  <div class="top"><button class="iconbtn" data-menu>⌂</button><div class="plate title" id="cProg"></div><div class="plate" id="cTime"></div><div class="plate" id="cStreak"></div></div>
+  <div class="counter">
+   <div class="qbar"><span>分數 <b id="cScore">0</b></span><span style="flex:1"></span><button class="btn red" id="cBellBtn">🔔 拉紅旗鈴</button></div>
+   <div class="scene" id="cScene"></div>
+   <div id="cBody"></div>
+   <div id="cExplain"></div>
+   <button class="btn gold hidden" id="cNextBtn" style="width:100%;margin-top:8px">下一題 ▶</button>
+  </div>
+  <div class="bottom"><div class="msg" id="cMsg"></div></div>
+ </section>
+ <section class="view hidden" id="v-cres"><div class="top"><button class="iconbtn" data-menu>⌂</button><div class="plate title">C 結算</div><button class="iconbtn" data-fb>✍</button></div><div class="res" id="cresBody"></div></section>
+
+ <div class="modal hidden" id="modal"><div class="box" id="modalBox"></div></div>
+</div>
+<script src="data/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/modeA.js"></script>
+<script src="js/modeB.js"></script>
+<script src="js/modeC.js"></script>
+<script src="js/menu.js"></script>
+</body></html>

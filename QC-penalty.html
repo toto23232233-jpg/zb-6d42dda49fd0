@@ -1,0 +1,235 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>QC-penalty｜訂正</title><style>html,body{margin:0;padding:0;width:1024px;height:1536px;overflow:hidden;background:#f3e3c4}
+@font-face{font-family:'jf-openhuninn';src:url('fonts/jf-openhuninn-2.1.ttf') format('truetype');font-display:block}
+*{box-sizing:border-box}
+html,body,button,input{font-family:'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif}
+.scr{position:absolute;left:0;top:0;width:1024px;height:1536px;overflow:hidden;background:#f3e3c4;
+ font-family:'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;font-weight:400;font-synthesis:none;color:#3a2415;-webkit-font-smoothing:antialiased}
+.scr>img.base{position:absolute;left:0;top:0;width:1024px;display:block;user-select:none;-webkit-user-drag:none}
+.t{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8px;overflow:hidden;
+ text-align:center}
+.t.top{justify-content:flex-start}
+.t .ln{display:block;white-space:nowrap;line-height:1.3;font-weight:400}
+/* 文字輕壓印感：極淡的下緣亮線，讓字像刻在木牌上，不發光 */
+.t .ln{text-shadow:0 1px 0 rgba(255,248,232,.55)}
+.btn .ln{text-shadow:none}
+.btn{cursor:pointer;border-radius:40px}
+.btn:focus-visible{outline:3px solid #1f3f7a;outline-offset:3px}
+.btn.locked{cursor:not-allowed}
+/* 地圖 */
+.pav{cursor:pointer;border-radius:10px;transition:box-shadow .35s ease, background-color .35s ease}
+.badge{border-radius:18px;padding:0 10px;box-shadow:0 1px 0 rgba(58,36,21,.25), inset 0 1px 0 rgba(255,255,255,.35)}
+.badge-now{background:#7a2e12;border:2px solid #4a1a08}
+.badge-done{background:#efe0bf;border:2px solid #8a5a33}
+.badge .ln{text-shadow:none}
+.plate{background:linear-gradient(#fbf0da,#f4e2c0);border:3px solid #7a4a26;border-radius:12px;
+ box-shadow:inset 0 0 0 2px #f9ecd2, inset 0 0 0 3px rgba(122,74,38,.35), 0 2px 0 rgba(58,36,21,.18)}
+/* 路邊丹爐（選修小遊戲入口）：Q 版木刻小爐＋木牌。比藍色主按鈕小、不發光；小火＝暗紅微光不閃，旺火＝火焰閃動、偶爾冒煙（proto） */
+.furn,button.t.furn{z-index:5;cursor:pointer;border-radius:12px;background:linear-gradient(#f6e2bb,#e9cc98);border:3px solid #6b3d1c;
+ box-shadow:inset 0 0 0 2px #fbefd6,0 3px 0 rgba(58,36,21,.3);overflow:visible}
+.furn::after{content:'';position:absolute;left:-6px;right:-6px;top:-72px;bottom:-8px}
+.furn .ln{text-shadow:none}
+.furn-pot{position:absolute;width:92px;height:58px;pointer-events:none;z-index:5;transform:scale(1.3);transform-origin:50% 100%}
+.furn-pot i{position:absolute;display:block}
+.fp-bowl{left:10px;top:22px;width:72px;height:30px;border-radius:6px 6px 32px 32px;background:linear-gradient(#8a6440,#5a3a22 60%,#3e2614);border:3px solid #2e1c10}
+.fp-lip{left:4px;top:15px;width:84px;height:11px;border-radius:6px;background:#6b4626;border:3px solid #2e1c10;z-index:1}
+.fp-leg{top:48px;width:9px;height:10px;background:#3e2614;border-radius:0 0 4px 4px}
+.fp-leg.l{left:22px}.fp-leg.r{right:22px}
+.fp-fire{left:26px;top:2px;width:40px;height:20px;border-radius:50% 50% 30% 30%;background:radial-gradient(ellipse at 50% 80%,#a3402a 0,#6e2416 55%,rgba(110,36,22,0) 75%);opacity:.75}
+.fp-smoke{left:36px;top:-30px;width:20px;height:26px;border-radius:50%;background:rgba(240,232,220,.0)}
+.furn-pot.hot .fp-fire{left:22px;top:-12px;width:48px;height:32px;opacity:1;border-radius:50% 50% 35% 35%;
+ background:radial-gradient(ellipse at 50% 85%,#fff3c0 0,#ffc24a 30%,#e8602a 62%,rgba(200,60,30,0) 78%)}
+.fp-new{position:absolute;right:-18px;top:-14px;width:40px;height:40px;border-radius:8px;background:#b8432f;color:#fbecd0;font-size:24px;line-height:40px;text-align:center;
+ transform:rotate(8deg);box-shadow:0 2px 0 rgba(58,36,21,.35)}
+/* 丹方卡背面：常用時機面板（暖一點的紙色）＋「現代應用 ▸」 */
+.face.back .panel.usage{background:rgba(255,243,214,.85);border-color:#b0601c}
+.modern-btn,button.t.modern-btn{border-radius:35px;background:#2c4f86;border:3px solid #1b3359;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 3px 0 rgba(27,51,89,.45)}
+.modern-btn .ln{text-shadow:none}
+/* 每日一方 */
+.numcell .ln,.lgwrap{display:flex;align-items:center;gap:8px}
+.numcell .ln{display:flex;align-items:center;gap:8px}
+.numcell .mk{display:inline-flex;width:28px;height:28px}
+.shape-empty{display:inline-block;width:24px;height:24px;margin:2px;border:2px dashed #b49a7c;border-radius:50%}
+.rowtxt .ln{display:flex;align-items:baseline;gap:18px}
+.herb{font-weight:400;font-size:30px;color:#3a2415;letter-spacing:2px;min-width:72px}
+.herb.empty{color:#8a7560}
+.t .lg{display:inline-flex;align-items:center;gap:6px;margin:0 12px}
+.t .lg svg{flex:none}
+/* 闔書作答區：藥味區固定高度可捲動，效能列位置固定 */
+.sheet{position:absolute;background:#f9e5c4;border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:14px;
+ box-shadow:inset 0 0 0 1px rgba(122,74,38,.18)}
+.sheet-row{display:flex;align-items:flex-start;gap:14px}
+.sheet-row.herbs{height:228px}
+.sheet-row.eff{align-items:center}
+.sheet-lb{flex:none;width:80px;height:56px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fbecd0;
+ background:#7a4a26;border-radius:10px;letter-spacing:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;align-content:flex-start;flex:1;height:228px;overflow-y:auto;
+ padding:2px 2px 2px 2px;scrollbar-width:thin;scrollbar-color:#8a5a33 transparent;overscroll-behavior:contain}
+/* 只有內容真的超出（9 味以上）才加上下緣淡出；8 味以內全部看得到、不淡出 */
+.chips.over{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);
+ mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%)}
+.chip{display:inline-flex;align-items:center;gap:4px;height:50px;padding:0 3px 0 14px;border-radius:25px;background:#fdf6e6;
+ border:2px solid #1f3f7a;box-shadow:0 2px 0 rgba(31,63,122,.25)}
+.chip-t{font-size:28px;color:#1f3f7a;letter-spacing:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.chip-x{width:44px;height:44px;border-radius:50%;border:2px solid #8a7560;background:#efe2c8;color:#4a3f36;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;
+ padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+/* 交卷後整份作答鎖住：藏起刪除鈕 */
+#chips.locked .chip-x{display:none}
+#chips.locked .chip{padding-right:14px}
+.addcell{display:inline-flex;align-items:center;height:50px;padding:0 18px;border:2.5px dashed #8a5a33;border-radius:25px;color:#6b3d1c;
+ background:rgba(255,250,238,.6);cursor:pointer;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:2px;white-space:nowrap}
+.add-t{font-size:28px;letter-spacing:2px;white-space:nowrap}
+.add-form{display:inline-flex;align-items:center;gap:6px;height:50px;margin-left:4px;padding:0 2px 0 16px;border:2.5px solid #8a5a33;border-radius:25px;background:#fffaf0}
+#add-inp{width:150px;height:44px;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#1f3f7a;border:none;border-bottom:2px solid #8a5a33;background:transparent;outline:none}
+#add-ok,#add-close{height:44px;min-width:76px;padding:0 10px;border-radius:22px;border:2px solid #7a4a26;background:#f3d9a6;color:#3a2415;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;cursor:pointer}
+#add-close{background:#fbf0da}
+.effline{flex:1;min-width:0;height:56px;display:flex;align-items:center;padding:0 16px;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#1f3f7a;border:none;
+ border-bottom:2.5px solid #8a5a33;background:rgba(255,250,238,.55);border-radius:8px 8px 0 0;outline:none}
+.effline:focus{background:rgba(255,250,238,.9)}
+.effline.empty{color:#6b5a48}
+.effline::placeholder,.inp::placeholder,#add-inp::placeholder{color:#6b5a48;opacity:1}
+/* 闔書：常駐書頁、朱印「闔」、書脊、提示兩格補畫（static 與原型共用；這些就是最終樣子，動畫只負責進場） */
+.cb-page{position:absolute;left:100px;top:474px;width:904px;height:692px;border-radius:4px 10px 10px 4px;
+ background:radial-gradient(rgba(160,110,60,.05) 1px,transparent 1px) 0 0/5px 5px,linear-gradient(90deg,#efdcb9,#f9e7c8 6%,#fae8ca 94%,#f1dcb8);
+ box-shadow:0 0 0 2.5px #3a2415,inset 0 0 0 1.5px rgba(122,74,38,.45)}
+.cb-page::before{content:'';position:absolute;inset:26px 40px 26px 34px;border:2px solid rgba(122,74,38,.28);border-radius:6px;
+ box-shadow:inset 0 0 0 4px rgba(250,232,202,1),inset 0 0 0 5.5px rgba(122,74,38,.18)}
+.cb-page::after{content:'';position:absolute;left:-40px;top:686px;width:940px;height:58px;border-radius:0 0 14px 6px;
+ background:linear-gradient(#5a3418,#5a3418) 0 100%/100% 3px no-repeat,
+  linear-gradient(rgba(150,100,50,.22),rgba(150,100,50,0) 12px),
+  repeating-linear-gradient(180deg,#f8dcab 0 7px,#dcab77 7px 8.5px,#f9ddae 8.5px 13px);
+ box-shadow:0 0 0 2.5px #3a2415}
+.cb-seal{position:absolute;left:806px;top:1004px;width:120px;height:120px;border-radius:10px;background:#b8432f;
+ display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);opacity:.9;pointer-events:none;
+ box-shadow:inset 0 0 0 7px #b8432f,inset 0 0 0 10px #f6e3c4,inset 0 0 14px rgba(90,20,10,.35)}
+.cb-seal-t{font-size:84px;line-height:1;color:#f8e8cc;letter-spacing:0;margin-top:2px}
+.cb-spine{position:absolute;left:0;top:462px;width:170px;height:770px;z-index:16;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.cb-hint{border:3px solid #5a3418;border-radius:14px}
+.cb-hint-lb{background:#f1d9a8}
+.cb-hint-tx{background:#fbefd9}
+/* 原生按鈕：保留木牌外觀（底圖的木牌在下層），只清掉瀏覽器預設樣式 */
+[hidden]{display:none!important}
+button.t{margin:0;border:0;background:transparent;font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+button.t:focus-visible,.card:focus-visible,.qopt:focus-visible,.pbtn:focus-visible,.addcell:focus-visible,.chip-x:focus-visible,#add-ok:focus-visible,#add-close:focus-visible{outline:3px solid #1f3f7a;outline-offset:3px}
+.demo-tag{background:#7a2e12;border:2px solid #4a1a08;border-radius:12px;box-shadow:0 2px 0 rgba(58,36,21,.25)}
+.demo-tag .ln{text-shadow:none}
+.review-tag{background:#3f6b2a;border-color:#27461a}
+#s-closedbook.vopen .cb-seal{visibility:hidden}
+.cover{position:absolute;background:#fbe6c3;border-radius:6px;
+ background-image:radial-gradient(rgba(160,110,60,.05) 1px,transparent 1px);background-size:5px 5px}
+button.btn-sub,.btn-sub{background:linear-gradient(#fbf0da,#f1dcb4);border:2px solid #7a4a26;border-radius:26px;
+ box-shadow:inset 0 0 0 2px #fbf2df,0 2px 0 rgba(58,36,21,.2)}
+button.btn-sub{border:2px solid #7a4a26}
+.btn-sub .ln{text-shadow:none}
+/* 對證／換一題面板（紙面＋細木框，內距一致） */
+.vpanel{position:absolute;z-index:20;display:flex;flex-direction:column;gap:14px;padding:30px 40px;
+ background:linear-gradient(#fcf2de,#f6e4c3);border:4px solid #7a4a26;border-radius:22px;color:#3a2415;
+ box-shadow:inset 0 0 0 3px #fbf2df,inset 0 0 0 5px rgba(122,74,38,.35),inset 0 0 40px rgba(160,110,60,.12),0 6px 0 rgba(58,36,21,.25)}
+.vpanel[hidden],.vdim[hidden],.add-form[hidden]{display:none!important}
+.vdim{position:absolute;inset:0;z-index:19;background:rgba(47,36,28,.38)}
+.vp-title{font-size:40px;letter-spacing:6px;text-align:center;line-height:1.2}
+.vp-title.sm{font-size:36px}
+.vp-sub{font-size:24px;color:#6b3d1c;text-align:center;line-height:1.3;min-height:31px}
+.vp-lb2{font-size:24px;color:#6b3d1c;border-bottom:2px solid rgba(122,74,38,.35);padding-bottom:4px;line-height:1.3}
+.vtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.vtile{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;border:2px solid #8a5a33;border-radius:14px;background:#fffaf0}
+.vtile .vh{font-size:32px;letter-spacing:3px}
+/* 七味（保和丸）：桌面對證改四欄兩列，面板高度不變 */
+.vtiles.n7{grid-template-columns:repeat(4,1fr)}
+/* 丹方卡七味：第二列重畫的格子（樣式取自底圖格框：約 3px 深褐、圓角） */
+.slotbox{position:absolute;border:3px solid #4a2a10;border-radius:16px}
+/* 訂正第二步：七味的選項較長，允許兩行（只在「、」後斷行） */
+.qopt.long{height:auto;min-height:64px;white-space:normal;word-break:keep-all;line-height:1.3;padding:6px 12px;letter-spacing:1px}
+.vmk{display:inline-flex;width:28px;height:28px}
+.vmk:empty{border:2px dashed #b49a7c;border-radius:50%;width:24px;height:24px}
+.vp-eff{font-size:30px;line-height:1.35;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vp-lb{flex:none;font-size:24px;color:#fbecd0;background:#7a4a26;border-radius:10px;padding:4px 14px;letter-spacing:4px}
+.vp-src{font-size:22px;color:#5a3418;line-height:1.5}
+.vp-ans{font-size:28px;letter-spacing:1px;line-height:1.3}
+.vp-btns{margin-top:auto;display:flex;gap:20px;justify-content:center}
+.pbtn{min-width:220px;height:72px;padding:0 30px;border-radius:36px;font:30px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:4px;cursor:pointer}
+.pbtn.main{background:#2c4f86;color:#fbecd0;border:3px solid #1b3359;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 3px 0 rgba(27,51,89,.45)}
+.pbtn.sub{background:#fbf0da;color:#3a2415;border:3px solid #7a4a26;box-shadow:inset 0 0 0 2px #fbf2df,0 3px 0 rgba(58,36,21,.2)}
+.vlist{display:flex;flex-wrap:wrap;gap:8px 12px;max-height:252px;overflow-y:auto;align-content:flex-start;padding:2px}
+.vitem{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;font-size:25px;border:2px solid}
+.vitem.ok{color:#2f5520;border-color:#3f6b2a;background:#eef3df}
+.vitem.ng{color:#7a2e12;border-color:#7a2e12;background:#f9e6d8}
+.vitem.half{color:#6a4700;border-color:#7a5200;background:#fbf0cf}
+.vitem.miss{color:#5c544c;border-color:#8a7560;border-style:dashed;background:#f6ecd8}
+.vitem .vm{font-size:26px}
+.vp-q{font-size:32px;text-align:center;line-height:1.3}
+.qopts{display:flex;flex-direction:column;gap:14px;align-items:stretch;padding:0 60px}
+.qopt{height:64px;border-radius:16px;border:2px solid #7a4a26;background:#fffaf0;font:30px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#3a2415;letter-spacing:3px;cursor:pointer}
+.qopt.wrong{border-color:#7a2e12;background:#f9e6d8;color:#7a2e12}
+.qopt.right{border-color:#3f6b2a;background:#eef3df;color:#2f5520}
+.vp-note{font-size:24px;color:#6b3d1c;text-align:center;line-height:1.3}
+/* 甘草說明卡：紙質木框（同 .vpanel），貼在畫面下方，不蓋到已猜的列與提示 */
+.gcard{left:30px;width:964px;bottom:12px;padding:14px 34px 14px;gap:6px}
+.gc-title{font-size:34px;letter-spacing:4px;text-align:center;line-height:1.25;color:#3a2415}
+.gc-body{display:flex;flex-direction:column;gap:2px}
+.gc-p{margin:0;font-size:23px;line-height:1.4;color:#3a2415}
+.gcard .vp-btns{margin-top:4px}
+.gcard .pbtn{height:58px;min-width:200px}
+.gc-dim{z-index:19;background:rgba(47,36,28,.32)}
+/* 訂正三步 */
+.stp{cursor:pointer;border-radius:12px}
+.stp:disabled{cursor:default}
+.stp:not(:disabled):not(.done){background:#fff3d6;box-shadow:inset 0 0 0 3px #c98a2c}
+.stp-txt.on{cursor:pointer}
+.stp-txt.done{background:rgba(63,107,42,.12);border-radius:12px}
+.stp-num .ln{display:flex;align-items:center;justify-content:center}
+.stp-ok{display:none;width:40px;height:40px;border-radius:50%;background:#3f6b2a;color:#fbecd0;font-size:26px;line-height:40px;text-align:center;text-shadow:none}
+.stp-num.done .stp-n{display:none}
+.stp-num.done .stp-ok{display:inline-block}
+.btn.locked-blue{background:#65564a;border-radius:52px;box-shadow:inset 0 0 0 3px #4a3c30;cursor:not-allowed}
+#btn-redo.done{background:#2c4f86;border-radius:52px}
+.btn.unlocked{background:#f3e3c4;border-radius:44px;box-shadow:inset 0 0 0 3px #7a4a26}
+/* 第 3 輪：旁白兩行（palt＝標點半形）、回地圖小鈕、輪次小標、訂正兩顆按鈕 */
+.btn-back{border-radius:32px}
+.round-tag{background:#2c4f86;border-color:#1b3359}
+.fvar.review .round-tag{display:none}
+.fvar:not(.review) .review-tag{display:none}
+.pen-btncover{background-size:100% 100%;border-radius:0}
+.pen-b{border-radius:48px}
+.pen-b.pen-main{background:#2c4f86;border:3px solid #1b3359;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 3px 0 rgba(27,51,89,.45)}
+.pen-b.btn-sub .ln,.pen-b.pen-main .ln{text-shadow:none}
+.pbtn{white-space:nowrap}
+.vp-done{display:none;align-self:center;font-size:24px;line-height:1.3;color:#2f5520;background:#eef3df;border:2px solid #3f6b2a;border-radius:16px;padding:2px 20px;letter-spacing:2px}
+#daily-verify.done .vp-done{display:block}
+/* 訂正第一步：錯處清單＋方表 */
+.s1-cols{display:flex;gap:24px;flex:1;min-height:0}
+.s1-left{flex:1.55;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.s1-right{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.s1-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
+.e1row{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;border:2px solid #8a5a33;border-radius:14px;background:#fffaf0}
+.e1t{flex:1;min-width:0;font-size:25px;line-height:1.35}
+.e1ok{flex:none;height:56px;padding:0 16px;border-radius:28px;border:2px solid #1b3359;background:#2c4f86;color:#fbecd0;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;white-space:nowrap;cursor:pointer}
+.e1ok:disabled{background:#eef3df;color:#2f5520;border-color:#3f6b2a;cursor:default}
+.e1ok:focus-visible,#s1-done:focus-visible,#s3-ok:focus-visible{outline:3px solid #1f3f7a;outline-offset:3px}
+.s1-herbs{display:flex;flex-direction:column;gap:8px}
+.s1h{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:28px;letter-spacing:3px;border:2px solid #8a5a33;border-radius:12px;background:#fffaf0}
+.s1h.hl{background:#fbf0cf;border:3px solid #b8432f;color:#7a2e12}
+.s1h.hl.seen{border-color:#3f6b2a;background:#eef3df;color:#2f5520}
+.s1-eff{font-size:24px;line-height:1.4;padding:6px 10px;border-radius:10px;border:2px solid transparent}
+.s1-eff.hl{background:#fbf0cf;border-color:#b8432f}
+.s1-eff.hl.seen{background:#eef3df;border-color:#3f6b2a}
+.s1-src{font-size:22px;color:#5a3418;line-height:1.4}
+.pbtn:disabled{background:#d9cbb3;color:#4a3f36;border-color:#8a7560;box-shadow:none;cursor:not-allowed}
+/* 訂正第三步 */
+.s3-memo{font-size:30px;line-height:1.55}
+.s3-memo .note,.s3-key .note{display:block;font-size:22px;color:#5a3418}
+.s3-key{font-size:26px;line-height:1.55}
+</style></head><body><section class="scr" id="s-penalty" aria-label="訂正" style="height:1536px"><img class="base" src="base/QC-penalty.png" alt="" style="height:1536px"><div class="t " data-role="畫面標題" style="left:86px;top:115px;width:409px;height:80px;" ><span class="ln " style="font-size:46px;color:#3a2415;letter-spacing:10px;">訂正</span></div>
+<div class="t " id="pen-state" data-role="狀態牌" style="left:561px;top:115px;width:393px;height:80px;" ><span class="ln " style="font-size:28px;color:#6b3d1c;letter-spacing:1px;">訂正中・不影響突破</span></div>
+<div class="t " data-role="頭像旁小牌" style="left:641px;top:304px;width:197px;height:185px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.3;">訂正次數</span><span class="ln " style="font-size:46px;color:#3a2415;letter-spacing:6px;line-height:1.3;">不限</span><span class="ln pen-rest" style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.3;">不影響突破</span></div>
+<div class="t " id="pen-say" data-role="大牌一句話" style="left:98px;top:604px;width:828px;height:105px;" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:0px;">對照平胃散的方表，看看這次哪裡不一樣。</span></div>
+<div class="t " data-role="小標" style="left:264px;top:757px;width:495px;height:60px;" ><span class="ln " style="font-size:32px;color:#6b3d1c;letter-spacing:8px;">訂正三步</span></div>
+<div class="t stp-num" data-role="步驟一 編號" style="left:137px;top:892px;width:68px;height:58px;" ><span class="ln " style="font-size:30px;color:#6b3d1c;letter-spacing:0px;"><span class="stp-n">一</span><span class="stp-ok" aria-hidden="true">✓</span></span></div>
+<div class="t " data-role="步驟一" style="left:236px;top:890px;width:654px;height:66px;align-items:flex-start;padding:0 16px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;">對照方表：逐項看這次寫錯、漏寫的地方</span></div>
+<div class="t stp-num" data-role="步驟二 編號" style="left:137px;top:984px;width:68px;height:59px;" ><span class="ln " style="font-size:30px;color:#6b3d1c;letter-spacing:0px;"><span class="stp-n">二</span><span class="stp-ok" aria-hidden="true">✓</span></span></div>
+<div class="t " data-role="步驟二" style="left:236px;top:982px;width:654px;height:66px;align-items:flex-start;padding:0 16px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;">換一題：考同一首方，答對才算完成</span></div>
+<div class="t stp-num" data-role="步驟三 編號" style="left:137px;top:1077px;width:68px;height:60px;" ><span class="ln " style="font-size:30px;color:#6b3d1c;letter-spacing:0px;"><span class="stp-n">三</span><span class="stp-ok" aria-hidden="true">✓</span></span></div>
+<div class="t " data-role="步驟三" style="left:236px;top:1074px;width:654px;height:68px;align-items:flex-start;padding:0 16px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;">記一下：看記法和方表重點，按「記住了」</span></div>
+<div class="cover pen-btncover" style="left:160px;top:1200px;width:704px;height:138px;background-image:url(data:image/png;base64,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)"></div>
+<button class="t btn btn-sub pen-b" id="btn-pen-map" data-role="回地圖" style="left:172px;top:1222px;width:320px;height:96px;" type="button" ><span class="ln " style="font-size:36px;color:#3a2415;letter-spacing:6px;">回地圖</span></button>
+<button class="t btn pen-b pen-main" id="btn-redo" data-role="再闔書一次" style="left:532px;top:1222px;width:320px;height:96px;" type="button" ><span class="ln " style="font-size:34px;color:#fbecd0;letter-spacing:4px;">再闔書一次</span></button>
+<div class="t " id="pen-foot" data-role="下方小字" style="left:152px;top:1345px;width:718px;height:39px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.2;">訂正只是練習：不影響突破，課程、查庫、對證照常</span></div></section></body></html>
