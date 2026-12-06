@@ -1,0 +1,413 @@
+{
+ "version": "r4-herbs-final-crosschecked",
+ "generated": "2026-12-06",
+ "stage": "final-crosschecked",
+ "legend": {
+  "L1": "臺灣中藥典原文",
+  "L2": "古籍／權威方解或官方標準原文",
+  "L3": "依 L1/L2 推導的分析（非方解原文）",
+  "L4": "一般網路或推論"
+ },
+ "herbs": {
+  "人參": {
+   "xw": "甘、微苦，微溫｜歸脾、肺、心經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈人參〉印刷頁3（個論起頁1，PDF 第163頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=163",
+   "gn": "大補元氣，復脈固脫，補脾益肺，生津止渴，安神益智。"
+  },
+  "大棗": {
+   "xw": "甘，溫｜歸脾、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈大棗〉印刷頁13（個論起頁12，PDF 第173頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=173",
+   "gn": "補中益氣，養血安神。"
+  },
+  "山楂": {
+   "xw": "酸、甘，微溫｜歸脾、胃、肝經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈山楂〉印刷頁27（個論起頁25，PDF 第187頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=187",
+   "gn": "消食化積，活血祛瘀。"
+  },
+  "半夏": {
+   "xw": "辛、溫；有毒｜歸脾、胃、肺經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈半夏〉印刷頁85（個論起頁84，PDF 第245頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=245",
+   "gn": "燥濕化痰，降逆止嘔，消痞散結。"
+  },
+  "白朮": {
+   "xw": "苦、甘，溫｜歸脾、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈白朮〉印刷頁95（個論起頁93，PDF 第255頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=255",
+   "gn": "補氣健脾，燥濕利水，止汗，安胎。"
+  },
+  "白芍": {
+   "xw": "苦、酸，微寒｜歸肝、脾經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈白芍〉印刷頁96（個論起頁95，PDF 第256頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=256",
+   "gn": "養血斂陰，柔肝止痛，平抑肝陽。"
+  },
+  "厚朴": {
+   "xw": "苦、辛，溫｜歸脾、胃、肺、大腸經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈厚朴〉印刷頁202（個論起頁200，PDF 第362頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=362",
+   "gn": "燥濕消痰，下氣除滿。"
+  },
+  "茯苓": {
+   "xw": "甘、淡，平｜歸心、肺、脾、腎經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈茯苓〉印刷頁270（個論起頁269，PDF 第430頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=430",
+   "gn": "利水滲濕，益脾和胃，寧心安神。"
+  },
+  "連翹": {
+   "xw": "苦，微寒｜歸肺、心、小腸經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈連翹〉印刷頁312（個論起頁311，PDF 第472頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=472",
+   "gn": "清熱解毒，消癰散結。"
+  },
+  "陳皮": {
+   "xw": "苦、辛，溫｜歸肺、脾經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈陳皮〉印刷頁314（個論起頁312，PDF 第474頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=474",
+   "gn": "理氣，調中，燥濕，化痰。"
+  },
+  "萊菔子": {
+   "xw": "辛、甘，平｜歸肺、脾、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈萊菔子〉印刷頁342（個論起頁341，PDF 第502頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=502",
+   "gn": "消食，除脹，降氣，定喘，化痰。"
+  },
+  "蒼朮": {
+   "xw": "辛、苦，溫｜歸脾、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈蒼朮〉印刷頁375（個論起頁374，PDF 第535頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=535",
+   "gn": "燥濕健脾，發汗，祛風濕。"
+  },
+  "生薑": {
+   "xw": "辛，溫｜歸肺、脾、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈生薑〉印刷頁414（個論起頁413，PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574",
+   "gn": "發汗解表，溫中止嘔，溫肺止咳化飲。"
+  },
+  "炙甘草": {
+   "xw": "甘，平｜歸心、肺、脾、胃經",
+   "xw_L": "L1",
+   "xw_status": "部分吻合",
+   "xw_note": "第四版甘草個論未記載炙甘草；依第五版（已公告、尚未生效）",
+   "xw_src": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草，印刷頁92／PDF 第286頁（右欄），已公告、尚未生效（116-07-01 生效）。https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html ｜第四版〈甘草〉個論〔未記載〕炙甘草炮製品。｜交叉比對：《中華人民共和國藥典》2020 年版一部〈炙甘草〉性味歸經、功能字句相同（轉錄頁，待官方複核）https://www.bopuyun.com/book/item/57178?zch=lvGAb9",
+   "gn": "補脾和胃，益氣復脈。"
+  },
+  "神麴": {
+   "xw": "辛、甘，溫｜歸脾、胃經",
+   "xw_L": "L4",
+   "xw_status": "無法確認",
+   "xw_note": "臺灣中藥典未收載；參照中國地方標準，無法確認",
+   "xw_src": "重慶市《中藥飲片炮製規範及標準》〈六神曲〉印刷頁193／PDF 第207頁，待官方複核。https://yaojianju.cq.gov.cn/zwgk_n2104/zfxxgkml/zcwjn2104/qtwjn2104/202204/P020220424552289378125.pdf#page=207｜2026-12-06 楚江王以 curl 重開該 PDF 回 404、牛頭直讀回 403：無法獨立核對，卡面降為 L4。",
+   "gn": "消食健胃。"
+  }
+ },
+ "pairs": {
+  "sijunzi": {
+   "人參": {
+    "role": "君",
+    "role_L": "L2",
+    "role_quote": "大補元氣，為君",
+    "role_src": "汪昂《醫方集解》補養之劑〈四君子湯〉 https://yibian.hopto.org/tw/shu/?sid=584",
+    "func": "補脾益氣，是本方主力",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈人參〉印刷頁3（個論起頁1，PDF 第163頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=163，功能「大補元氣，復脈固脫，補脾益肺，生津止渴，安神益智」＋臺灣中藥典第四版通則〈基準方〉006〈四君子湯〉印刷頁113效能「益氣健脾」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=135",
+    "status": "ok",
+    "note": ""
+   },
+   "茯苓": {
+    "role": "佐",
+    "role_L": "L2",
+    "role_quote": "滲溼瀉熱，為佐",
+    "role_src": "汪昂《醫方集解》補養之劑〈四君子湯〉 https://yibian.hopto.org/tw/shu/?sid=584",
+    "func": "滲濕利水，並幫忙健脾和胃",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈茯苓〉印刷頁270（個論起頁269，PDF 第430頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=430，功能「利水滲濕，益脾和胃，寧心安神」＋臺灣中藥典第四版通則〈基準方〉006〈四君子湯〉印刷頁113效能「益氣健脾」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=135",
+    "status": "ok",
+    "note": ""
+   },
+   "炙甘草": {
+    "role": "使",
+    "role_L": "L2",
+    "role_quote": "甘草甘平，和中益土，為使也",
+    "role_src": "汪昂《醫方集解》補養之劑〈四君子湯〉 https://yibian.hopto.org/tw/shu/?sid=584",
+    "func": "補脾和胃，兼調和全方",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草，印刷頁92／PDF 第286頁，已公告、尚未生效。https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html，功能「補脾和胃，益氣復脈」＋臺灣中藥典第四版通則〈基準方〉006〈四君子湯〉印刷頁113效能「益氣健脾」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=135。另參 香港浸會大學中藥方劑圖像數據庫〈四君子湯〉方解表 https://sys01.lib.hkbu.edu.hk/cmed/cmfid/detail.php?id=F00067&lang=cht&qs_type=%E8%A3%9C%E7%9B%8A%E5%8A%91",
+    "status": "部分吻合",
+    "note": "汪昂原文寫「甘草」列使；臺灣中藥典第四版〈基準方〉006 四君子湯處方用炙甘草。港浸大方解表 403，未採為來源。"
+   },
+   "白朮": {
+    "role": "臣",
+    "role_L": "L2",
+    "role_quote": "燥脾補氣，為臣",
+    "role_src": "汪昂《醫方集解》補養之劑〈四君子湯〉 https://yibian.hopto.org/tw/shu/?sid=584",
+    "func": "幫人參補氣健脾，也去濕",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈白朮〉印刷頁95（個論起頁93，PDF 第255頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=255，功能「補氣健脾，燥濕利水，止汗，安胎」＋臺灣中藥典第四版通則〈基準方〉006〈四君子湯〉印刷頁113效能「益氣健脾」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=135",
+    "status": "ok",
+    "note": ""
+   },
+   "生薑": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "引以薑、棗，大和營衛。",
+    "role_src": "張秉成《成方便讀》〈四君子湯〉 https://gushu.net.cn/book/成方便讀/index.html",
+    "func": "溫暖脾胃，搭配大棗和中",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈生薑〉印刷頁414（個論起頁413，PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574，功能「發汗解表，溫中止嘔，溫肺止咳化飲」＋臺灣中藥典第四版通則〈基準方〉006〈四君子湯〉印刷頁113效能「益氣健脾」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=135。另參 汪昂《醫方集解》補養之劑〈四君子湯〉 https://yibian.hopto.org/tw/shu/?sid=584",
+    "status": "查不到",
+    "note": "汪昂記薑、棗同煎，張秉成說兩味可和營衛。所查原文無明列君臣佐使。分析（L3，非方解原文）。"
+   },
+   "大棗": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "引以薑、棗，大和營衛。",
+    "role_src": "張秉成《成方便讀》〈四君子湯〉 https://gushu.net.cn/book/成方便讀/index.html",
+    "func": "補中益氣，搭配生薑和中",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈大棗〉印刷頁13（個論起頁12，PDF 第173頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=173，功能「補中益氣，養血安神」＋臺灣中藥典第四版通則〈基準方〉006〈四君子湯〉印刷頁113效能「益氣健脾」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=135",
+    "status": "查不到",
+    "note": "汪昂記薑、棗同煎，張秉成說兩味可和營衛。所查原文無明列君臣佐使。分析（L3，非方解原文）。"
+   }
+  },
+  "shaoyao": {
+   "白芍": {
+    "role": "君",
+    "role_L": "L2",
+    "role_quote": "故用白芍藥為君以補營血",
+    "role_src": "汪琥《中寒論辯證廣註》卷上〈芍藥甘草湯方〉「琥按」 https://jicheng.tw/tcm/book/中寒論辯證廣註/index.html",
+    "func": "養血柔肝，幫助緩解拘急疼痛",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈白芍〉印刷頁96（個論起頁95，PDF 第256頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=256，功能「養血斂陰，柔肝止痛，平抑肝陽」＋臺灣中藥典第四版通則〈基準方〉116〈芍藥甘草湯〉印刷頁122效能「緩急止痛」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=144。另參 上海中醫藥大學〈仝小林論寒濕疫④〉芍藥甘草湯方解 https://zynj.shutcm.edu.cn/2024/0407/c4359a159255/page.htm",
+    "status": "ok",
+    "note": "汪琥自己的按語（琥按），牛頭已回中醫笈成原文核對。"
+   },
+   "炙甘草": {
+    "role": "臣",
+    "role_L": "L2",
+    "role_quote": "炙甘草為臣以和陰氣",
+    "role_src": "汪琥《中寒論辯證廣註》卷上〈芍藥甘草湯方〉「琥按」 https://jicheng.tw/tcm/book/中寒論辯證廣註/index.html",
+    "func": "配白芍酸甘相合，緩急止痛",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草，印刷頁92／PDF 第286頁，已公告、尚未生效。https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html，功能「補脾和胃，益氣復脈」＋臺灣中藥典第四版通則〈基準方〉116〈芍藥甘草湯〉印刷頁122效能「緩急止痛」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=144。另參 上海中醫藥大學〈仝小林論寒濕疫④〉芍藥甘草湯方解 https://zynj.shutcm.edu.cn/2024/0407/c4359a159255/page.htm",
+    "status": "ok",
+    "note": "汪琥按語列臣，已核原文。《醫宗金鑑》卷二本方無君臣字樣；現代顆粒申報資料列佐（牛頭未核該文件原文）。"
+   }
+  },
+  "pingwei": {
+   "陳皮": {
+    "role": "佐",
+    "role_L": "L2",
+    "role_quote": "故更以陳皮佐之",
+    "role_src": "《御纂醫宗金鑑》卷二十七〈刪補名醫方論・平胃散〉集注柯琴 https://www.shidianguji.com/zh/book/SK1502/chapter/1l94cn1lceb62",
+    "func": "理氣兼去濕，幫脾胃運化",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈陳皮〉印刷頁314（個論起頁312，PDF 第474頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=474，功能「理氣，調中，燥濕，化痰」＋臺灣中藥典第四版通則〈基準方〉197〈平胃散〉印刷頁128效能「燥濕健脾，理氣和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": ""
+   },
+   "厚朴": {
+    "role": "佐",
+    "role_L": "L2",
+    "role_quote": "厚朴色赤苦溫，能助少火以生氣，故以爲佐",
+    "role_src": "《御纂醫宗金鑑》卷二十七〈刪補名醫方論・平胃散〉集注柯琴 https://www.shidianguji.com/zh/book/SK1502/chapter/1l94cn1lceb62",
+    "func": "行氣散脹，也幫忙去濕",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈厚朴〉印刷頁202（個論起頁200，PDF 第362頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=362，功能「燥濕消痰，下氣除滿」＋臺灣中藥典第四版通則〈基準方〉197〈平胃散〉印刷頁128效能「燥濕健脾，理氣和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 汪昂《醫方集解》消導之劑第十六〈平胃散〉 https://www.theqi.com/cmed/oldbook/book6/b6_16.html",
+    "status": "部分吻合",
+    "note": "柯琴列佐，已核《醫宗金鑑》卷二十七原文；平胃散條全文無「臣」字。現代教材多列臣（港浸大／chinesedoctor 方解表 403，未讀到原表）。卡面採可回查的古籍。"
+   },
+   "炙甘草": {
+    "role": "使",
+    "role_L": "L2",
+    "role_quote": "故以炙甘草爲使",
+    "role_src": "《御纂醫宗金鑑》卷二十七〈刪補名醫方論・平胃散〉集注柯琴 https://www.shidianguji.com/zh/book/SK1502/chapter/1l94cn1lceb62",
+    "func": "補脾和胃，調和方中各藥",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草，印刷頁92／PDF 第286頁，已公告、尚未生效。https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html，功能「補脾和胃，益氣復脈」＋臺灣中藥典第四版通則〈基準方〉197〈平胃散〉印刷頁128效能「燥濕健脾，理氣和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 汪昂《醫方集解》消導之劑第十六〈平胃散〉 https://www.theqi.com/cmed/oldbook/book6/b6_16.html",
+    "status": "ok",
+    "note": "《醫方集解》也載蜜炙為使。"
+   },
+   "蒼朮": {
+    "role": "君",
+    "role_L": "L2",
+    "role_quote": "故以蒼術爲君耳",
+    "role_src": "《御纂醫宗金鑑》卷二十七〈刪補名醫方論・平胃散〉集注柯琴 https://www.shidianguji.com/zh/book/SK1502/chapter/1l94cn1lceb62",
+    "func": "去濕健脾，是本方主力",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈蒼朮〉印刷頁375（個論起頁374，PDF 第535頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=535，功能「燥濕健脾，發汗，祛風濕」＋臺灣中藥典第四版通則〈基準方〉197〈平胃散〉印刷頁128效能「燥濕健脾，理氣和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": ""
+   },
+   "生薑": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "加薑、棗煎",
+    "role_src": "汪昂《醫方集解》消導之劑〈平胃散〉 https://www.theqi.com/cmed/oldbook/book6/b6_16.html",
+    "func": "溫中止嘔，搭配大棗和中",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈生薑〉印刷頁414（個論起頁413，PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574，功能「發汗解表，溫中止嘔，溫肺止咳化飲」＋臺灣中藥典第四版通則〈基準方〉197〈平胃散〉印刷頁128效能「燥濕健脾，理氣和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 香港浸會大學中藥方劑圖像數據庫〈平胃散〉方解表（轉載，待官方複核） https://www.chinesedoctor.com.hk/formula_detail.asp?formula_id=1118",
+    "status": "查不到",
+    "note": "《醫方集解》只記加薑、棗煎；柯琴集注未提薑棗。現代方解表（chinesedoctor 1118）403 未能讀到。比照四君子湯薑棗處理，不標君臣。"
+   },
+   "大棗": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "加薑、棗煎",
+    "role_src": "汪昂《醫方集解》消導之劑〈平胃散〉 https://www.theqi.com/cmed/oldbook/book6/b6_16.html",
+    "func": "補中益氣，搭配生薑和中",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈大棗〉印刷頁13（個論起頁12，PDF 第173頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=173，功能「補中益氣，養血安神」＋臺灣中藥典第四版通則〈基準方〉197〈平胃散〉印刷頁128效能「燥濕健脾，理氣和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 香港浸會大學中藥方劑圖像數據庫〈平胃散〉方解表（轉載，待官方複核） https://www.chinesedoctor.com.hk/formula_detail.asp?formula_id=1118",
+    "status": "查不到",
+    "note": "《醫方集解》只記加薑、棗煎；柯琴集注未提薑棗。現代方解表（chinesedoctor 1118）403 未能讀到。比照四君子湯薑棗處理，不標君臣。"
+   }
+  },
+  "baohe": {
+   "山楂": {
+    "role": "君",
+    "role_L": "L2",
+    "role_quote": "保和丸以山楂为君药",
+    "role_src": "安徽中醫藥大學《中醫學概論》2023教學大綱，十六、消食劑 https://gjjk.ahtcm.edu.cn/info/3620/7770.htm",
+    "func": "化開食積，尤其是油膩肉食",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈山楂〉印刷頁27（個論起頁25，PDF 第187頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=187，功能「消食化積，活血祛瘀」＋臺灣中藥典第四版通則〈基準方〉195〈保和丸〉印刷頁128效能「消積和胃」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 汪昂《醫方集解》消導之劑第十六〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "status": "ok",
+    "note": "「保和丸以山楂为君药」已核安徽中醫藥大學 2023 教學大綱原文（課程大綱，非方解原典）；汪昂原句「山查酸溫收縮之性，能消油膩腥羶之食」。"
+   },
+   "神麴": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "神麴辛溫蒸窨之物，能消酒食陳腐之積",
+    "role_src": "汪昂《醫方集解》消導之劑〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "func": "消化陳腐積食，幫忙和胃",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "重慶市《中藥飲片炮製規範及標準》〈六神曲〉印刷頁193／PDF 第207頁，待官方複核。https://yaojianju.cq.gov.cn/zwgk_n2104/zfxxgkml/zcwjn2104/qtwjn2104/202204/P020220424552289378125.pdf#page=207，功能「消食健胃」＋臺灣中藥典第四版通則〈基準方〉195〈保和丸〉印刷頁128效能「消積和胃」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 汪昂《醫方集解》消導之劑第十六〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "status": "無法確認",
+    "note": "港浸大方解表（F00176）直讀 403，牛頭未能讀到原表；安徽中醫藥大學教學大綱只寫「配以神曲、莱菔子等」，未列臣佐。卡面不標君臣，改以汪昂原句說明角色。"
+   },
+   "半夏": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "半夏能溫能燥，和胃而健脾",
+    "role_src": "汪昂《醫方集解》消導之劑〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "func": "去濕化痰，幫胃氣下降",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈半夏〉印刷頁85（個論起頁84，PDF 第245頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=245，功能「燥濕化痰，降逆止嘔，消痞散結」＋臺灣中藥典第四版通則〈基準方〉195〈保和丸〉印刷頁128效能「消積和胃」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 汪昂《醫方集解》消導之劑第十六〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "status": "無法確認",
+    "note": "港浸大方解表（F00176）直讀 403，牛頭未能讀到原表；安徽中醫藥大學教學大綱只寫「配以神曲、莱菔子等」，未列臣佐。卡面不標君臣，改以汪昂原句說明角色。"
+   },
+   "茯苓": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "傷食必兼乎溼，茯苓補脾而滲溼",
+    "role_src": "汪昂《醫方集解》消導之劑〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "func": "健脾去濕，幫忙調和脾胃",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈茯苓〉印刷頁270（個論起頁269，PDF 第430頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=430，功能「利水滲濕，益脾和胃，寧心安神」＋臺灣中藥典第四版通則〈基準方〉195〈保和丸〉印刷頁128效能「消積和胃」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 汪昂《醫方集解》消導之劑第十六〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "status": "無法確認",
+    "note": "港浸大方解表（F00176）直讀 403，牛頭未能讀到原表；安徽中醫藥大學教學大綱只寫「配以神曲、莱菔子等」，未列臣佐。卡面不標君臣，改以汪昂原句說明角色。"
+   },
+   "陳皮": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "陳皮能降能升，調中而理氣",
+    "role_src": "汪昂《醫方集解》消導之劑〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "func": "理氣調中，幫忙和胃",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈陳皮〉印刷頁314（個論起頁312，PDF 第474頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=474，功能「理氣，調中，燥濕，化痰」＋臺灣中藥典第四版通則〈基準方〉195〈保和丸〉印刷頁128效能「消積和胃」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 汪昂《醫方集解》消導之劑第十六〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "status": "無法確認",
+    "note": "港浸大方解表（F00176）直讀 403，牛頭未能讀到原表；安徽中醫藥大學教學大綱只寫「配以神曲、莱菔子等」，未列臣佐。卡面不標君臣，改以汪昂原句說明角色。"
+   },
+   "連翹": {
+    "role": "佐",
+    "role_L": "L2",
+    "role_quote": "方中佐以连翘",
+    "role_src": "安徽中醫藥大學《中醫學概論》2023教學大綱，十六、消食劑 https://gjjk.ahtcm.edu.cn/info/3620/7770.htm",
+    "func": "清食積鬱出的熱，也散結",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈連翹〉印刷頁312（個論起頁311，PDF 第472頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=472，功能「清熱解毒，消癰散結」＋臺灣中藥典第四版通則〈基準方〉195〈保和丸〉印刷頁128效能「消積和胃」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 汪昂《醫方集解》消導之劑第十六〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "status": "ok",
+    "note": "「方中佐以连翘，取其散結之功，且可清解食積所生之熱」已核安徽中醫藥大學教學大綱原文；汪昂原句「連翹散結而清熱」。"
+   },
+   "萊菔子": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "菔子辛甘下氣而制麵",
+    "role_src": "汪昂《醫方集解》消導之劑〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "func": "消食除脹，也幫胃氣下降",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈萊菔子〉印刷頁342（個論起頁341，PDF 第502頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=502，功能「消食，除脹，降氣，定喘，化痰」＋臺灣中藥典第四版通則〈基準方〉195〈保和丸〉印刷頁128效能「消積和胃」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 汪昂《醫方集解》消導之劑第十六〈保和丸〉 https://yibian.hopto.org/tw/shu/?sid=870",
+    "status": "無法確認",
+    "note": "港浸大方解表（F00176）直讀 403，牛頭未能讀到原表；安徽中醫藥大學教學大綱只寫「配以神曲、莱菔子等」，未列臣佐。卡面不標君臣，改以汪昂原句說明角色。"
+   }
+  }
+ },
+ "lists": {
+  "查不到": [
+   "炙甘草：第四版〈甘草〉個論〔未記載〕炙甘草炮製品（印刷頁88–90 只收原藥材與【飲片】甘草）；第五版〈甘草〉【炮製品】炙甘草已收載（印刷頁92），已公告、尚未生效。",
+   "神麴：第四版、第五版均〔未收載〕單味個論（thp4.txt／thp5.txt 查「神麴、神麯、神曲、六神」，只見於〈基準方〉處方欄）。",
+   "四君子湯／生薑、大棗：《醫方集解》組成有薑三片、棗二枚，方解君臣佐使只分給參、朮、苓、草；《成方便讀》寫「引以薑、棗，大和營衛」，無君臣字樣。卡面不標君臣，功能為 L3 分析。",
+   "平胃散／生薑、大棗：《醫方集解》只寫「加薑、棗煎」，《醫宗金鑑》柯琴集注未提薑棗；現代方解表 403 未讀到。卡面不標君臣，功能為 L3 分析。"
+  ],
+  "部分吻合": [
+   "炙甘草性味歸經：取第五版〈甘草〉【炮製品】炙甘草原文（已公告、尚未生效）；與中國藥典 2020 年版〈炙甘草〉字句相同（轉錄頁，待官方複核）；現行第四版未記載。",
+   "四君子湯／炙甘草：汪昂列使，但原文寫「甘草」；基準方 006 用炙甘草。",
+   "平胃散／厚朴：柯琴列佐（已核原文）；現代教材多列臣（原表 403 未讀到）。卡面採佐。"
+  ],
+  "無法確認": [
+   "神麴性味歸經（辛、甘，溫；歸脾、胃經）：證據不足。馬面引重慶市《中藥飲片炮製規範及標準》〈六神曲〉印刷頁193，牛頭 2026-12-06 直讀該 PDF 回傳 403，未能獨立核對；兩版中藥典均〔未收載〕。要補：可開啟的該頁截圖或下載檔，或另一份官方飲片標準（例：其他省市炮製規範）交叉比對。卡面需標「非臺灣中藥典，待官方複核」。",
+   "保和丸／神麴、萊菔子、半夏、茯苓、陳皮的君臣佐使：證據不足。港浸大方解表 F00176 直讀 403；安徽中醫藥大學大綱只寫「配以神曲、莱菔子等」。要補：可開啟的港浸大原表截圖，或《方劑學》規劃教材保和丸方解頁。補齊前卡面不標君臣，只寫汪昂原句與功能。",
+   "芍藥甘草湯／炙甘草的「佐」說：現代顆粒申報資料（nhsa.gov.cn）牛頭未核原文；卡面採已核的汪琥「臣」。"
+  ]
+ }
+}

@@ -67,18 +67,18 @@ html,body,button,input{font-family:'jf-openhuninn','jf open 粉圓 2.1','Noto Sa
 /* 只有內容真的超出（9 味以上）才加上下緣淡出；8 味以內全部看得到、不淡出 */
 .chips.over{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);
  mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%)}
-.chip{display:inline-flex;align-items:center;gap:4px;height:50px;padding:0 3px 0 14px;border-radius:25px;background:#fdf6e6;
+.chip{display:inline-flex;align-items:center;gap:4px;height:64px;padding:0 6px 0 16px;border-radius:32px;background:#fdf6e6;
  border:2px solid #1f3f7a;box-shadow:0 2px 0 rgba(31,63,122,.25)}
-.chip-t{font-size:28px;color:#1f3f7a;letter-spacing:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.chip-t{font-size:40px;color:#1f3f7a;letter-spacing:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .chip-x{width:44px;height:44px;border-radius:50%;border:2px solid #8a7560;background:#efe2c8;color:#4a3f36;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;
  padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 /* 交卷後整份作答鎖住：藏起刪除鈕 */
 #chips.locked .chip-x{display:none}
 #chips.locked .chip{padding-right:14px}
-.addcell{display:inline-flex;align-items:center;height:50px;padding:0 18px;border:2.5px dashed #8a5a33;border-radius:25px;color:#6b3d1c;
- background:rgba(255,250,238,.6);cursor:pointer;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:2px;white-space:nowrap}
-.add-t{font-size:28px;letter-spacing:2px;white-space:nowrap}
-.add-form{display:inline-flex;align-items:center;gap:6px;height:50px;margin-left:4px;padding:0 2px 0 16px;border:2.5px solid #8a5a33;border-radius:25px;background:#fffaf0}
+.addcell{display:inline-flex;align-items:center;height:64px;padding:0 18px;border:2.5px dashed #8a5a33;border-radius:25px;color:#6b3d1c;
+ background:rgba(255,250,238,.6);cursor:pointer;font:34px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:2px;white-space:nowrap}
+.add-t{font-size:34px;letter-spacing:2px;white-space:nowrap}
+.add-form{display:inline-flex;align-items:center;gap:6px;height:64px;margin-left:4px;padding:0 2px 0 16px;border:2.5px solid #8a5a33;border-radius:25px;background:#fffaf0}
 #add-inp{width:150px;height:44px;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#1f3f7a;border:none;border-bottom:2px solid #8a5a33;background:transparent;outline:none}
 #add-ok,#add-close{height:44px;min-width:76px;padding:0 10px;border-radius:22px;border:2px solid #7a4a26;background:#f3d9a6;color:#3a2415;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;cursor:pointer}
 #add-close{background:#fbf0da}
@@ -137,6 +137,26 @@ button.btn-sub{border:2px solid #7a4a26}
 .vtiles.n7{grid-template-columns:repeat(4,1fr)}
 /* 丹方卡七味：第二列重畫的格子（樣式取自底圖格框：約 3px 深褐、圓角） */
 .slotbox{position:absolute;border:3px solid #4a2a10;border-radius:16px}
+/* r4-feedback 丹方卡：紙面蓋板、方名框、效能框、記法框、藥味 chip（可點 → 單味藥小卡） */
+.card-paper{border-radius:22px;background-color:#fbecd0}
+.namebox{background:rgba(255,250,238,.75)}
+.effbox{background:rgba(255,250,238,.6);border-width:2px;border-color:#8a5a33}
+.memobox{background:rgba(255,243,214,.7);border-width:2px;border-color:#b0601c;border-style:dashed}
+button.t.hchip{cursor:pointer;border:3px solid #4a2a10;border-radius:18px;background:linear-gradient(#fffaf0,#f6e6c4);
+ box-shadow:inset 0 0 0 2px #fffaf0,0 4px 0 rgba(74,42,16,.35)}
+button.t.hchip .ln{text-shadow:none}
+button.t.hchip::after{content:'';position:absolute;right:10px;top:10px;width:16px;height:16px;border-radius:50%;border:3px solid #b0601c;opacity:.7}
+button.t.hchip:hover{background:linear-gradient(#fff,#fbefd2)}
+button.t.hchip:focus-visible{outline:4px solid #1f3f7a;outline-offset:3px}
+button.t.hchip[aria-expanded="true"]{background:#fff3c4;box-shadow:0 0 0 5px #c98a2c}
+.hdplate{position:absolute}
+.flip-hint{background:#7a4a26;border-radius:22px;box-shadow:0 2px 0 rgba(58,36,21,.3)}
+.flip-hint .ln{text-shadow:none}
+.hd-realm,.hd-week{z-index:1}
+.ph-only{display:none}
+html.phone .ph-only{display:block}
+.map-cover{position:absolute;z-index:4;border-radius:16px;background:#fee7c5 radial-gradient(rgba(160,110,60,.06) 1px,transparent 1px) 0 0/5px 5px}
+.hd-dot{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;font-size:42px;color:#6b3d1c}
 /* 訂正第二步：七味的選項較長，允許兩行（只在「、」後斷行） */
 .qopt.long{height:auto;min-height:64px;white-space:normal;word-break:keep-all;line-height:1.3;padding:6px 12px;letter-spacing:1px}
 .vmk{display:inline-flex;width:28px;height:28px}
@@ -220,18 +240,18 @@ button.btn-sub{border:2px solid #7a4a26}
 .s3-key{font-size:26px;line-height:1.55}
 </style></head><body><section class="scr" id="s-map" aria-label="境界地圖" style="height:1536px"><img class="base" src="base/QC-map.png" alt="" style="height:1536px"><div class="t " data-role="標題" style="left:129px;top:92px;width:422px;height:82px;" ><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:10px;">照本丹閣</span></div>
 <div class="t " data-role="畫面名" style="left:623px;top:88px;width:315px;height:53px;" ><span class="ln " style="font-size:32px;color:#6b3d1c;letter-spacing:6px;">境界地圖</span></div>
-<div class="t " id="map-week" data-role="週次牌" style="left:627px;top:171px;width:175px;height:37px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">築基・第七週</span></div>
-<button class="t pav pav-lock" data-role="亭牌6 出關" style="left:399px;top:311px;width:207px;height:62px;" type="button" data-pav="出關" data-state="lock" data-f="" aria-label="出關亭：補精氣神・終章，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">出關</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">補精氣神・終章</span></button>
-<button class="t pav pav-lock" data-role="亭牌5 問心" style="left:132px;top:483px;width:203px;height:63px;" type="button" data-pav="問心" data-state="lock" data-f="" aria-label="問心亭：腦神經，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">問心</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">腦神經</span></button>
-<button class="t pav pav-lock" data-role="亭牌4 照鑑" style="left:668px;top:552px;width:208px;height:64px;" type="button" data-pav="照鑑" data-state="lock" data-f="" aria-label="照鑑亭：皮膚・肝火・補腎，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">照鑑</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">皮膚・肝火・補腎</span></button>
-<button class="t pav pav-lock" data-role="亭牌3 結方" style="left:148px;top:697px;width:207px;height:63px;" type="button" data-pav="結方" data-state="lock" data-f="" aria-label="結方亭：痰飲・失眠，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">結方</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">痰飲・失眠</span></button>
-<button class="t pav pav-now" data-role="亭牌2 築基（目前）" style="left:669px;top:786px;width:205px;height:63px;" type="button" data-pav="築基" data-state="now" data-f="round" aria-label="築基亭：脾胃・酸痛，目前所在"><span class="ln " style="font-size:30px;color:#7a2e12;letter-spacing:4px;line-height:1.1;">築基</span><span class="ln " style="font-size:22px;color:#7a2e12;letter-spacing:0px;line-height:1.1;">脾胃・酸痛</span></button>
-<button class="t pav pav-done" data-role="亭牌1 煉氣" style="left:135px;top:913px;width:209px;height:63px;" type="button" data-pav="煉氣" data-state="done" data-f="sijunzi" aria-label="煉氣亭：序章・感冒，已過"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">煉氣</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">序章・感冒</span></button>
-<div class="t badge badge-now" id="map-here" data-role="築基 狀態小牌" style="left:898px;top:800px;width:116px;height:38px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:2px;">你在這</span></div>
-<div class="t badge badge-done" id="map-lq-badge" data-role="煉氣 狀態小牌" style="left:368px;top:928px;width:116px;height:38px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:2px;">已過</span></div>
-<div class="furn-pot cold" id="furn-lq-pot" aria-hidden="true" style="left:590px;top:958px"><i class="fp-smoke"></i><i class="fp-fire"></i><i class="fp-lip"></i><i class="fp-bowl"></i><i class="fp-leg l"></i><i class="fp-leg r"></i><span class="fp-new" hidden>新</span></div><button class="t furn" id="furn-lq" data-role="丹爐 煉氣" style="left:552px;top:1012px;width:168px;height:74px;padding:0 2px;" type="button" data-furn="lq" aria-label="煉氣丹爐・選修小遊戲（不玩也能過關）"><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:0px;line-height:1.12;">煉氣丹爐</span><span class="ln furn-st" style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.12;">★ 0／9</span></button>
-<div class="furn-pot cold" id="furn-zj-pot" aria-hidden="true" style="left:504px;top:748px"><i class="fp-smoke"></i><i class="fp-fire"></i><i class="fp-lip"></i><i class="fp-bowl"></i><i class="fp-leg l"></i><i class="fp-leg r"></i><span class="fp-new" hidden>新</span></div><button class="t furn" id="furn-zj" data-role="丹爐 築基" style="left:466px;top:802px;width:168px;height:74px;padding:0 2px;" type="button" data-furn="zj" aria-label="築基丹爐・選修小遊戲（不玩也能過關）"><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:0px;line-height:1.12;">築基丹爐</span><span class="ln furn-st" style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.12;">★ 0／15</span></button>
-<div class="t plate" data-role="虛線側閣" style="left:758px;top:330px;width:184px;height:68px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.18;">秤量閣・選修</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.18;">第三十二週開放</span></div>
+<div class="t phx-bg phx" id="map-week" data-role="週次牌" style="left:627px;top:171px;width:175px;height:37px;--cx:714.5px;--cy:189.5px;--w0:175px;--h0:37px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">築基・第七週</span></div>
+<button class="t pav pav-lock phx-bg phx" data-role="亭牌6 出關" style="left:399px;top:311px;width:207px;height:62px;--cx:478px;--cy:341px;--w0:207px;--h0:62px;" type="button" data-pav="出關" data-state="lock" data-f="" aria-label="出關亭：補精氣神・終章，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">出關</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">補精氣神・終章</span></button>
+<button class="t pav pav-lock phx-bg phx" data-role="亭牌5 問心" style="left:132px;top:483px;width:203px;height:63px;--cx:233.5px;--cy:514.5px;--w0:203px;--h0:63px;" type="button" data-pav="問心" data-state="lock" data-f="" aria-label="問心亭：腦神經，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">問心</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">腦神經</span></button>
+<button class="t pav pav-lock phx-bg phx" data-role="亭牌4 照鑑" style="left:668px;top:552px;width:208px;height:64px;--cx:772px;--cy:584px;--w0:208px;--h0:64px;" type="button" data-pav="照鑑" data-state="lock" data-f="" aria-label="照鑑亭：皮膚・肝火・補腎，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">照鑑</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">皮膚・肝火・補腎</span></button>
+<button class="t pav pav-lock phx-bg phx" data-role="亭牌3 結方" style="left:148px;top:697px;width:207px;height:63px;--cx:245px;--cy:728px;--w0:207px;--h0:63px;" type="button" data-pav="結方" data-state="lock" data-f="" aria-label="結方亭：痰飲・失眠，還沒開放"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">結方</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">痰飲・失眠</span></button>
+<button class="t pav pav-now phx-bg phx" data-role="亭牌2 築基（目前）" style="left:669px;top:786px;width:205px;height:63px;--cx:771.5px;--cy:817.5px;--w0:205px;--h0:63px;" type="button" data-pav="築基" data-state="now" data-f="round" aria-label="築基亭：脾胃・酸痛，目前所在"><span class="ln " style="font-size:30px;color:#7a2e12;letter-spacing:4px;line-height:1.1;">築基</span><span class="ln " style="font-size:22px;color:#7a2e12;letter-spacing:0px;line-height:1.1;">脾胃・酸痛</span></button>
+<button class="t pav pav-done phx-bg phx" data-role="亭牌1 煉氣" style="left:135px;top:913px;width:209px;height:63px;--cx:239.5px;--cy:944.5px;--w0:209px;--h0:63px;" type="button" data-pav="煉氣" data-state="done" data-f="sijunzi" aria-label="煉氣亭：序章・感冒，已過"><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.1;">煉氣</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.1;">序章・感冒</span></button>
+<div class="t badge badge-now phx" id="map-here" data-role="築基 狀態小牌" style="left:898px;top:800px;width:116px;height:38px;--cx:775px;--cy:712px;--w0:116px;--h0:38px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:2px;">你在這</span></div>
+<div class="t badge badge-done phx" id="map-lq-badge" data-role="煉氣 狀態小牌" style="left:368px;top:928px;width:116px;height:38px;--cx:452px;--cy:944px;--w0:116px;--h0:38px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:2px;">已過</span></div>
+<div class="furn-pot cold" id="furn-lq-pot" aria-hidden="true" style="left:590px;top:958px"><i class="fp-smoke"></i><i class="fp-fire"></i><i class="fp-lip"></i><i class="fp-bowl"></i><i class="fp-leg l"></i><i class="fp-leg r"></i><span class="fp-new" hidden>新</span></div><button class="t furn phx" id="furn-lq" data-role="丹爐 煉氣" style="left:552px;top:1012px;width:168px;height:74px;--cx:640px;--cy:1062px;--w0:168px;--h0:74px;padding:0 2px;" type="button" data-furn="lq" aria-label="煉氣丹爐・選修小遊戲（不玩也能過關）"><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:0px;line-height:1.12;">煉氣丹爐</span><span class="ln furn-st" style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.12;">★ 0／9</span></button>
+<div class="furn-pot cold" id="furn-zj-pot" aria-hidden="true" style="left:504px;top:748px"><i class="fp-smoke"></i><i class="fp-fire"></i><i class="fp-lip"></i><i class="fp-bowl"></i><i class="fp-leg l"></i><i class="fp-leg r"></i><span class="fp-new" hidden>新</span></div><button class="t furn phx" id="furn-zj" data-role="丹爐 築基" style="left:466px;top:802px;width:168px;height:74px;--cx:505px;--cy:839px;--w0:168px;--h0:74px;padding:0 2px;" type="button" data-furn="zj" aria-label="築基丹爐・選修小遊戲（不玩也能過關）"><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:0px;line-height:1.12;">築基丹爐</span><span class="ln furn-st" style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.12;">★ 0／15</span></button>
+<div class="t plate phx" data-role="虛線側閣" style="left:758px;top:330px;width:184px;height:68px;--cx:838px;--cy:360px;--w0:184px;--h0:68px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.18;">秤量閣・選修</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.18;">第三十二週開放</span></div>
 <div class="t narr" data-role="人物旁白" style="left:113px;top:1235px;width:513px;height:90px;padding:0 4px;" ><span class="ln narr1" style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.35;">第七週進脾胃章，今天讀平胃散。</span><span class="ln narr2" style="font-size:22px;color:#3a2415;letter-spacing:-1.3px;line-height:1.35;">先讀丹方卡，再闔書默寫；每日一方留到課後選做。</span></div>
 <button class="t btn" id="btn-today" data-role="藍色主按鈕" style="left:91px;top:1366px;width:320px;height:76px;" type="button" ><span class="ln " style="font-size:30px;color:#fbecd0;letter-spacing:4px;line-height:1.1;">進今日關卡</span><span class="ln today-sub" style="font-size:22px;color:#fbecd0;letter-spacing:1px;line-height:1.1;">平胃散・第 1 輪</span></button>
 <button class="t btn" id="btn-daily" data-role="米色次按鈕" style="left:433px;top:1370px;width:212px;height:68px;" type="button" ><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:4px;line-height:1.1;">每日一方</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:2px;line-height:1.1;">課後選做</span></button></section></body></html>

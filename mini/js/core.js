@@ -11,6 +11,8 @@ const app=$('app');
 const QP=new URLSearchParams(location.search);
 const EMBED=QP.get('embed')==='1';
 if(EMBED)document.documentElement.classList.add('embed');
+// 在修煉地圖的 iframe 裡：底部安全區＋工具列餘裕由父頁處理（#mini-ov iframe），這裡不重複留
+if(window.parent!==window)document.documentElement.classList.add('framed');
 // 只送給上層地圖（file:// 的 origin 是 "null"，只能用 '*'；上層用 e.source 核對來源視窗）
 function post(msg){if(!EMBED||window.parent===window)return;try{window.parent.postMessage(Object.assign({src:'zbdg-mini',v:1},msg),'*')}catch(e){}}
 function toMap(){clearTimers();post({type:'close'})}

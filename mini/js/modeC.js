@@ -46,7 +46,7 @@ const RO=hs=>/(麻黃|附子)/.test(hs.join());const roTag=hs=>RO(hs)?'<span cla
 function cShow(){cTriOff();const it=Cq.set[Cq.i],q=it.q,card=it.card;Cq.cur={it,found:new Set(),wrong:0,trap:0,done:false,bell:false,time:40,reading:false};
  $('cProg').textContent=`${Cq.i+1}／${Cq.set.length} 題`;$('cProg').setAttribute('aria-label',`第 ${Cq.i+1} 題，共 ${Cq.set.length} 題`);/* r3 F7：手機頂列放得下的短格式 */$('cScore').textContent=Cq.score;$('cStreak').textContent='連印 ×'+Cq.streak;setChar('think');
  const sc=$('cScene');sc.className='scene';sc.innerHTML='🗣 '+chunks(card.scene,card.trigger).map(c=>`<span class="ch">${c}</span>`).join('');
- const body=$('cBody');body.innerHTML='';
+ const body=$('cBody');body.innerHTML='';body.classList.remove('cdone');
  if(q.kind==='diff'){
   body.innerHTML=`<div class="small" style="margin:6px 0 0">找出<b>真正不一樣</b>的藥味：<b>右邊</b>證載多的點右邊、<b>左邊</b>方表有而證載少的點左邊、原字不同的點任一邊。同一味只是順序不同＝反陷阱，別點。蓋章只比組成：同方＝全同；部分吻合＝有差但主體還在；不同方＝主體不同。</div>
   <div class="labels"><div class="lab"><div class="hd">藍皮書・方表（臺灣中藥典基準方）${roTag(q.baseHerbs)}</div><h4>${q.baseName}</h4><div class="chips" id="chB"></div></div>
@@ -109,7 +109,7 @@ function cNameDone(){const C=Cq.cur;if(C.done||C.bell||!C.reading)return;const q
 function cTimeout(){const C=Cq.cur;if(C.done)return;sfx('sfx_lose');cFinish(false,'時間到。'+(C.it.card.flag?`這題有紅旗「${C.it.card.trigger}」，要先拉鈴轉介。`:'下次先找多的、少的，再蓋章。'))}
 function cFinish(good,html,wrongBell){const C=Cq.cur;C.done=true;cTriOff();clearInterval(Cq.timer);SAVE.cStats.q++;if(good)SAVE.cStats.ok++;persist();
  setChar(good?'cheer':'sad',true);if(!good)Cq.streak=0;$('cScore').textContent=Cq.score;$('cBellBtn').disabled=true;
- document.querySelectorAll('#cBody .stamps .btn').forEach(b=>b.disabled=true);
+ document.querySelectorAll('#cBody .stamps .btn').forEach(b=>b.disabled=true);$('cBody').classList.add('cdone');
  $('cExplain').innerHTML=`<div class="explain ${good?'good':'bad'}">${good?'✔ ':'✘ '}${html}</div>`;cMsg(good?'漂亮！':'看一下說明，再下一題。');
  const nb=$('cNextBtn');nb.classList.remove('hidden');nb.textContent=Cq.i<Cq.set.length-1?'下一題 ▶':'看結果 ▶';nb.onclick=()=>{if(Cq.i<Cq.set.length-1){Cq.i++;cShow()}else cEnd()};
  later(()=>{const e=$('cNextBtn');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'end'})},100)}

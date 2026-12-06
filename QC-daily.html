@@ -67,18 +67,18 @@ html,body,button,input{font-family:'jf-openhuninn','jf open 粉圓 2.1','Noto Sa
 /* 只有內容真的超出（9 味以上）才加上下緣淡出；8 味以內全部看得到、不淡出 */
 .chips.over{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);
  mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%)}
-.chip{display:inline-flex;align-items:center;gap:4px;height:50px;padding:0 3px 0 14px;border-radius:25px;background:#fdf6e6;
+.chip{display:inline-flex;align-items:center;gap:4px;height:64px;padding:0 6px 0 16px;border-radius:32px;background:#fdf6e6;
  border:2px solid #1f3f7a;box-shadow:0 2px 0 rgba(31,63,122,.25)}
-.chip-t{font-size:28px;color:#1f3f7a;letter-spacing:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.chip-t{font-size:40px;color:#1f3f7a;letter-spacing:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .chip-x{width:44px;height:44px;border-radius:50%;border:2px solid #8a7560;background:#efe2c8;color:#4a3f36;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;
  padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 /* 交卷後整份作答鎖住：藏起刪除鈕 */
 #chips.locked .chip-x{display:none}
 #chips.locked .chip{padding-right:14px}
-.addcell{display:inline-flex;align-items:center;height:50px;padding:0 18px;border:2.5px dashed #8a5a33;border-radius:25px;color:#6b3d1c;
- background:rgba(255,250,238,.6);cursor:pointer;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:2px;white-space:nowrap}
-.add-t{font-size:28px;letter-spacing:2px;white-space:nowrap}
-.add-form{display:inline-flex;align-items:center;gap:6px;height:50px;margin-left:4px;padding:0 2px 0 16px;border:2.5px solid #8a5a33;border-radius:25px;background:#fffaf0}
+.addcell{display:inline-flex;align-items:center;height:64px;padding:0 18px;border:2.5px dashed #8a5a33;border-radius:25px;color:#6b3d1c;
+ background:rgba(255,250,238,.6);cursor:pointer;font:34px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:2px;white-space:nowrap}
+.add-t{font-size:34px;letter-spacing:2px;white-space:nowrap}
+.add-form{display:inline-flex;align-items:center;gap:6px;height:64px;margin-left:4px;padding:0 2px 0 16px;border:2.5px solid #8a5a33;border-radius:25px;background:#fffaf0}
 #add-inp{width:150px;height:44px;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#1f3f7a;border:none;border-bottom:2px solid #8a5a33;background:transparent;outline:none}
 #add-ok,#add-close{height:44px;min-width:76px;padding:0 10px;border-radius:22px;border:2px solid #7a4a26;background:#f3d9a6;color:#3a2415;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;cursor:pointer}
 #add-close{background:#fbf0da}
@@ -137,6 +137,26 @@ button.btn-sub{border:2px solid #7a4a26}
 .vtiles.n7{grid-template-columns:repeat(4,1fr)}
 /* 丹方卡七味：第二列重畫的格子（樣式取自底圖格框：約 3px 深褐、圓角） */
 .slotbox{position:absolute;border:3px solid #4a2a10;border-radius:16px}
+/* r4-feedback 丹方卡：紙面蓋板、方名框、效能框、記法框、藥味 chip（可點 → 單味藥小卡） */
+.card-paper{border-radius:22px;background-color:#fbecd0}
+.namebox{background:rgba(255,250,238,.75)}
+.effbox{background:rgba(255,250,238,.6);border-width:2px;border-color:#8a5a33}
+.memobox{background:rgba(255,243,214,.7);border-width:2px;border-color:#b0601c;border-style:dashed}
+button.t.hchip{cursor:pointer;border:3px solid #4a2a10;border-radius:18px;background:linear-gradient(#fffaf0,#f6e6c4);
+ box-shadow:inset 0 0 0 2px #fffaf0,0 4px 0 rgba(74,42,16,.35)}
+button.t.hchip .ln{text-shadow:none}
+button.t.hchip::after{content:'';position:absolute;right:10px;top:10px;width:16px;height:16px;border-radius:50%;border:3px solid #b0601c;opacity:.7}
+button.t.hchip:hover{background:linear-gradient(#fff,#fbefd2)}
+button.t.hchip:focus-visible{outline:4px solid #1f3f7a;outline-offset:3px}
+button.t.hchip[aria-expanded="true"]{background:#fff3c4;box-shadow:0 0 0 5px #c98a2c}
+.hdplate{position:absolute}
+.flip-hint{background:#7a4a26;border-radius:22px;box-shadow:0 2px 0 rgba(58,36,21,.3)}
+.flip-hint .ln{text-shadow:none}
+.hd-realm,.hd-week{z-index:1}
+.ph-only{display:none}
+html.phone .ph-only{display:block}
+.map-cover{position:absolute;z-index:4;border-radius:16px;background:#fee7c5 radial-gradient(rgba(160,110,60,.06) 1px,transparent 1px) 0 0/5px 5px}
+.hd-dot{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;font-size:42px;color:#6b3d1c}
 /* 訂正第二步：七味的選項較長，允許兩行（只在「、」後斷行） */
 .qopt.long{height:auto;min-height:64px;white-space:normal;word-break:keep-all;line-height:1.3;padding:6px 12px;letter-spacing:1px}
 .vmk{display:inline-flex;width:28px;height:28px}
@@ -220,10 +240,10 @@ button.btn-sub{border:2px solid #7a4a26}
 .s3-key{font-size:26px;line-height:1.55}
 </style></head><body><section class="scr" id="s-daily" aria-label="每日一方" style="height:1535px"><img class="base" src="base/QC-daily.png" alt="" style="height:1535px"><div class="t " data-role="畫面標題" style="left:102px;top:96px;width:398px;height:85px;" ><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:10px;">每日一方</span></div>
 <div class="t " data-role="題型牌" style="left:567px;top:86px;width:383px;height:62px;" ><span class="ln " style="font-size:32px;color:#6b3d1c;letter-spacing:8px;">猜藥味</span></div>
-<div class="t " id="daily-date" data-role="日期小章" style="left:577px;top:175px;width:171px;height:46px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">十二月五日</span></div>
-<div class="t " id="daily-state" data-role="狀態小章" style="left:775px;top:175px;width:168px;height:46px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">選做・不計分</span></div>
+<div class="t phx-bg phx-sm phx" id="daily-date" data-role="日期小章" style="left:577px;top:175px;width:171px;height:46px;--cx:636px;--cy:205px;--w0:171px;--h0:46px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">十二月五日</span></div>
+<div class="t phx-bg phx-sm phx" id="daily-state" data-role="狀態小章" style="left:775px;top:175px;width:168px;height:46px;--cx:870px;--cy:205px;--w0:168px;--h0:46px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">不計分</span></div>
 <div class="t " data-role="掛牌 章節" style="left:395px;top:259px;width:234px;height:47px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:2px;">課後選做</span></div>
-<div class="t " id="daily-q" data-role="本題" style="left:153px;top:318px;width:714px;height:99px;" ><span class="ln q-name" style="font-size:44px;color:#3a2415;letter-spacing:10px;line-height:1.25;">平胃散</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.25;">看方名，一次猜一味，最多六次</span></div>
+<div class="t nofit task17" id="daily-q" data-role="本題" style="left:153px;top:318px;width:714px;height:99px;" ><span class="ln q-name" style="font-size:44px;color:#3a2415;letter-spacing:10px;line-height:1.25;">平胃散</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.25;">看方名，一次猜一味，最多六次</span></div>
 <div class="t " data-role="圖例（形狀＋顏色）" style="left:209px;top:447px;width:602px;height:38px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.2;"><span class="lg"><svg class="shape full" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#3f6b2a" stroke="#3f6b2a" stroke-width="2"/><path d="M7.4 12.4l3.1 3.1 6.1-6.6" fill="none" stroke="#fbecd0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>在方中</span><span class="lg"><svg class="shape half" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#7a5200" stroke-width="2.4"/><path d="M12 2.5 A9.5 9.5 0 0 0 12 21.5 Z" fill="#7a5200"/></svg>炮製字不同</span><span class="lg"><svg class="shape none" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8" fill="none" stroke="#5c544c" stroke-width="3"/></svg>不在方中</span></span></div>
 <div class="t numcell" data-role="第一猜 編號＋形狀" style="left:186px;top:531px;width:83px;height:58px;" data-row="0"><span class="ln " style="font-size:24px;color:#6b3d1c;letter-spacing:0px;"><span class="mk"><svg class="shape full" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#3f6b2a" stroke="#3f6b2a" stroke-width="2"/><path d="M7.4 12.4l3.1 3.1 6.1-6.6" fill="none" stroke="#fbecd0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="num">一</span></span></div>
 <div class="t rowtxt" data-role="第一猜 內容" style="left:295px;top:532px;width:543px;height:55px;align-items:flex-start;padding:0 16px;" data-row="0"><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;"><b class="herb">蒼朮</b><span class="fb" style="color:#3f6b2a">在方中，名字也對</span></span></div>

@@ -67,18 +67,18 @@ html,body,button,input{font-family:'jf-openhuninn','jf open 粉圓 2.1','Noto Sa
 /* 只有內容真的超出（9 味以上）才加上下緣淡出；8 味以內全部看得到、不淡出 */
 .chips.over{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);
  mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%)}
-.chip{display:inline-flex;align-items:center;gap:4px;height:50px;padding:0 3px 0 14px;border-radius:25px;background:#fdf6e6;
+.chip{display:inline-flex;align-items:center;gap:4px;height:64px;padding:0 6px 0 16px;border-radius:32px;background:#fdf6e6;
  border:2px solid #1f3f7a;box-shadow:0 2px 0 rgba(31,63,122,.25)}
-.chip-t{font-size:28px;color:#1f3f7a;letter-spacing:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.chip-t{font-size:40px;color:#1f3f7a;letter-spacing:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .chip-x{width:44px;height:44px;border-radius:50%;border:2px solid #8a7560;background:#efe2c8;color:#4a3f36;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;
  padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 /* 交卷後整份作答鎖住：藏起刪除鈕 */
 #chips.locked .chip-x{display:none}
 #chips.locked .chip{padding-right:14px}
-.addcell{display:inline-flex;align-items:center;height:50px;padding:0 18px;border:2.5px dashed #8a5a33;border-radius:25px;color:#6b3d1c;
- background:rgba(255,250,238,.6);cursor:pointer;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:2px;white-space:nowrap}
-.add-t{font-size:28px;letter-spacing:2px;white-space:nowrap}
-.add-form{display:inline-flex;align-items:center;gap:6px;height:50px;margin-left:4px;padding:0 2px 0 16px;border:2.5px solid #8a5a33;border-radius:25px;background:#fffaf0}
+.addcell{display:inline-flex;align-items:center;height:64px;padding:0 18px;border:2.5px dashed #8a5a33;border-radius:25px;color:#6b3d1c;
+ background:rgba(255,250,238,.6);cursor:pointer;font:34px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:2px;white-space:nowrap}
+.add-t{font-size:34px;letter-spacing:2px;white-space:nowrap}
+.add-form{display:inline-flex;align-items:center;gap:6px;height:64px;margin-left:4px;padding:0 2px 0 16px;border:2.5px solid #8a5a33;border-radius:25px;background:#fffaf0}
 #add-inp{width:150px;height:44px;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#1f3f7a;border:none;border-bottom:2px solid #8a5a33;background:transparent;outline:none}
 #add-ok,#add-close{height:44px;min-width:76px;padding:0 10px;border-radius:22px;border:2px solid #7a4a26;background:#f3d9a6;color:#3a2415;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;cursor:pointer}
 #add-close{background:#fbf0da}
@@ -137,6 +137,26 @@ button.btn-sub{border:2px solid #7a4a26}
 .vtiles.n7{grid-template-columns:repeat(4,1fr)}
 /* 丹方卡七味：第二列重畫的格子（樣式取自底圖格框：約 3px 深褐、圓角） */
 .slotbox{position:absolute;border:3px solid #4a2a10;border-radius:16px}
+/* r4-feedback 丹方卡：紙面蓋板、方名框、效能框、記法框、藥味 chip（可點 → 單味藥小卡） */
+.card-paper{border-radius:22px;background-color:#fbecd0}
+.namebox{background:rgba(255,250,238,.75)}
+.effbox{background:rgba(255,250,238,.6);border-width:2px;border-color:#8a5a33}
+.memobox{background:rgba(255,243,214,.7);border-width:2px;border-color:#b0601c;border-style:dashed}
+button.t.hchip{cursor:pointer;border:3px solid #4a2a10;border-radius:18px;background:linear-gradient(#fffaf0,#f6e6c4);
+ box-shadow:inset 0 0 0 2px #fffaf0,0 4px 0 rgba(74,42,16,.35)}
+button.t.hchip .ln{text-shadow:none}
+button.t.hchip::after{content:'';position:absolute;right:10px;top:10px;width:16px;height:16px;border-radius:50%;border:3px solid #b0601c;opacity:.7}
+button.t.hchip:hover{background:linear-gradient(#fff,#fbefd2)}
+button.t.hchip:focus-visible{outline:4px solid #1f3f7a;outline-offset:3px}
+button.t.hchip[aria-expanded="true"]{background:#fff3c4;box-shadow:0 0 0 5px #c98a2c}
+.hdplate{position:absolute}
+.flip-hint{background:#7a4a26;border-radius:22px;box-shadow:0 2px 0 rgba(58,36,21,.3)}
+.flip-hint .ln{text-shadow:none}
+.hd-realm,.hd-week{z-index:1}
+.ph-only{display:none}
+html.phone .ph-only{display:block}
+.map-cover{position:absolute;z-index:4;border-radius:16px;background:#fee7c5 radial-gradient(rgba(160,110,60,.06) 1px,transparent 1px) 0 0/5px 5px}
+.hd-dot{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;font-size:42px;color:#6b3d1c}
 /* 訂正第二步：七味的選項較長，允許兩行（只在「、」後斷行） */
 .qopt.long{height:auto;min-height:64px;white-space:normal;word-break:keep-all;line-height:1.3;padding:6px 12px;letter-spacing:1px}
 .vmk{display:inline-flex;width:28px;height:28px}
@@ -219,29 +239,27 @@ button.btn-sub{border:2px solid #7a4a26}
 .s3-memo .note,.s3-key .note{display:block;font-size:22px;color:#5a3418}
 .s3-key{font-size:26px;line-height:1.55}
 </style></head><body><section class="scr" id="s-formula" aria-label="丹方卡" style="height:1536px"><img class="base" src="base/QC-formula.png" alt="" style="height:1536px"><div class="t " data-role="畫面標題" style="left:112px;top:118px;width:420px;height:70px;" ><span class="ln " style="font-size:44px;color:#3a2415;letter-spacing:12px;">丹方卡</span></div>
-<div class="t " data-role="掛牌 境界" style="left:588px;top:128px;width:154px;height:60px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">築基・脾胃</span></div>
-<div class="t " data-role="掛牌 週次" style="left:781px;top:128px;width:153px;height:60px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:2px;">第七週</span></div>
-<div class="t " data-role="小標 項次" style="left:148px;top:258px;width:138px;height:35px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">基準方 197</span></div>
-<div class="t " data-role="掛牌 關名" style="left:655px;top:268px;width:225px;height:43px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">六味點名・對回方表</span></div>
-<div class="t " data-role="方名" style="left:118px;top:305px;width:460px;height:71px;" ><span class="ln " style="font-size:46px;color:#3a2415;letter-spacing:10px;">平胃散</span></div>
-<div class="t " data-role="緞帶" style="left:621px;top:329px;width:285px;height:47px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">課堂方卡，不是處方</span></div>
-<div class="t " data-role="組成1" style="left:125px;top:418px;width:178px;height:63px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">陳皮</span></div>
-<div class="t " data-role="組成2" style="left:326px;top:417px;width:176px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">厚朴</span></div>
-<div class="t " data-role="組成3" style="left:524px;top:417px;width:177px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">炙甘草</span></div>
-<div class="t " data-role="組成4" style="left:722px;top:418px;width:178px;height:63px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">蒼朮</span></div>
-<div class="t " data-role="組成5" style="left:126px;top:506px;width:214px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">生薑</span></div>
-<div class="t " data-role="組成6" style="left:363px;top:506px;width:199px;height:64px;" ><span class="ln " style="font-size:32px;color:#3a2415;letter-spacing:3px;">大棗</span></div>
-<div class="t " data-role="組成總數" style="left:585px;top:506px;width:197px;height:64px;" ><span class="ln " style="font-size:26px;color:#6b3d1c;letter-spacing:2px;">共六味</span></div>
-<div class="t " data-role="口訣" style="left:117px;top:598px;width:787px;height:46px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">記法（記憶工具）：陳皮厚朴先上場，炙草蒼朮跟著走，薑棗兩味來收尾</span></div>
-<div class="t " data-role="效能與出處" style="left:118px;top:668px;width:788px;height:109px;" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:2px;line-height:1.5;">效能｜燥濕健脾，理氣和中</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.5;">出自：臺灣中藥典第四版 基準方 197</span></div>
-<div class="t " data-role="白話" style="left:118px;top:798px;width:787px;height:69px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.3;">方名看不出藥味。用的是蒼朮，不是白朮；</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.3;">用陳皮，不是橘皮；甘草要寫成「炙甘草」。</span></div>
-<div class="t " data-role="標籤列" style="left:117px;top:890px;width:789px;height:39px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.2;">築基必修｜第七週｜脾胃章｜闔書題池</span></div>
-<div class="t " data-role="左小面板 標題" style="left:141px;top:966px;width:177px;height:34px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:2px;line-height:1.2;">一句記法</span></div>
-<div class="t " data-role="左小面板 角標" style="left:404px;top:966px;width:79px;height:34px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.2;">記憶</span></div>
-<div class="t " data-role="左小面板 內文" style="left:133px;top:1022px;width:354px;height:174px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">陳皮厚朴先上場，</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">炙草蒼朮跟著走，</span><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.55;">薑棗兩味來收尾。</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.55;">記法（記憶工具，不是藥典原文）</span></div>
-<div class="t " data-role="右小面板 標題" style="left:543px;top:966px;width:170px;height:34px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:4px;line-height:1.2;">對證</span></div>
-<div class="t " data-role="右小面板 角標" style="left:806px;top:966px;width:79px;height:34px;" ><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.2;">原文</span></div>
-<div class="t " data-role="右小面板 內文" style="left:537px;top:1022px;width:355px;height:174px;" ><span class="ln " style="font-size:26px;color:#3a2415;letter-spacing:0px;line-height:1.6;">「燥濕健脾，理氣和中」</span><span class="ln " style="font-size:22px;color:#5a3418;letter-spacing:0px;line-height:1.6;">核對效能欄，用原表寫法</span></div>
-<div class="t demo-tag round-tag" data-role="輪次標記" style="left:300px;top:256px;width:130px;height:40px;" ><span class="ln " style="font-size:22px;color:#fbecd0;letter-spacing:2px;">第 1 輪</span></div>
+<div class="plate hdplate" style="left:556px;top:106px;width:406px;height:118px"></div>
+<div class="t hd-realm" data-role="掛牌 境界" style="left:560px;top:110px;width:230px;height:57px;padding:0 2px;" ><span class="ln " style="font-size:42px;color:#6b3d1c;letter-spacing:0px;">築基・脾胃</span></div>
+<div class="hd-dot" aria-hidden="true" style="left:788px;top:110px;width:26px;height:57px">・</div>
+<div class="t hd-week" data-role="掛牌 週次" style="left:812px;top:110px;width:146px;height:57px;padding:0 2px;" ><span class="ln " style="font-size:42px;color:#6b3d1c;letter-spacing:1px;">第七週</span></div>
+<div class="t demo-tag round-tag" data-role="輪次標記" style="left:600px;top:168px;width:316px;height:52px;" ><span class="ln " style="font-size:38px;color:#fbecd0;letter-spacing:2px;">第 1 輪</span></div>
+<div class="cover card-paper" style="left:98px;top:242px;width:828px;height:1076px"></div>
+<div class="slotbox namebox" style="left:124px;top:268px;width:580px;height:92px"></div>
+<div class="t " data-role="方名" style="left:130px;top:272px;width:400px;height:84px;" ><span class="ln " style="font-size:60px;color:#3a2415;letter-spacing:8px;">平胃散</span></div>
+<div class="t flip-hint" data-role="翻面提示" style="left:720px;top:278px;width:180px;height:72px;" ><span class="ln " style="font-size:42px;color:#fbecd0;letter-spacing:2px;">翻面 ↻</span></div>
+<button class="t hchip" data-role="組成1" style="left:124px;top:368px;width:244px;height:128px;" type="button" data-herb="陳皮" data-f="pingwei" aria-haspopup="dialog" aria-label="陳皮：看性味歸經和本方角色"><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:3px;">陳皮</span></button>
+<button class="t hchip" data-role="組成2" style="left:390px;top:368px;width:244px;height:128px;" type="button" data-herb="厚朴" data-f="pingwei" aria-haspopup="dialog" aria-label="厚朴：看性味歸經和本方角色"><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:3px;">厚朴</span></button>
+<button class="t hchip" data-role="組成3" style="left:656px;top:368px;width:244px;height:128px;" type="button" data-herb="炙甘草" data-f="pingwei" aria-haspopup="dialog" aria-label="炙甘草：看性味歸經和本方角色"><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:3px;">炙甘草</span></button>
+<button class="t hchip" data-role="組成4" style="left:124px;top:514px;width:244px;height:128px;" type="button" data-herb="蒼朮" data-f="pingwei" aria-haspopup="dialog" aria-label="蒼朮：看性味歸經和本方角色"><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:3px;">蒼朮</span></button>
+<button class="t hchip" data-role="組成5" style="left:390px;top:514px;width:244px;height:128px;" type="button" data-herb="生薑" data-f="pingwei" aria-haspopup="dialog" aria-label="生薑：看性味歸經和本方角色"><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:3px;">生薑</span></button>
+<button class="t hchip" data-role="組成6" style="left:656px;top:514px;width:244px;height:128px;" type="button" data-herb="大棗" data-f="pingwei" aria-haspopup="dialog" aria-label="大棗：看性味歸經和本方角色"><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:3px;">大棗</span></button>
+<div class="t " data-role="組成總數" style="left:528px;top:272px;width:176px;height:84px;" ><span class="ln " style="font-size:42px;color:#6b3d1c;letter-spacing:2px;">共六味</span></div>
+<div class="slotbox effbox" style="left:124px;top:666px;width:776px;height:199px"></div>
+<div class="t " data-role="效能與出處" style="left:132px;top:676px;width:760px;height:121px;" ><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:2px;line-height:1.3;">效能｜燥濕健脾，理氣和中</span><span class="ln " style="font-size:42px;color:#5a3418;letter-spacing:0px;line-height:1.3;">出自：臺灣中藥典第四版 基準方 197</span></div>
+<div class="t " data-role="出處後綴" style="left:132px;top:797px;width:760px;height:56px;" ><span class="ln " style="font-size:42px;color:#7a2e12;letter-spacing:2px;line-height:1.3;">課堂方卡，不是處方</span></div>
+<div class="slotbox memobox" style="left:124px;top:883px;width:776px;height:274px"></div>
+<div class="t " data-role="記法 標題" style="left:132px;top:893px;width:760px;height:56px;" ><span class="ln " style="font-size:42px;color:#6b3d1c;letter-spacing:1px;line-height:1.3;">記法（記憶工具，不是藥典原文）</span></div>
+<div class="t " data-role="記法 內文" style="left:132px;top:951px;width:760px;height:194px;" ><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:0px;line-height:1.32;">陳皮厚朴先上場，</span><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:0px;line-height:1.32;">炙草蒼朮跟著走，</span><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:0px;line-height:1.32;">薑棗兩味來收尾。</span></div>
 <button class="t btn" id="btn-review" data-role="左按鈕" style="left:63px;top:1380px;width:429px;height:73px;" type="button" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;line-height:1.15;">加入複習</span></button>
 <button class="t btn" id="btn-next" data-role="右按鈕" style="left:531px;top:1379px;width:430px;height:74px;" type="button" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:4px;">去闔書</span></button></section></body></html>

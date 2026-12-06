@@ -67,18 +67,18 @@ html,body,button,input{font-family:'jf-openhuninn','jf open 粉圓 2.1','Noto Sa
 /* 只有內容真的超出（9 味以上）才加上下緣淡出；8 味以內全部看得到、不淡出 */
 .chips.over{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);
  mask-image:linear-gradient(to bottom,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%)}
-.chip{display:inline-flex;align-items:center;gap:4px;height:50px;padding:0 3px 0 14px;border-radius:25px;background:#fdf6e6;
+.chip{display:inline-flex;align-items:center;gap:4px;height:64px;padding:0 6px 0 16px;border-radius:32px;background:#fdf6e6;
  border:2px solid #1f3f7a;box-shadow:0 2px 0 rgba(31,63,122,.25)}
-.chip-t{font-size:28px;color:#1f3f7a;letter-spacing:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.chip-t{font-size:40px;color:#1f3f7a;letter-spacing:1px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .chip-x{width:44px;height:44px;border-radius:50%;border:2px solid #8a7560;background:#efe2c8;color:#4a3f36;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;
  padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 /* 交卷後整份作答鎖住：藏起刪除鈕 */
 #chips.locked .chip-x{display:none}
 #chips.locked .chip{padding-right:14px}
-.addcell{display:inline-flex;align-items:center;height:50px;padding:0 18px;border:2.5px dashed #8a5a33;border-radius:25px;color:#6b3d1c;
- background:rgba(255,250,238,.6);cursor:pointer;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:2px;white-space:nowrap}
-.add-t{font-size:28px;letter-spacing:2px;white-space:nowrap}
-.add-form{display:inline-flex;align-items:center;gap:6px;height:50px;margin-left:4px;padding:0 2px 0 16px;border:2.5px solid #8a5a33;border-radius:25px;background:#fffaf0}
+.addcell{display:inline-flex;align-items:center;height:64px;padding:0 18px;border:2.5px dashed #8a5a33;border-radius:25px;color:#6b3d1c;
+ background:rgba(255,250,238,.6);cursor:pointer;font:34px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;letter-spacing:2px;white-space:nowrap}
+.add-t{font-size:34px;letter-spacing:2px;white-space:nowrap}
+.add-form{display:inline-flex;align-items:center;gap:6px;height:64px;margin-left:4px;padding:0 2px 0 16px;border:2.5px solid #8a5a33;border-radius:25px;background:#fffaf0}
 #add-inp{width:150px;height:44px;font:28px 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;color:#1f3f7a;border:none;border-bottom:2px solid #8a5a33;background:transparent;outline:none}
 #add-ok,#add-close{height:44px;min-width:76px;padding:0 10px;border-radius:22px;border:2px solid #7a4a26;background:#f3d9a6;color:#3a2415;font:28px/1 'jf-openhuninn','jf open 粉圓 2.1','Noto Sans CJK TC',sans-serif;cursor:pointer}
 #add-close{background:#fbf0da}
@@ -137,6 +137,26 @@ button.btn-sub{border:2px solid #7a4a26}
 .vtiles.n7{grid-template-columns:repeat(4,1fr)}
 /* 丹方卡七味：第二列重畫的格子（樣式取自底圖格框：約 3px 深褐、圓角） */
 .slotbox{position:absolute;border:3px solid #4a2a10;border-radius:16px}
+/* r4-feedback 丹方卡：紙面蓋板、方名框、效能框、記法框、藥味 chip（可點 → 單味藥小卡） */
+.card-paper{border-radius:22px;background-color:#fbecd0}
+.namebox{background:rgba(255,250,238,.75)}
+.effbox{background:rgba(255,250,238,.6);border-width:2px;border-color:#8a5a33}
+.memobox{background:rgba(255,243,214,.7);border-width:2px;border-color:#b0601c;border-style:dashed}
+button.t.hchip{cursor:pointer;border:3px solid #4a2a10;border-radius:18px;background:linear-gradient(#fffaf0,#f6e6c4);
+ box-shadow:inset 0 0 0 2px #fffaf0,0 4px 0 rgba(74,42,16,.35)}
+button.t.hchip .ln{text-shadow:none}
+button.t.hchip::after{content:'';position:absolute;right:10px;top:10px;width:16px;height:16px;border-radius:50%;border:3px solid #b0601c;opacity:.7}
+button.t.hchip:hover{background:linear-gradient(#fff,#fbefd2)}
+button.t.hchip:focus-visible{outline:4px solid #1f3f7a;outline-offset:3px}
+button.t.hchip[aria-expanded="true"]{background:#fff3c4;box-shadow:0 0 0 5px #c98a2c}
+.hdplate{position:absolute}
+.flip-hint{background:#7a4a26;border-radius:22px;box-shadow:0 2px 0 rgba(58,36,21,.3)}
+.flip-hint .ln{text-shadow:none}
+.hd-realm,.hd-week{z-index:1}
+.ph-only{display:none}
+html.phone .ph-only{display:block}
+.map-cover{position:absolute;z-index:4;border-radius:16px;background:#fee7c5 radial-gradient(rgba(160,110,60,.06) 1px,transparent 1px) 0 0/5px 5px}
+.hd-dot{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;font-size:42px;color:#6b3d1c}
 /* 訂正第二步：七味的選項較長，允許兩行（只在「、」後斷行） */
 .qopt.long{height:auto;min-height:64px;white-space:normal;word-break:keep-all;line-height:1.3;padding:6px 12px;letter-spacing:1px}
 .vmk{display:inline-flex;width:28px;height:28px}
@@ -221,14 +241,15 @@ button.btn-sub{border:2px solid #7a4a26}
 </style></head><body><section class="scr" id="s-closedbook" aria-label="闔書作答" style="height:1536px"><img class="base" src="base/QC-closedbook.png" alt="" style="height:1536px"><div class="cb-page" aria-hidden="true"></div>
 <div class="cb-seal" id="cb-seal" aria-hidden="true"><span class="cb-seal-t">闔</span></div>
 <div class="t " data-role="畫面標題" style="left:70px;top:121px;width:419px;height:86px;" ><span class="ln " style="font-size:48px;color:#3a2415;letter-spacing:10px;">闔書作答</span></div>
-<div class="t " id="cb-week" data-role="掛牌 境界" style="left:563px;top:131px;width:182px;height:70px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">築基・第七週</span></div>
-<div class="t " id="tag-closed" data-role="掛牌 狀態" style="left:778px;top:131px;width:186px;height:71px;" ><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;">原文已闔上</span></div>
-<div class="t " data-role="題目標籤" style="left:83px;top:288px;width:168px;height:76px;" ><span class="ln " style="font-size:28px;color:#6b3d1c;letter-spacing:2px;">方卡點名</span></div>
-<div class="t " id="cb-q" data-role="本題" style="left:283px;top:263px;width:491px;height:112px;" ><span class="ln q-name" style="font-size:44px;color:#3a2415;letter-spacing:10px;line-height:1.18;">平胃散</span><span class="ln q-practice" style="font-size:22px;color:#7a2e12;letter-spacing:2px;line-height:1.18;">練習・不影響突破</span><span class="ln " style="font-size:22px;color:#6b3d1c;letter-spacing:0px;line-height:1.18;">憑記憶寫出方中藥味，再寫效能</span></div>
-<div class="t " data-role="說明條" style="left:117px;top:408px;width:790px;height:44px;" ><span class="ln " style="font-size:22px;color:#3a2415;letter-spacing:0px;line-height:1.2;">闔書作答，不翻原文；不會就先留空（藍字＝你填的）</span></div>
+<div class="plate hdplate" style="left:548px;top:106px;width:420px;height:122px"></div>
+<div class="t " id="cb-week" data-role="掛牌 境界" style="left:556px;top:110px;width:404px;height:57px;" ><span class="ln " style="font-size:42px;color:#6b3d1c;letter-spacing:0px;">築基・第七週</span></div>
+<div class="t " id="tag-closed" data-role="掛牌 狀態" style="left:556px;top:168px;width:404px;height:57px;" ><span class="ln " style="font-size:42px;color:#6b3d1c;letter-spacing:0px;">原文已闔上</span></div>
+<div class="t " data-role="題目標籤（裝飾）" style="left:83px;top:288px;width:168px;height:76px;" aria-hidden="true"><span class="ln " style="font-size:36px;color:#6b3d1c;letter-spacing:0px;"><svg class="cb-brush" width="96" height="48" viewBox="0 0 96 48" aria-hidden="true"><rect x="6" y="20" width="54" height="9" rx="4" fill="#8a5a33"/><rect x="56" y="18" width="10" height="13" rx="2" fill="#4a2c16"/><path d="M66 18 C80 18 90 22 92 24.5 C90 27 80 31 66 31 Z" fill="#2b1d12"/></svg></span></div>
+<div class="t " id="cb-q" data-role="本題" style="left:283px;top:263px;width:491px;height:112px;" ><span class="ln q-name" style="font-size:48px;color:#3a2415;letter-spacing:10px;line-height:1.25;">平胃散</span><span class="ln q-practice" style="font-size:28px;color:#7a2e12;letter-spacing:2px;line-height:1.25;">練習・不影響突破</span></div>
+<div class="t cb-say nofit" data-role="說明條" style="left:117px;top:408px;width:790px;height:44px;" ><span class="ln " style="font-size:28px;color:#3a2415;letter-spacing:0px;line-height:1.2;">不會就先留空（藍字＝你填的）</span></div>
 <div class="sheet cb-ans" data-role="作答區（蓋住原 7 格）" style="left:178px;top:504px;width:728px;height:340px"><div class="sheet-row herbs"><span class="sheet-lb">藥味</span><div class="chips" id="chips"><span class="chip"><span class="chip-t">陳皮</span><button class="chip-x" type="button" aria-label="刪除陳皮">×</button></span><span class="chip"><span class="chip-t">厚朴</span><button class="chip-x" type="button" aria-label="刪除厚朴">×</button></span><span class="addcell"><span class="add-t">＋ 加一味</span></span></div></div><div class="sheet-row eff"><span class="sheet-lb">效能</span><span class="effline empty">還沒寫</span></div></div>
-<div class="t cb-ans cb-hint cb-hint-lb" data-role="提示標籤" style="left:185px;top:855px;width:150px;height:85px;" ><span class="ln " style="font-size:28px;color:#6b3d1c;letter-spacing:6px;">提示</span></div>
-<div class="t cb-ans cb-hint cb-hint-tx" id="cb-hint" data-role="提示內容" style="left:350px;top:855px;width:535px;height:85px;align-items:flex-start;padding:0 20px;" ><span class="ln " style="font-size:24px;color:#3a2415;letter-spacing:0px;">想想：它處理的是哪一個臟腑的濕？</span></div>
+<div class="t cb-ans cb-hint cb-hint-lb nofit" data-role="提示標籤" style="left:185px;top:855px;width:150px;height:85px;" ><span class="ln " style="font-size:28px;color:#6b3d1c;letter-spacing:6px;">提示</span></div>
+<div class="t cb-ans cb-hint cb-hint-tx nofit" id="cb-hint" data-role="提示內容" style="left:350px;top:855px;width:535px;height:85px;align-items:flex-start;padding:0 20px;" ><span class="ln " style="font-size:24px;color:#3a2415;letter-spacing:0px;">想想：它處理的是哪一個臟腑的濕？</span></div>
 <div class="t demo-tag cb-ans" data-role="示例標記" style="left:700px;top:958px;width:190px;height:42px;" ><span class="ln " style="font-size:24px;color:#fbecd0;letter-spacing:4px;">示例填答</span></div>
 <button class="t btn" id="btn-save" data-role="左按鈕" style="left:49px;top:1267px;width:291px;height:90px;" type="button" ><span class="ln " style="font-size:30px;color:#3a2415;letter-spacing:8px;">暫存</span></button>
 <button class="t btn locked" id="btn-orig" data-role="中按鈕（灰，闔書中鎖定）" style="left:372px;top:1267px;width:280px;height:93px;" type="button" aria-disabled="true"><span class="ln " style="font-size:28px;color:#4a3f36;letter-spacing:4px;line-height:1.15;">重看對證</span><span class="ln " style="font-size:22px;color:#3e342c;letter-spacing:2px;line-height:1.15;">闔書中</span></button>

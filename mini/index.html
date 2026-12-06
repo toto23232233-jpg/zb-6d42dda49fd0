@@ -42,7 +42,7 @@
    <div class="meters hidden" id="aRival"><span id="aRivalLbl"></span><div class="bar rival" id="aRivalBar"><i></i></div></div>
   </div>
   <div class="boardwrap" id="aBoardWrap"><div id="board"></div></div>
-  <div class="bottom"><div class="msg" id="aMsg"></div><button class="btn alt" id="aHint">提示</button><button class="btn" id="aSeal">封爐</button><button class="btn hidden" id="aRetry">重來</button></div>
+  <div class="bottom abottom"><div class="msg" id="aMsg" aria-live="polite"></div><div class="abtns"><button class="btn alt" id="aHint">提示</button><button class="btn" id="aSeal">封爐</button><button class="btn hidden" id="aRetry">重來</button></div></div>
  </section>
  <section class="view hidden" id="v-ares"><div class="top"><button class="iconbtn" data-menu>⌂</button><div class="plate title">A 結算</div><button class="iconbtn" data-fb>✍</button></div><div class="res" id="aresBody"></div></section>
 
@@ -61,7 +61,7 @@
    <div id="bExplain" style="overflow-y:auto"></div>
    <button class="btn gold hidden" id="bNext">下一局 ▶</button>
   </div>
-  <div class="bottom"><div class="msg" id="bMsg"></div></div>
+  <div class="bottom"><div class="msg" id="bMsg" aria-live="polite"></div></div>
  </section>
  <section class="view hidden" id="v-bres"><div class="top"><button class="iconbtn" data-menu>⌂</button><div class="plate title">B 結算</div><button class="iconbtn" data-fb>✍</button></div><div class="res" id="bresBody"></div></section>
 
@@ -71,11 +71,11 @@
   <div class="counter">
    <div class="qbar"><span>分數 <b id="cScore">0</b></span><span style="flex:1"></span><button class="btn red" id="cBellBtn">🔔 拉紅旗鈴</button></div>
    <div class="scene" id="cScene"></div>
+   <div class="msg cmsg" id="cMsg" aria-live="polite"></div>
    <div id="cBody"></div>
    <div id="cExplain"></div>
    <button class="btn gold hidden" id="cNextBtn" style="width:100%;margin-top:8px">下一題 ▶</button>
   </div>
-  <div class="bottom"><div class="msg" id="cMsg"></div></div>
  </section>
  <section class="view hidden" id="v-cres"><div class="top"><button class="iconbtn" data-menu>⌂</button><div class="plate title">C 結算</div><button class="iconbtn" data-fb>✍</button></div><div class="res" id="cresBody"></div></section>
 

@@ -1,6 +1,8 @@
 'use strict';
 // ===== A｜差味爆爐 =====
-const AC_COLS=6,AC_ROWS=7;let S=56,G=null;
+// r4-feedback（負責人 15:01「磚太密、字小、提示被切」；merged-ui §11）：手機 5×6＝30 磚，矮屏（可視高 < 720）5×5；?grid=6x7 只給比較腳本用
+let AC_COLS=5,AC_ROWS=6;let S=56,G=null;
+function aGrid(){const q=(QP.get('grid')||'').match(/^(\d)x(\d)$/);if(q){AC_COLS=+q[1];AC_ROWS=+q[2];return}AC_COLS=5;AC_ROWS=innerHeight<720?5:6}
 // W2 新手教學（嵌入地圖用，a=0）：丹單只有四君子湯，盤上沒有別家磚、不換單、開卷
 const A_TUT={id:0,name:'四君新手爐',pool:['006'],n:1,first:'006',closed:false,time:150,rival:0,week:'W2',tut:true};
 const aLevel=i=>i<0?A_TUT:D.A_LEVELS[i];
@@ -27,22 +29,24 @@ function whoHas(h){const f=G.L.pool.map(x=>FORM[x]).find(f=>f!==G.cur&&f.need.in
 function sigHerbs(){const others=G.L.pool.filter(x=>FORM[x]!==G.cur).map(x=>FORM[x].need.map(norm));
  return needSet().filter(h=>others.some(o=>!o.includes(norm(h))))}
 function aStart(i){
- clearTimers();const L=aLevel(i);const rounds=makeRounds(L);
+ clearTimers();aGrid();const L=aLevel(i);const rounds=makeRounds(L);
  const kinds=[...new Set(L.pool.flatMap(x=>FORM[x].need))];
  G={i,L,rounds,kinds,score:0,streak:0,maxStreak:0,fire:0,wall:3,boom:0,hints:0,time:L.time,rival:0,blaze:0,fever:0,over:false,lock:false,board:[],round:0,feverDone:false};
  show('aplay');showChar(true);setChar('think');
  $('aLv').textContent=L.tut?`新手・${L.name}`:`第 ${L.id} 關・${L.name}`;$('aRival').classList.toggle('hidden',!L.rival);$('aRivalLbl').textContent=L.boss||'';
  $('aHint').classList.toggle('hidden',L.closed);$('aSeal').classList.toggle('hidden',!L.closed);
- sizeBoard();setRound(0);$('board').innerHTML='';
+ setRound(0);$('board').innerHTML='';sizeBoard();
  for(let c=0;c<AC_COLS;c++){G.board[c]=[];for(let r=0;r<AC_ROWS;r++)G.board[c][r]=mkTile(rndHerb(),r,c,false)}
  aMsg(L.tut?'新手爐：盤上都是四君子湯的藥。點兩顆以上相連的同名藥，收齊六味就丹成。':L.boss?`${L.boss}搶著煉同一爐！至少兩顆相連的同名藥才能點爆。`:'至少兩顆相連的同名藥才能點爆。丹單上有的才收，別家的不要碰。');
  if(L.boss)banner('關主挑戰！');
- renderHud();ensureMove();every(aTick,1000);SAVE.plays.A++;persist();
+ renderHud();sizeBoard();requestAnimationFrame(sizeBoard);ensureMove();every(aTick,1000);SAVE.plays.A++;persist();
 }
-function sizeBoard(){const w=$('aBoardWrap');const ww=Math.min(w.clientWidth-12,460),hh=w.clientHeight-8;S=Math.floor(Math.max(40,Math.min(ww/AC_COLS,hh/AC_ROWS)));
+// 盤面大小：HUD（丹單藥味格）畫好之後才量，HUD 或視窗變高變矮時由 ResizeObserver 重算；不再用 Math.max(40,…) 硬撐（會超出外框壓到提示）
+function sizeBoard(){const w=$('aBoardWrap');if(!w.clientWidth)return;const ww=Math.min(w.clientWidth-20,460),hh=w.clientHeight-18;S=Math.floor(Math.min(ww/AC_COLS,hh/AC_ROWS));
  const b=$('board');b.style.width=(S*AC_COLS+8)+'px';b.style.height=(S*AC_ROWS+8)+'px';
  if(G&&G.board.length)G.board.forEach(col=>col.forEach(t=>t&&styleTile(t)))}
 window.addEventListener('resize',()=>{if(VIEW==='aplay')sizeBoard()});
+if(window.ResizeObserver)new ResizeObserver(()=>{if(VIEW==='aplay'&&G)sizeBoard()}).observe($('aBoardWrap'));
 function setRound(k){G.round=k;G.cur=FORM[G.rounds[k]];G.slots=G.cur.need.map(()=>0);G.feverDone=false;
  const pool=G.kinds.filter(h=>!isNeed(h)&&!isHalf(h));G.decoys=shuffle(pool).slice(0,3);
  G.aliasKinds=G.cur.need.filter(h=>ALIAS[h]&&G.kinds.includes(ALIAS[h])).map(h=>ALIAS[h]);
@@ -52,7 +56,7 @@ function rndHerb(){const pool=[];needSet().forEach((h,i)=>pool.push(...Array(G.s
  G.decoys.forEach(h=>pool.push(...Array(Math.max(2,Math.round(n*.25/Math.max(1,G.decoys.length)))).fill(h)));return pick(pool)}
 function colorOf(h){let x=0;for(const ch of h)x=(x*31+ch.charCodeAt(0))%997;return COLORS[x%COLORS.length]}
 function styleTile(t){const e=t.el,pad=3;e.style.width=e.style.height=(S-pad*2)+'px';
- const L=t.fire?2:t.herb.length;e.style.fontSize=Math.floor(Math.min(S*.36,(S-10)/Math.max(2,L)))+'px';place(t,t.r)}
+ const L=t.fire?2:t.herb.length;e.style.fontSize=Math.floor(Math.min(S*.38,(S-9)/Math.max(2,L)))+'px';e.style.letterSpacing=L>=3?'-1px':'';place(t,t.r)}
 function place(t,rr){const tr=`translate(${t.c*S+4+3}px,${rr*S+4+3}px)`;t.el.style.setProperty('--t',tr);t.el.style.transform=tr}
 function tileHtml(t){return t.fire?'丹火':`<i class="dot" style="background:${colorOf(t.herb)}"></i>${t.herb}`}
 function mkTile(herb,r,c,above){const el=document.createElement('div');el.className='tile';const t={herb,r,c,el,fire:false};el.innerHTML=tileHtml(t);
