@@ -1,7 +1,7 @@
 'use strict';
 // ===== C｜封籤櫃檯 =====
 let Cq=null;
-// 依剛玩的家族（pool／fam）→ 同週次（wk）篩題；沒有同組題就明標替代說明，不默默抽全題庫
+// 依剛玩的家族（pool／fam）→ 同週次（wk）篩題；沒有同組題就改讀同週（或最近較早週）的標並寫一句引導，不默默抽全題庫
 const wkNo=w=>parseInt(String(w||'').replace(/\D/g,''),10)||0;
 const CN_N=n=>['','一','二','三','四','五','六','七','八','九','十'][n]||'';
 const wkCn=w=>{const n=wkNo(w);return '第'+(n<=10?CN_N(n):n<20?'十'+CN_N(n-10):CN_N(Math.floor(n/10))+'十'+CN_N(n%10))+'週'};
@@ -13,11 +13,12 @@ function cFilter(opt){const diffs=D.C_BANK.filter(q=>q.kind==='diff');
  const famName=fams?fams.filter(x=>FORM[x]).map(x=>FORM[x].n).join('、'):'';
  const wq=opt.wk?diffs.filter(q=>q.week===opt.wk):[];
  if(wq.length){const nm=[...new Set(wq.map(q=>q.baseName))].join('、');
-  return {qs:wq,note:`替代說明：${famName?famName+'還沒有同組讀標題，':''}本週改讀${nm}的標。`}}
+  // r5-A（2026-12-06）：拿掉舊的替代句（會再點名四君、六君），改成有用的引導：接著讀本週兄弟方的標
+  return {qs:wq,note:`接著讀本週的標：${nm}。先找多的、少的，再蓋章。`}}
  // 同週也沒有：退回最近一個較早週次，同樣明標
  const earlier=diffs.filter(q=>wkNo(q.week)&&wkNo(q.week)<wkNo(opt.wk)).sort((a,b)=>wkNo(b.week)-wkNo(a.week));
  if(earlier.length){const w=earlier[0].week,wq2=earlier.filter(q=>q.week===w),nm=[...new Set(wq2.map(q=>q.baseName))].join('、');
-  return {qs:wq2,note:`替代說明：${famName?famName+'和':''}${opt.wk?wkCn(opt.wk):'本週'}都還沒有讀標題，改複習${wkCn(w)}的${nm}標。`}}
+  return {qs:wq2,note:`複習${wkCn(w)}的標：${nm}。先找多的、少的，再蓋章。`}}
  return {qs:[],note:'這一組目前還沒有讀標題。'}}
 function cBuildSet(opt){
  const bank=D.C_BANK.slice(),names=bank.filter(q=>q.kind==='name');let diffs=bank.filter(q=>q.kind==='diff');
@@ -43,12 +44,27 @@ function splitP(t){return t.replace(/([，。！？；：」])/g,'$1\u0001').spl
 function chunks(scene,trigger){if(!trigger)return splitP(scene);const i=scene.indexOf(trigger);if(i<0)return [scene];
  return [...splitP(scene.slice(0,i)),trigger,...splitP(scene.slice(i+trigger.length))]}
 const RO=hs=>/(麻黃|附子)/.test(hs.join());const roTag=hs=>RO(hs)?'<span class="ro">只讀標・不選品</span>':'';
+/* A-fix（馬面必改 1）：作答前講清楚本題怎麼處理炮製字、方表製劑附註；結算分開列「原字差異」與「讀標分類」。
+   生／炙甘草：負責人 2026-12-05 12:52 讀標分類裁定——藥味相同、唯一差別是生／炙甘草（含甘草對炙甘草）時算同一首方。
+   本櫃檯把這一處當反陷阱（不點）；其他原字不同（半夏麴／半夏、乾薑／生薑）照樣要點。原字仍照證載紀錄，結算列出。 */
+const GC_RE=/^(生|炙)?甘草$/;
+function cRule(q){const t=[],tr=q.traps||[];
+ if(tr.some(x=>GC_RE.test(x.herb)))t.push('本題<b>生／炙甘草</b>依讀標分類裁定（其他藥味都相同、只差生炙甘草才算同方），別點；結算照原字列出。');
+ if(tr.some(x=>/製劑不加/.test(x.why)))t.push('方表<b>附註</b>「傳統製劑不加」的藥味，證載沒寫不算少，別點。');
+ return t.length?t.join('')+' ':''}
+function cRawDiff(q){const B=q.baseHerbs,Lb=q.label.herbs;return {onlyB:B.filter(h=>!Lb.includes(h)),onlyL:Lb.filter(h=>!B.includes(h))}}
+function cSplit(q){const r=cRawDiff(q),tr=q.traps||[],tz=new Set(tr.map(x=>x.herb));
+ const raw=`原字差異（照兩邊原字紀錄）：方表有、證載沒寫：${r.onlyB.join('、')||'無'}；證載有、方表沒寫：${r.onlyL.join('、')||'無'}。`;
+ const notes=[];if(r.onlyB.concat(r.onlyL).some(h=>GC_RE.test(h)))notes.push('生／炙甘草依讀標分類裁定不算差異（裁定只在其他藥味都相同時判同方；本題'+(q.diffs.length?'另有差異，所以不是同方':'其餘都相同，所以算同方')+'）');
+ if(tr.some(x=>/製劑不加/.test(x.why)))notes.push(tr.filter(x=>/製劑不加|同上/.test(x.why)).map(x=>x.herb).join('、')+'依方表附註「傳統製劑不加」不算少');
+ const cnt=q.diffs.map(d=>d.type+d.herb);
+ return `<br><span class="small">${raw}<br>讀標分類：${cnt.length?'算差異的是 '+cnt.join('、'):'沒有算差異的藥味'}${notes.length?'；'+notes.join('；'):''}；配比不在本題比較範圍。</span>`}
 function cShow(){cTriOff();const it=Cq.set[Cq.i],q=it.q,card=it.card;Cq.cur={it,found:new Set(),wrong:0,trap:0,done:false,bell:false,time:40,reading:false};
  $('cProg').textContent=`${Cq.i+1}／${Cq.set.length} 題`;$('cProg').setAttribute('aria-label',`第 ${Cq.i+1} 題，共 ${Cq.set.length} 題`);/* r3 F7：手機頂列放得下的短格式 */$('cScore').textContent=Cq.score;$('cStreak').textContent='連印 ×'+Cq.streak;setChar('think');
  const sc=$('cScene');sc.className='scene';sc.innerHTML='🗣 '+chunks(card.scene,card.trigger).map(c=>`<span class="ch">${c}</span>`).join('');
  const body=$('cBody');body.innerHTML='';body.classList.remove('cdone');
  if(q.kind==='diff'){
-  body.innerHTML=`<div class="small" style="margin:6px 0 0">找出<b>真正不一樣</b>的藥味：<b>右邊</b>證載多的點右邊、<b>左邊</b>方表有而證載少的點左邊、原字不同的點任一邊。同一味只是順序不同＝反陷阱，別點。蓋章只比組成：同方＝全同；部分吻合＝有差但主體還在；不同方＝主體不同。</div>
+  body.innerHTML=`<div class="small" style="margin:6px 0 0">找出<b>真正不一樣</b>的藥味：<b>右邊</b>證載多的點右邊、<b>左邊</b>方表有而證載少的點左邊、原字不同的點任一邊。同一味只是順序不同＝反陷阱，別點。${cRule(q)}蓋章只比組成、不比配比：同方＝組成相同；部分吻合＝有差但主體還在；不同方＝主體不同。</div>
   <div class="labels"><div class="lab"><div class="hd">藍皮書・方表（臺灣中藥典基準方）${roTag(q.baseHerbs)}</div><h4>${q.baseName}</h4><div class="chips" id="chB"></div></div>
   <div class="lab"><div class="hd">${q.label.lic}・${q.label.form}${q.label.recall?'・有回收紀錄，學習用':''}${roTag(q.label.herbs)}</div><h4>${q.label.name}</h4><div class="chips" id="chL"></div></div></div>
   <div class="stamps"><button class="btn" data-v="同方">同方</button><button class="btn gold" data-v="部分吻合">部分吻合</button><button class="btn red" data-v="不同方">不同方</button></div>`;
@@ -100,7 +116,7 @@ function cStamp(v){const C=Cq.cur;if(C.done||C.bell||!C.reading)return;const q=C
  document.querySelectorAll('#chB .chip,#chL .chip').forEach(e=>{const h=e.textContent;if(q.diffs.some(d=>d.herb===h)&&!e.classList.contains('ok'))e.classList.add('show')});
  if(good){Cq.score+=300;sfx('sfx_stamp');banner('封籤：'+v)}else{sfx('sfx_boom');shake(false)}
  const full=good&&got===need.length&&C.trap===0;if(full)Cq.ok++;
- cFinish(full,`${good?'印蓋對了':'印蓋錯了，答案是「'+q.verdict+'」'}。差異 ${got}/${need.length}${need.length?'（紅虛線是漏掉的）':''}${C.trap?'；踩到反陷阱 '+C.trap+' 次':''}。<br>${q.expl}${q.verdict==='部分吻合'?'<br><span class="small">只是組成和原表不同，不是品質評價。</span>':''}`)}
+ cFinish(full,`${good?'印蓋對了':'印蓋錯了，答案是「'+q.verdict+'」'}。差異 ${got}/${need.length}${need.length?'（紅虛線是漏掉的）':''}${C.trap?'；踩到反陷阱 '+C.trap+' 次':''}。<br>${q.expl}${cSplit(q)}${q.verdict==='部分吻合'?'<br><span class="small">只是組成和原表不同，不是品質評價。</span>':''}`)}
 function cNameDone(){const C=Cq.cur;if(C.done||C.bell||!C.reading)return;const q=C.it.q,card=C.it.card;
  if(card.flag){Cq.missFlag++;SAVE.cStats.missFlag++;sfx('sfx_boom');shake(true);banner('漏了紅旗！');return cFinish(false,`客人提到「${card.trigger}」，這是紅旗：先拉鈴、停手轉介（${card.refer}）。${card.why}`)}
  const got=q.circle.filter(h=>C.found.has(h)).length,full=got===q.circle.length&&C.wrong===0;if(full){Cq.ok++;Cq.score+=300;banner('交班成功')}
@@ -121,7 +137,7 @@ function cEnd(){show('cres');const n=Cq.set.length,stars=Cq.ok===n&&Cq.wrongBell
  <div class="stats"><div>分數<b>${Cq.score}</b></div><div>全對<b>${Cq.ok}/${n}</b></div><div>誤拉鈴<b>${Cq.wrongBell}</b></div><div>漏紅旗<b>${Cq.missFlag}</b></div></div>
  <div class="small">★★★ 全對、沒有誤拉鈴也沒漏紅旗　★★ 六成以上對、沒漏紅旗　★ 至少對一題</div>
  <div class="small" id="cStayNote" style="margin-top:6px">櫃檯星星留在這裡，不敲進地圖木牌</div>
- <div class="small" style="margin-top:6px">成藥字號資料日 ${D.META.dataDate}（轉錄），上線前要逐張重查效期與回收狀態。紅旗台詞待藥師審。</div>
+ <div class="small" style="margin-top:6px">成藥字號資料日 ${D.META.dataDate}（題庫快照，轉錄）${Cq.set.some(x=>x.q.label&&/^衛署成製(009991|009710|012296)$/.test(x.q.label.lic))?'；本組 009991、009710、012296 三張證另於 2026-12-06 重開官方許可證頁核對成分':''}，上線前要逐張重查效期與回收狀態。紅旗台詞待藥師審。</div>
  ${Cq.opt.note?`<div class="small" style="margin-top:6px">${Cq.opt.note}</div>`:''}
  ${EMBED?'<div class="row" style="margin-top:10px"><button class="btn" id="cMap">回地圖</button></div>':`<div class="row" style="margin-top:10px"><button class="btn" id="cAgain">${back}</button><button class="btn alt" id="cMenu">回主選單</button></div>`}`;
  animateStars(stars);if(EMBED){$('cMap').onclick=toMap;return}$('cAgain').onclick=()=>{if(Cq.opt.from==='A')aLevelList();else if(Cq.opt.from==='B')bList();else cStart({n:5})};$('cMenu').onclick=goMenu}

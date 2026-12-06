@@ -1,7 +1,7 @@
 {
- "version": "r4-herbs-final-crosschecked",
+ "version": "r5A-herbs-169-196",
  "generated": "2026-12-06",
- "stage": "final-crosschecked",
+ "stage": "final-crosschecked（r4 四首）＋r5-A 新增 169／196 待審",
  "legend": {
   "L1": "臺灣中藥典原文",
   "L2": "古籍／權威方解或官方標準原文",
@@ -128,6 +128,46 @@
    "xw_note": "臺灣中藥典未收載；參照中國地方標準，無法確認",
    "xw_src": "重慶市《中藥飲片炮製規範及標準》〈六神曲〉印刷頁193／PDF 第207頁，待官方複核。https://yaojianju.cq.gov.cn/zwgk_n2104/zfxxgkml/zcwjn2104/qtwjn2104/202204/P020220424552289378125.pdf#page=207｜2026-12-06 楚江王以 curl 重開該 PDF 回 404、牛頭直讀回 403：無法獨立核對，卡面降為 L4。",
    "gn": "消食健胃。"
+  },
+  "藿香": {
+   "xw": "辛，微溫｜歸肺、脾、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈藿香〉印刷頁434（個論起頁433，PDF 第594頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=594",
+   "gn": "祛暑解表，化濕和胃。"
+  },
+  "澤瀉": {
+   "xw": "甘、淡，寒｜歸腎、膀胱經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈澤瀉〉印刷頁400（個論起頁399，PDF 第560頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=560",
+   "gn": "利水滲濕，清腎火。"
+  },
+  "豬苓": {
+   "xw": "甘、淡，平｜歸腎、膀胱經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈豬苓〉印刷頁398（個論起頁397，PDF 第558頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=558",
+   "gn": "利水滲濕。"
+  },
+  "肉桂": {
+   "xw": "辛、甘，大熱｜歸腎、脾、心、肝經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈肉桂〉印刷頁134（個論起頁133，PDF 第294頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=294",
+   "gn": "溫補命門火，引火歸原，溫中益脾，溫經散寒止痛。"
+  },
+  "甘草": {
+   "xw": "甘，平｜歸心、肺、脾、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈甘草〉印刷頁90（個論起頁88，PDF 第250頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=250",
+   "gn": "補脾和胃益氣，潤肺止咳祛痰，緩急止痛，緩和藥性，調和諸藥。"
   }
  },
  "pairs": {
@@ -390,6 +430,252 @@
     "status": "無法確認",
     "note": "港浸大方解表（F00176）直讀 403，牛頭未能讀到原表；安徽中醫藥大學教學大綱只寫「配以神曲、莱菔子等」，未列臣佐。卡面不標君臣，改以汪昂原句說明角色。"
    }
+  },
+  "buhuanjin": {
+   "厚朴": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "行氣除脹，也幫忙去濕",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈厚朴〉印刷頁202（個論起頁200，PDF 第362頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=362，功能「燥濕消痰，下氣除滿」＋臺灣中藥典第四版通則〈基準方〉169〈不換金正氣散〉印刷頁125效能「行氣化濕，和胃止嘔」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=147",
+    "status": "ok",
+    "note": "《醫方集解》只寫「平胃散加藿香、半夏」＝不換金正氣散，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。"
+   },
+   "藿香": {
+    "role": null,
+    "role_L": null,
+    "mnemo_quote": "本方加藿香、半夏，名藿香平胃散，又名不換金正氣散",
+    "mnemo_src": "汪昂《醫方集解》消導之劑第十六〈平胃散〉附方 https://www.theqi.com/cmed/oldbook/book6/b6_16.html",
+    "func": "化濕和胃，平胃散沒有這一味",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈藿香〉印刷頁434（個論起頁433，PDF 第594頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=594，功能「祛暑解表，化濕和胃」＋臺灣中藥典第四版通則〈基準方〉169〈不換金正氣散〉印刷頁125效能「行氣化濕，和胃止嘔」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=147",
+    "status": "ok",
+    "note": "《醫方集解》只寫「平胃散加藿香、半夏」＝不換金正氣散，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。",
+    "role_quote": null,
+    "role_src": null
+   },
+   "陳皮": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "理氣調中，幫脾胃運化",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈陳皮〉印刷頁314（個論起頁312，PDF 第474頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=474，功能「理氣，調中，燥濕，化痰」＋臺灣中藥典第四版通則〈基準方〉169〈不換金正氣散〉印刷頁125效能「行氣化濕，和胃止嘔」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=147",
+    "status": "ok",
+    "note": "《醫方集解》只寫「平胃散加藿香、半夏」＝不換金正氣散，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。"
+   },
+   "半夏": {
+    "role": null,
+    "role_L": null,
+    "mnemo_quote": "本方加藿香、半夏，名藿香平胃散，又名不換金正氣散",
+    "mnemo_src": "汪昂《醫方集解》消導之劑第十六〈平胃散〉附方 https://www.theqi.com/cmed/oldbook/book6/b6_16.html",
+    "func": "降逆止嘔，平胃散沒有這一味",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈半夏〉印刷頁85（個論起頁84，PDF 第245頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=245，功能「燥濕化痰，降逆止嘔，消痞散結」＋臺灣中藥典第四版通則〈基準方〉169〈不換金正氣散〉印刷頁125效能「行氣化濕，和胃止嘔」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=147",
+    "status": "ok",
+    "note": "《醫方集解》只寫「平胃散加藿香、半夏」＝不換金正氣散，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。",
+    "role_quote": null,
+    "role_src": null
+   },
+   "蒼朮": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "燥濕健脾，去濕的主力之一",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈蒼朮〉印刷頁375（個論起頁374，PDF 第535頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=535，功能「燥濕健脾，發汗，祛風濕」＋臺灣中藥典第四版通則〈基準方〉169〈不換金正氣散〉印刷頁125效能「行氣化濕，和胃止嘔」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=147",
+    "status": "ok",
+    "note": "《醫方集解》只寫「平胃散加藿香、半夏」＝不換金正氣散，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。"
+   },
+   "炙甘草": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "補脾和胃，調和方中各藥",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草，印刷頁92／PDF 第286頁（右欄），已公告、尚未生效（116-07-01 生效）。https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html ｜第四版〈甘草〉個論〔未記載〕炙甘草炮製品。｜交叉比對：《中華人民共和國藥典》2020 年版一部〈炙甘草〉性味歸經、功能字句相同（轉錄頁，待官方複核）https://www.bopuyun.com/book/item/57178?zch=lvGAb9，功能「補脾和胃，益氣復脈」＋臺灣中藥典第四版通則〈基準方〉169〈不換金正氣散〉印刷頁125效能「行氣化濕，和胃止嘔」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=147",
+    "status": "ok",
+    "note": "《醫方集解》只寫「平胃散加藿香、半夏」＝不換金正氣散，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。炙甘草功能取第五版（已公告、尚未生效）〈甘草〉【炮製品】，第四版〔未記載〕。"
+   },
+   "生薑": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "溫中止嘔，搭配大棗和中",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈生薑〉印刷頁414（個論起頁413，PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574，功能「發汗解表，溫中止嘔，溫肺止咳化飲」＋臺灣中藥典第四版通則〈基準方〉169〈不換金正氣散〉印刷頁125效能「行氣化濕，和胃止嘔」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=147",
+    "status": "ok",
+    "note": "《醫方集解》只寫「平胃散加藿香、半夏」＝不換金正氣散，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。"
+   },
+   "大棗": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "補中益氣，搭配生薑和中",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈大棗〉印刷頁13（個論起頁12，PDF 第173頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=173，功能「補中益氣，養血安神」＋臺灣中藥典第四版通則〈基準方〉169〈不換金正氣散〉印刷頁125效能「行氣化濕，和胃止嘔」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=147",
+    "status": "ok",
+    "note": "《醫方集解》只寫「平胃散加藿香、半夏」＝不換金正氣散，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。"
+   }
+  },
+  "weiling": {
+   "蒼朮": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "燥濕健脾，平胃散這一支的主力",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈蒼朮〉印刷頁375（個論起頁374，PDF 第535頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=535，功能「燥濕健脾，發汗，祛風濕」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。"
+   },
+   "厚朴": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "行氣除脹，幫忙化滯",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈厚朴〉印刷頁202（個論起頁200，PDF 第362頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=362，功能「燥濕消痰，下氣除滿」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。"
+   },
+   "陳皮": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "理氣調中，幫脾胃運化",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈陳皮〉印刷頁314（個論起頁312，PDF 第474頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=474，功能「理氣，調中，燥濕，化痰」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。"
+   },
+   "白朮": {
+    "role": null,
+    "role_L": null,
+    "mnemo_quote": "本方合平胃散，名胃苓湯",
+    "mnemo_src": "汪昂《醫方集解》利濕之劑〈五苓散〉附方 https://www.theqi.com/cmed/oldbook/book6/b6_12.html",
+    "func": "補氣健脾，燥濕利水",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈白朮〉印刷頁95（個論起頁93，PDF 第255頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=255，功能「補氣健脾，燥濕利水，止汗，安胎」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。",
+    "role_quote": null,
+    "role_src": null
+   },
+   "茯苓": {
+    "role": null,
+    "role_L": null,
+    "mnemo_quote": "本方合平胃散，名胃苓湯",
+    "mnemo_src": "汪昂《醫方集解》利濕之劑〈五苓散〉附方 https://www.theqi.com/cmed/oldbook/book6/b6_12.html",
+    "func": "利水滲濕，兼益脾和胃",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈茯苓〉印刷頁270（個論起頁269，PDF 第430頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=430，功能「利水滲濕，益脾和胃，寧心安神」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。",
+    "role_quote": null,
+    "role_src": null
+   },
+   "澤瀉": {
+    "role": null,
+    "role_L": null,
+    "mnemo_quote": "本方合平胃散，名胃苓湯",
+    "mnemo_src": "汪昂《醫方集解》利濕之劑〈五苓散〉附方 https://www.theqi.com/cmed/oldbook/book6/b6_12.html",
+    "func": "利水滲濕",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈澤瀉〉印刷頁400（個論起頁399，PDF 第560頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=560，功能「利水滲濕，清腎火」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。",
+    "role_quote": null,
+    "role_src": null
+   },
+   "豬苓": {
+    "role": null,
+    "role_L": null,
+    "mnemo_quote": "本方合平胃散，名胃苓湯",
+    "mnemo_src": "汪昂《醫方集解》利濕之劑〈五苓散〉附方 https://www.theqi.com/cmed/oldbook/book6/b6_12.html",
+    "func": "利水滲濕",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈豬苓〉印刷頁398（個論起頁397，PDF 第558頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=558，功能「利水滲濕」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。",
+    "role_quote": null,
+    "role_src": null
+   },
+   "甘草": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "補脾和胃，調和方中各藥（方表寫甘草，不是炙甘草）",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈甘草〉印刷頁90（個論起頁88，PDF 第250頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=250，功能「補脾和胃益氣，潤肺止咳祛痰，緩急止痛，緩和藥性，調和諸藥」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。"
+   },
+   "肉桂": {
+    "role": null,
+    "role_L": null,
+    "mnemo_quote": "本方合平胃散，名胃苓湯",
+    "mnemo_src": "汪昂《醫方集解》利濕之劑〈五苓散〉附方 https://www.theqi.com/cmed/oldbook/book6/b6_12.html",
+    "func": "溫中益脾（方表寫肉桂，不是桂枝）",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈肉桂〉印刷頁134（個論起頁133，PDF 第294頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=294，功能「溫補命門火，引火歸原，溫中益脾，溫經散寒止痛」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。五苓散基準方 136 寫桂枝（第四版印刷頁 123），胃苓湯 196 寫肉桂。",
+    "role_quote": null,
+    "role_src": null
+   },
+   "生薑": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "溫中止嘔；方表註明傳統製劑不加",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈生薑〉印刷頁414（個論起頁413，PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574，功能「發汗解表，溫中止嘔，溫肺止咳化飲」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。方表註「傳統製劑不加生薑、大棗」。"
+   },
+   "大棗": {
+    "role": null,
+    "role_L": null,
+    "role_quote": null,
+    "role_src": null,
+    "func": "補中益氣；方表註明傳統製劑不加",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈大棗〉印刷頁13（個論起頁12，PDF 第173頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=173，功能「補中益氣，養血安神」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
+    "status": "ok",
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。方表註「傳統製劑不加生薑、大棗」。"
+   }
   }
  },
  "lists": {
@@ -397,12 +683,15 @@
    "炙甘草：第四版〈甘草〉個論〔未記載〕炙甘草炮製品（印刷頁88–90 只收原藥材與【飲片】甘草）；第五版〈甘草〉【炮製品】炙甘草已收載（印刷頁92），已公告、尚未生效。",
    "神麴：第四版、第五版均〔未收載〕單味個論（thp4.txt／thp5.txt 查「神麴、神麯、神曲、六神」，只見於〈基準方〉處方欄）。",
    "四君子湯／生薑、大棗：《醫方集解》組成有薑三片、棗二枚，方解君臣佐使只分給參、朮、苓、草；《成方便讀》寫「引以薑、棗，大和營衛」，無君臣字樣。卡面不標君臣，功能為 L3 分析。",
-   "平胃散／生薑、大棗：《醫方集解》只寫「加薑、棗煎」，《醫宗金鑑》柯琴集注未提薑棗；現代方解表 403 未讀到。卡面不標君臣，功能為 L3 分析。"
+   "平胃散／生薑、大棗：《醫方集解》只寫「加薑、棗煎」，《醫宗金鑑》柯琴集注未提薑棗；現代方解表 403 未讀到。卡面不標君臣，功能為 L3 分析。",
+   "不換金正氣散（169）八味的君臣佐使：《醫方集解》消導之劑〈平胃散〉附方只寫「本方加藿香、半夏，名藿香平胃散，又名不換金正氣散」；中藥典基準方只列處方、效能、適應症。牛頭 2026-12-06 未找到可回查的本方君臣原文（PubMed 查本方 0 筆）。卡面全部標「分析」L3。",
+   "胃苓湯（196）十一味的君臣佐使：《醫方集解》利濕之劑〈五苓散〉附方只寫「本方合平胃散，名胃苓湯」；出典《中國醫學大辭典》牛頭未取得原書頁。卡面全部標「分析」L3。"
   ],
   "部分吻合": [
    "炙甘草性味歸經：取第五版〈甘草〉【炮製品】炙甘草原文（已公告、尚未生效）；與中國藥典 2020 年版〈炙甘草〉字句相同（轉錄頁，待官方複核）；現行第四版未記載。",
    "四君子湯／炙甘草：汪昂列使，但原文寫「甘草」；基準方 006 用炙甘草。",
-   "平胃散／厚朴：柯琴列佐（已核原文）；現代教材多列臣（原表 403 未讀到）。卡面採佐。"
+   "平胃散／厚朴：柯琴列佐（已核原文）；現代教材多列臣（原表 403 未讀到）。卡面採佐。",
+   "胃苓湯／生薑、大棗：方表列入處方，但同欄註「傳統製劑不加生薑、大棗」（第四版印刷頁 128、第五版 150 同文）。卡上照方表列兩味，易寫錯欄寫明這條註記。"
   ],
   "無法確認": [
    "神麴性味歸經（辛、甘，溫；歸脾、胃經）：證據不足。馬面引重慶市《中藥飲片炮製規範及標準》〈六神曲〉印刷頁193，牛頭 2026-12-06 直讀該 PDF 回傳 403，未能獨立核對；兩版中藥典均〔未收載〕。要補：可開啟的該頁截圖或下載檔，或另一份官方飲片標準（例：其他省市炮製規範）交叉比對。卡面需標「非臺灣中藥典，待官方複核」。",
