@@ -19,13 +19,14 @@ function bStart(i){clearTimers();const F=bFamilies()[i];
  show('bplay');$('bMsg').classList.remove('grow');showChar(true);setChar('think');$('bFam').textContent=F.name;bRound();SAVE.plays.B++;persist()}
 function bHud(){$('bScore').textContent=B.score;$('bMe').textContent='你 '+'●'.repeat(B.meWins)+'○'.repeat(3-B.meWins)+'　'+'♥'.repeat(B.hearts)+'♡'.repeat(3-B.hearts);$('bBoss').textContent='關主 '+'●'.repeat(B.bossWins)+'○'.repeat(3-B.bossWins);$('bStreak').textContent='連勝 ×'+B.streak}
 function bRound(){B.round++;B.target=pick(B.F.formulas);B.order=shuffle(FORM[B.target].need);B.revealed=[];B.allIn=false;B.idAt=null;B.locked=false;B.rivalAt=null;
- const pot=$('bPot');pot.innerHTML='';for(let k=0;k<POT;k++){const d=document.createElement('div');d.className='pslot';d.id='ps'+k;pot.appendChild(d)}
+ B.pot=Math.max(POT,...B.F.formulas.map(x=>FORM[x].need.length));   // r5-F：防風通聖散 19 味、雙解散 17 項，爐格依家族最多味數（其餘家族仍 14 格）
+ const pot=$('bPot');pot.innerHTML='';pot.classList.toggle('big',B.pot>14);for(let k=0;k<B.pot;k++){const d=document.createElement('div');d.className='pslot';d.id='ps'+k;pot.appendChild(d)}
  const ch=$('bChoices');ch.innerHTML='';shuffle(B.F.formulas).forEach(id=>{const b=document.createElement('button');b.className='btn';b.textContent=FORM[id].n;b.onclick=()=>bPress(id,b);ch.appendChild(b)});
- $('bBell').textContent='';$('bExplain').innerHTML='';let ro=$('bRO');if(!ro){ro=document.createElement('div');ro.id='bRO';ro.className='robar';$('bPot').before(ro)}{const mh=B.F.formulas.some(x=>FORM[x].need.includes('麻黃'));ro.innerHTML=B.F.readOnly?'⚠ 這座擂台有含附子類的方：只讀標、不選品。':mh?'<div class="mhs">⚠ 這座擂台有含麻黃的方：慢性病、孕哺或在用藥，先問醫師或藥師'+lchip('L3')+'</div><div class="mhs">已吃含擬麻黃鹼的感冒藥，先別自行併用'+lchip('L3')+'</div><button class="btn alt mhfull" id="bMhFull" type="button">完整提醒（暫停）</button>':'';if(mh)$('bMhFull').onclick=bMhFull;ro.style.display=(B.F.readOnly||mh)?'':'none';}$('bNext').classList.add('hidden');
+ $('bBell').textContent='';$('bExplain').innerHTML='';let ro=$('bRO');if(!ro){ro=document.createElement('div');ro.id='bRO';ro.className='robar';$('bPot').before(ro)}{const mh=B.F.formulas.some(x=>FORM[x].need.includes('麻黃'));ro.innerHTML=B.F.readOnly?'⚠ 這座擂台有含附子類的方：只讀標、不選品。':mh?'<div class="mhs">⚠ 這座擂台有含麻黃的方：慢性病、孕哺或在用藥，先問醫師或藥師'+lchip('L3')+'</div><div class="mhs">已吃含擬麻黃鹼的感冒藥，先別自行併用'+lchip('L3')+'</div><div class="mhrow">'+(B.F.formulas.some(x=>FORM[x].need.includes('大黃'))?'<div class="mhs xia">⚠ 含瀉下藥大黃、芒硝：藥典列孕婦慎用'+lchip('L1')+'</div>':'')+'<button class="btn alt mhfull" id="bMhFull" type="button">完整提醒（暫停）</button></div>':'';if(mh)$('bMhFull').onclick=bMhFull;ro.style.display=(B.F.readOnly||mh)?'':'none';}$('bNext').classList.add('hidden');
  bMsg(`第 ${B.round} 局：藥一味一味落進爐。看到能分家的那一味再按！太早按，猜中也只算 10 分。`);bHud();
  B.speed=Math.max(900,1400-B.round*60);B.tick=every(bDrop,B.speed);later(bDrop,600)}
 function bMhFull(){const live=B&&!B.over&&!B.locked;if(live)clearTimers();
- openModal('<h2>含麻黃・完整提醒</h2><div class="mhfull-list">'+mhSafeHtml(B.F.formulas)+'</div><div class="small">L3＝依公告推導、待專業審稿；L2＝官方方頁。完整出處在主遊戲附錄〈含麻黃安全提醒〉。這是讀標練習，不是替人選藥。</div>'+(live?'<div class="small">看提醒時擂台暫停，按「知道了」繼續。</div>':''));
+ openModal('<h2>含麻黃・完整提醒</h2><div class="mhfull-list">'+mhSafeHtml(B.F.formulas)+'</div><div class="small">L1＝藥典原文；L2＝官方方頁或仿單；L3＝依公告推導、待專業審稿。完整出處在主遊戲附錄〈含麻黃安全提醒〉'+(B.F.formulas.includes('109')?'與〈防風通聖散安全說明〉':'')+'。這是讀標練習，不是替人選藥。</div>'+(live?'<div class="small">看提醒時擂台暫停，按「知道了」繼續。</div>':''));
  $('mClose').onclick=()=>{closeModal();if(live&&B&&!B.over&&!B.locked){B.tick=every(bDrop,B.speed);if(B.idAt!==null)B.rivalAt=later(()=>{if(!B.locked)bRivalWins()},900+Math.random()*1500)}}}
 function bMsg(t){const e=$('bMsg');e.textContent=t;fitMsg(e)}   // B-fix：同 aMsg，放不下就長高、不裁字
 function bDrop(){if(!B||B.over||B.locked)return;
@@ -37,7 +38,7 @@ function bPress(id,btn){if(!B||B.over||B.locked)return;const cands=bCands();
  if(cands.length>1){ // 太早
   if(id===B.target){B.early++;SAVE.bStats.early++;B.score+=10;sfx('sfx_pick');floatTxt(...rel(btn),'+10 猜的','bad');bMsg('猜中了，但證據還不夠（還有其他兄弟方也說得通），只給 10 分，這局也不算你贏。關主：「猜的不算本事。」');bResolve(true,10,true)}
   else{bWrong(btn,'還沒到能分家的味就亂按，而且按錯了。')}return}
- if(id===B.target){const k=B.revealed.length;const pts=Math.round(100*(POT-k)/POT*Math.min(2,1+.1*B.streak));B.score+=pts;B.streak++;
+ if(id===B.target){const k=B.revealed.length;const pts=Math.round(100*(B.pot-k)/B.pot*Math.min(2,1+.1*B.streak));B.score+=pts;B.streak++;
   sfx('sfx_combo',B.streak);sparks(...rel(btn),30,'#ffd36b');floatTxt(...rel(btn),'+'+pts,'good');shake(false);bResolve(true,pts,false)}
  else bWrong(btn,'證據已經夠了，但按錯方。')}
 function bWrong(btn,why){B.hearts--;B.streak=0;sfx('sfx_boom');shake(true);smoke(...rel(btn));setChar('sad',true);banner('炸爐！');btn.disabled=true;bMsg(why+'爐壁少一格。');bHud();

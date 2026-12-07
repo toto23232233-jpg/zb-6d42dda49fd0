@@ -117,6 +117,9 @@ textarea{width:100%;font-family:inherit;font-size:16px;border:2px solid #8a5a2b;
 .vs{display:flex;align-items:center;gap:8px;font-size:17px}
 .vs .side{flex:1;background:#fff6e0;border:3px solid #8a5a2b;border-radius:12px;padding:4px 8px}
 .pot{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#5a3a1a;border-radius:14px;padding:8px;border:3px solid #3a2410}
+/* r5-F：b8 防風通聖對雙解 19 格 → 7 欄 3 列（和 14 格同高，375×667 選項鈕不被擠出畫面）；三字藥名 15px 可換行 */
+.pot.big{grid-template-columns:repeat(7,1fr);gap:4px;padding:6px}
+.pot.big .pslot{font-size:15px;padding:1px}
 .pslot{min-height:44px;border-radius:8px;background:#7a5634;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1.2;color:#fff6e0;text-align:center;overflow-wrap:anywhere;padding:2px}
 .pslot.on{background:linear-gradient(#fff8e8,#f0dcb4);color:#3a2010;animation:drop .3s}
 .pslot.key{background:#ffe08a;box-shadow:0 0 0 3px #e2541c}
@@ -231,3 +234,8 @@ textarea{width:100%;font-family:inherit;font-size:16px;border:2px solid #8a5a2b;
 .robar .mhs{font-size:15px;line-height:1.35}
 .robar .mhfull{min-height:44px;min-width:44px;font-size:15px;padding:4px 12px;margin:4px 0 0}
 .mhcard .mhs,.mhfull-list .mhs{font-size:15px;line-height:1.4;margin:4px 0;color:#8a2a0e}
+
+/* r5-F：b8 瀉下提醒和「完整提醒」鈕同一列（不加高提醒條；375×667 選項鈕不被擠出） */
+.robar .mhrow{display:flex;align-items:center;gap:8px}
+.robar .mhrow .xia{flex:1;min-width:0}
+.robar .mhrow .mhfull{flex:none}

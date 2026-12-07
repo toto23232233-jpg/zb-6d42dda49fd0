@@ -84,7 +84,11 @@ const mhTag=hs=>hs.includes('麻黃')?MH_TAG:'';
 /* D-fix（馬面 D-xcheck 必改 2）：擂台內可直接看到併用提醒。文字同主遊戲 tools/formulas-cold.json 的 safety（葛根湯 025、十神湯 102），
    通用兩行 L3（依公告推導、待專業審稿）；十神湯專屬慎服 L2（中醫藥司方頁）。完整出處在主遊戲附錄 sources.html#cold-safety。 */
 const MH_SAFE={all:[['含麻黃：慢性病（高血壓、心臟病、甲狀腺、攝護腺）、孕哺或在用藥，先問醫師或藥師','L3'],['已吃含擬麻黃鹼的感冒藥，先別自行併用，帶藥盒請藥師確認','L3']],
- '102':[['十神湯官方提醒：高血壓、心臟病、體虛多汗者慎服','L2']]};
+ '102':[['十神湯官方提醒：高血壓、心臟病、體虛多汗者慎服','L2']],
+ /* r5-F（負責人 2026-12-08 01:37 第 3 點；依馬面 F-content 必改 6–8）：防風通聖散 109、雙解散 109s。文字同主遊戲 tools/formulas-cold.json 的 safety；
+    藥典原文 L1、日本同名製劑仿單 L2、合併句與套用到雙解散 L3；本方新句待專業審稿。完整出處在主遊戲附錄 sources.html#fangfeng-f。 */
+ '109':[['防風通聖散含大黃、芒硝：藥典列孕婦慎用，大黃另列哺乳期慎用','L1'],['若持續腹瀉，另須留意電解質流失','L3'],['日本同名製劑仿單列肝功能異常、黃疸、間質性肺炎等重大副作用，頻度未明','L2']],
+ '109s':[['雙解散仍含甘草：假性醛固酮症風險還在，留意血鉀、血壓','L3'],['雙解散仍含梔子：防風通聖散製劑仿單的長期使用警語，這裡同樣要留意','L3']]};
 const lchip=lv=>`<span class="lchip" aria-label="證據等級 ${lv}">${lv}</span>`;
 function mhSafeLines(ids){const mh=ids.filter(x=>FORM[x].need.includes('麻黃'));if(!mh.length)return [];return MH_SAFE.all.concat(...mh.map(x=>MH_SAFE[x]||[]))}
 function mhSafeHtml(ids,cls){return mhSafeLines(ids).map(([t,l])=>`<div class="${cls||'mhs'}">${t}${lchip(l)}</div>`).join('')}

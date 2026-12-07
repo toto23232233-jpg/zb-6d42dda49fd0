@@ -72,7 +72,7 @@ function showAsk(){const w=$('aBoardWrap');let box=$('aAsk');if(!box){box=docume
  box.innerHTML=`<div class="aq-t">先問：「${G.cur.n}」方表寫哪一個？</div>`+G.ask.pairs.map((p,i)=>`<div class="aq-row" data-i="${i}">`+p.opts.map(h=>`<button type="button" class="btn alt askb${p.ok?(h===p.right?' ok':''):''}" data-i="${i}" data-h="${h}"${p.ok?' disabled':''}>${p.ok&&h===p.right?'✔ ':''}${h}</button>`).join('')+'</div>').join('')+
   `<div class="aq-s">只有方表原字算對；點錯扣爐壁。</div>`;
  box.querySelectorAll('.askb').forEach(b=>b.addEventListener('click',()=>askTap(b)));
- aMsg(`拆屏：先問兩組易混原字，再照方表${G.segs.length>1?'一段一段':'整張'}點藥。`)}
+ aMsg(`${G.L.mh&&G.round===0?`${G.L.pool.filter(x=>FORM[x].need.includes('麻黃')).map(x=>FORM[x].n).join('、')}含麻黃，用前先問醫師或藥師。`:''}拆屏：先問兩組易混原字，再照方表${G.segs.length>1?'一段一段':'整張'}點藥。`)}   // r5-F：A13 有先問屏，含麻黃提醒併進這句（不被蓋掉）
 function askTap(b){if(!G||G.over||!G.ask)return;const p=G.ask.pairs[+b.dataset.i],h=b.dataset.h;if(p.ok||b.disabled)return;
  if(h===p.right){p.ok=true;sfx('sfx_slot');b.classList.add('ok');b.textContent='✔ '+h;b.parentElement.querySelectorAll('.askb').forEach(x=>{x.disabled=true});aMsg(`對：方表寫「${h}」。`);
   if(G.ask.pairs.every(x=>x.ok))later(()=>{if(!G||G.over)return;G.ask=null;$('aAsk').hidden=true;$('aBoardWrap').classList.remove('asking');G.lock=false;renderSlots();sizeBoard();
