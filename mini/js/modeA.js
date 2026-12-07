@@ -6,11 +6,16 @@ function aGrid(){const q=(QP.get('grid')||'').match(/^(\d)x(\d)$/);if(q){AC_COLS
 // W2 新手教學（嵌入地圖用，a=0）：丹單只有四君子湯，盤上沒有別家磚、不換單、開卷
 const A_TUT={id:0,name:'四君新手爐',pool:['006'],n:1,first:'006',closed:false,time:150,rival:0,week:'W2',tut:true};
 const aLevel=i=>i<0?A_TUT:D.A_LEVELS[i];
+/* r5-B：ref＝只讀參照方（含麻黃的葛根湯 025、十神湯 102）。不進 rounds（makeRounds 只用 pool）、不做收集格（setRound 只取 G.cur）；
+   它多出來的藥只當「別家磚」，結算的家族表標「只讀標・不選品」。 */
+const aRef=L=>(L.ref||[]).filter(x=>FORM[x]);
+const aAll=L=>L.pool.concat(aRef(L));
+const roMark=id=>FORM[id].need.includes('麻黃')?'<span class="ro">只讀標・不選品</span>':'';
 const COLORS=['#c0392b','#2f7d4f','#2b6cb0','#b7791f','#7b3fa0','#0f8b8d','#a0522d','#5a6b2a','#c2185b','#37474f','#8d6e63','#00796b','#d35400','#1a5276','#6c3483'];
 function aLevelList(){
  show('alist');setChar('walk');const p=$('alistBody');p.innerHTML='';
  D.A_LEVELS.forEach((L,i)=>{const s=SAVE.stars['A'+L.id]||0;const d=document.createElement('div');d.className='lv';
-  d.innerHTML=`<div class="no">${L.id}</div><div class="tx"><div class="tt">${L.name}${L.closed?'<span class="tag">闔書</span>':'<span class="tag blue">開卷</span>'}</div><div class="ss">${L.pool.map(x=>FORM[x].n).join('・')}${L.boss?'｜'+L.boss:''}｜${L.week}</div></div><div class="stars">${'★'.repeat(s)}<span style="color:#cdbd9c">${'★'.repeat(3-s)}</span></div>`;
+  d.innerHTML=`<div class="no">${L.id}</div><div class="tx"><div class="tt">${L.name}${L.closed?'<span class="tag">闔書</span>':'<span class="tag blue">開卷</span>'}</div><div class="ss">${L.pool.map(x=>FORM[x].n).concat(aRef(L).map(x=>FORM[x].n+'（只讀）')).join('・')}${L.boss?'｜'+L.boss:''}｜${L.week}</div></div><div class="stars">${'★'.repeat(s)}<span style="color:#cdbd9c">${'★'.repeat(3-s)}</span></div>`;
   d.onclick=()=>{sfx('sfx_pick');aStart(i)};p.appendChild(d)});
 }
 function makeRounds(L){
@@ -25,19 +30,19 @@ const needSet=()=>G.cur.need;
 const aliasIdx=h=>{const a=ALIAS[h];return a?needSet().indexOf(a):-1};
 const isNeed=h=>needSet().includes(h);
 const isHalf=h=>!isNeed(h)&&aliasIdx(h)>=0;
-function whoHas(h){const f=G.L.pool.map(x=>FORM[x]).find(f=>f!==G.cur&&f.need.includes(h));return f?f.n:'別首方'}
-function sigHerbs(){const others=G.L.pool.filter(x=>FORM[x]!==G.cur).map(x=>FORM[x].need.map(norm));
+function whoHas(h){const f=aAll(G.L).map(x=>FORM[x]).find(f=>f!==G.cur&&f.need.includes(h));return f?f.n:'別首方'}
+function sigHerbs(){const others=aAll(G.L).filter(x=>FORM[x]!==G.cur).map(x=>FORM[x].need.map(norm));
  return needSet().filter(h=>others.some(o=>!o.includes(norm(h))))}
 function aStart(i){
  clearTimers();aGrid();const L=aLevel(i);const rounds=makeRounds(L);
- const kinds=[...new Set(L.pool.flatMap(x=>FORM[x].need))];
+ const kinds=[...new Set(aAll(L).flatMap(x=>FORM[x].need))];
  G={i,L,rounds,kinds,score:0,streak:0,maxStreak:0,fire:0,wall:3,boom:0,hints:0,time:L.time,rival:0,blaze:0,fever:0,over:false,lock:false,board:[],round:0,feverDone:false};
  show('aplay');showChar(true);setChar('think');
  $('aLv').textContent=L.tut?`新手・${L.name}`:`第 ${L.id} 關・${L.name}`;$('aRival').classList.toggle('hidden',!L.rival);$('aRivalLbl').textContent=L.boss||'';
  $('aHint').classList.toggle('hidden',L.closed);$('aSeal').classList.toggle('hidden',!L.closed);
- setRound(0);$('board').innerHTML='';sizeBoard();
+ $('aMsg').classList.remove('grow');setRound(0);$('board').innerHTML='';sizeBoard();
  for(let c=0;c<AC_COLS;c++){G.board[c]=[];for(let r=0;r<AC_ROWS;r++)G.board[c][r]=mkTile(rndHerb(),r,c,false)}
- aMsg(L.tut?'新手爐：盤上都是四君子湯的藥。點兩顆以上相連的同名藥，收齊六味就丹成。':L.boss?`${L.boss}搶著煉同一爐！至少兩顆相連的同名藥才能點爆。`:'至少兩顆相連的同名藥才能點爆。丹單上有的才收，別家的不要碰。');
+ aMsg(aRef(L).length?`開卷：只收「${FORM[L.pool[0]].n}」。${aRef(L).map(x=>FORM[x].n).join('、')}含麻黃，只讀標、不選品；多的藥是別家磚。`:L.tut?'新手爐：盤上都是四君子湯的藥。點兩顆以上相連的同名藥，收齊六味就丹成。':L.boss?`${L.boss}搶著煉同一爐！至少兩顆相連的同名藥才能點爆。`:'至少兩顆相連的同名藥才能點爆。丹單上有的才收，別家的不要碰。');
  if(L.boss)banner('關主挑戰！');
  renderHud();sizeBoard();requestAnimationFrame(sizeBoard);ensureMove();every(aTick,1000);SAVE.plays.A++;persist();
 }
@@ -45,7 +50,7 @@ function aStart(i){
 function sizeBoard(){const w=$('aBoardWrap');if(!w.clientWidth)return;const ww=Math.min(w.clientWidth-20,460),hh=w.clientHeight-18;S=Math.floor(Math.min(ww/AC_COLS,hh/AC_ROWS));
  const b=$('board');b.style.width=(S*AC_COLS+8)+'px';b.style.height=(S*AC_ROWS+8)+'px';
  if(G&&G.board.length)G.board.forEach(col=>col.forEach(t=>t&&styleTile(t)))}
-window.addEventListener('resize',()=>{if(VIEW==='aplay')sizeBoard()});
+window.addEventListener('resize',()=>{if(VIEW==='aplay'){fitMsg($('aMsg'));sizeBoard()}});
 if(window.ResizeObserver)new ResizeObserver(()=>{if(VIEW==='aplay'&&G)sizeBoard()}).observe($('aBoardWrap'));
 function setRound(k){G.round=k;G.cur=FORM[G.rounds[k]];G.slots=G.cur.need.map(()=>0);G.feverDone=false;
  const pool=G.kinds.filter(h=>!isNeed(h)&&!isHalf(h));G.decoys=shuffle(pool).slice(0,3);
@@ -70,7 +75,9 @@ function renderSlots(){const s=$('aSlots');s.innerHTML='';
 function renderHud(){$('aScore').textContent=Math.round(G.score);$('aCombo').textContent='連擊 ×'+G.streak;$('aTime').textContent='⏱ '+Math.max(0,G.time);
  $('aFire').querySelector('i').style.width=Math.min(100,G.fire)+'%';$('aFire').classList.toggle('full',G.fire>=100);
  $('aRivalBar').querySelector('i').style.width=Math.min(100,G.rival)+'%';$('aWall').textContent='爐壁 '+'♥'.repeat(Math.max(0,G.wall))+'♡'.repeat(3-Math.max(0,G.wall))}
-function aMsg(t){$('aMsg').textContent=t}
+/* B-fix（馬面 B-xcheck 必改 3）：訊息框固定三行高；放不下時改成自動長高（同一關內不再縮回，免得盤面一直跳），字級不縮、不裁字 */
+function fitMsg(e){if(e&&e.scrollHeight>e.clientHeight+1)e.classList.add('grow')}
+function aMsg(t){const e=$('aMsg');e.textContent=t;fitMsg(e)}
 function aTick(){if(!G||G.over||VIEW!=='aplay')return;G.time--;if(G.L.rival)G.rival+=G.L.rival;
  if(G.blaze>0&&--G.blaze===0)app.classList.remove('blazing');if(G.fever>0&&--G.fever===0)app.classList.remove('fever');
  renderHud();if(G.L.rival&&G.rival>=100)return aEnd(false,'關主搶先煉成了！');if(G.time<=0)aEnd(false,'時間到，丹爐熄火了。')}
@@ -154,12 +161,12 @@ function aEnd(win,why){if(!G||G.over)return;G.over=true;clearTimers();
 function aResult(stars){show('ares');showChar(true);const L=G.L,used=L.time-G.time;
  $('aresBody').innerHTML=`<h2>丹成！${L.name}</h2><div class="bigstars">${starsHtml()}</div>
  <div class="stats"><div>分數<b>${Math.round(G.score)}</b></div><div>最高連擊<b>×${G.maxStreak}</b></div><div>炸爐<b>${G.boom}</b></div><div>提示<b>${G.hints}</b></div><div>用時<b>${used}s</b></div></div>
- <div class="card" style="margin:6px 0"><div style="color:#7a2e12">家族關係（藥味）</div>${treeHtml(L.pool)}</div>
- <div class="card" style="margin:6px 0"><div style="color:#7a2e12">效能欄（藥典原文）</div><div class="small" style="font-size:15px">${L.pool.map(x=>FORM[x].n+'：'+FORM[x].eff).join('<br>')}</div></div>
+ <div class="card" style="margin:6px 0"><div style="color:#7a2e12">家族關係（藥味）</div>${treeHtml(aAll(L))}</div>
+ <div class="card" style="margin:6px 0"><div style="color:#7a2e12">效能欄（藥典原文）</div><div class="small" style="font-size:15px">${aAll(L).map(x=>FORM[x].n+'：'+FORM[x].eff+roMark(x)).join('<br>')}</div></div>
  <div class="small">★ 丹成　★★ 炸爐 ≤ 1 次　★★★ 零炸爐且提示 ≤ 1 次（速度只算分數）</div>
- ${EMBED?`<div class="row" style="margin-top:10px">${L.tut?'':'<button class="btn" id="aToCounter">接封籤櫃檯 ▶</button>'}<button class="btn${L.tut?'':' alt'}" id="aMap">回地圖</button></div>`
+ ${EMBED?`<div class="row" style="margin-top:10px">${L.tut?'':`<button class="btn" id="aToCounter">${L.tri?'接紅旗分流 ▶':'接封籤櫃檯 ▶'}</button>`}<button class="btn${L.tut?'':' alt'}" id="aMap">回地圖</button></div>`
  :`<div class="row" style="margin-top:10px"><button class="btn" id="aToCounter">到櫃檯封籤 ▶</button><button class="btn alt" id="aAgain">再玩一次</button><button class="btn alt" id="aBack">選關</button></div>`}`;
  animateStars(stars);
- if(EMBED){$('aMap').onclick=toMap;if(!L.tut)$('aToCounter').onclick=()=>cStart({pool:L.pool,n:1,from:'A',src:'A'+L.id,wk:L.week});return}
+ if(EMBED){$('aMap').onclick=toMap;if(!L.tut)$('aToCounter').onclick=()=>L.tri?cStart({tri:L.tri,from:'A',src:L.tri}):cStart({pool:L.pool,n:1,from:'A',src:'A'+L.id,wk:L.week});return}
  $('aAgain').onclick=()=>aStart(G.i);$('aBack').onclick=()=>aLevelList();
  $('aToCounter').onclick=()=>cStart({pool:L.pool,n:1,from:'A'})}

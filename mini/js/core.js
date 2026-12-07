@@ -86,7 +86,7 @@ function treeHtml(pool){
  const ids=pool.slice().sort((x,y)=>FORM[x].need.length-FORM[y].need.length);
  const base=ids[0];let h=`<div class="tree"><span class="f">${FORM[base].n}</span>（${FORM[base].need.length} 味）`;
  ids.slice(1).forEach(id=>{const d=famDiff(base,id);
-  h+=`<br>　↳ <span class="f">${FORM[id].n}</span>：`+(d.add.length?`<span class="add">多 ${d.add.join('、')}</span>`:'')+(d.less.length?`；<span class="less">少 ${d.less.join('、')}</span>`:'')+(d.orig.length?`；<span class="orig">原字 ${d.orig.map(p=>p[0]+'→'+p[1]).join('、')}（算同一味）</span>`:'')});
+  h+=`<br>　↳ <span class="f">${FORM[id].n}</span>${FORM[id].need.includes('麻黃')?'<span class="ro">只讀標・不選品</span>':''}：`+(d.add.length?`<span class="add">多 ${d.add.join('、')}</span>`:'')+(d.less.length?`；<span class="less">少 ${d.less.join('、')}</span>`:'')+(d.orig.length?`；<span class="orig">原字 ${d.orig.map(p=>p[0]+'→'+p[1]).join('、')}（算同一味）</span>`:'')});
  return h+'<div class="small">按藥味集合排列，不代表歷史先後；甘草／炙甘草在方表原字不同，算同一味。</div></div>'}
 function starsHtml(n){return [1,2,3].map(i=>`<span class="st${i}">★</span>`).join('')}
 function animateStars(n){const box=document.querySelector('.view:not(.hidden) .bigstars');if(!box)return;const ss=box.querySelectorAll('span');[1,2,3].forEach(i=>{const e=ss[i-1];if(!e||i>n)return;e.style.animationDelay=(300*i)+'ms';e.classList.add('on');later(()=>{sfx('sfx_star',i);const [x,y]=rel(e);sparks(x,y,18,'#ffd36b')},300*i)})}

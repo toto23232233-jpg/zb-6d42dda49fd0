@@ -20,11 +20,17 @@ function cFilter(opt){const diffs=D.C_BANK.filter(q=>q.kind==='diff');
  if(earlier.length){const w=earlier[0].week,wq2=earlier.filter(q=>q.week===w),nm=[...new Set(wq2.map(q=>q.baseName))].join('、');
   return {qs:wq2,note:`複習${wkCn(w)}的標：${nm}。先找多的、少的，再蓋章。`}}
  return {qs:[],note:'這一組目前還沒有讀標題。'}}
+/* r5-B：紅旗分流（tri）：題目＝C_FLAGS 裡 tri＝該週的題（W3 葛根湯／W4 十神湯／W5 發燒），題幹下只放櫃檯上那盒的方表（只讀、不能點），
+   沒有讀標比對、沒有「同方」章。答對＝拉鈴並圈出觸發句（交給醫師／中醫師／藥師或就醫）；對照題（沒紅旗）＝按「沒有紅旗」。不是選方、不是診斷。 */
+// B-fix（馬面必改 4）：題序完全打散（原本紅旗一律排前面，對照題必在最後，答案可由題序猜）
+function cTriSet(opt){return shuffle(D.C_FLAGS.filter(f=>f.tri===opt.tri)).map(f=>({q:{kind:'tri',box:f.box||[]},card:f}))}
+const TRI_ONLY='本題只判斷要不要轉介，不讀標、不選方。';
 function cBuildSet(opt){
+ if(opt.tri)return cTriSet(opt);
  const bank=D.C_BANK.slice(),names=bank.filter(q=>q.kind==='name');let diffs=bank.filter(q=>q.kind==='diff');
  const F=cFilter(opt);opt.note=F.note;
  if(F.qs){diffs=F.qs;opt.filtered=true}
- const flagsT=D.C_FLAGS.filter(f=>f.flag),flagsF=D.C_FLAGS.filter(f=>!f.flag);
+ const flagsT=D.C_FLAGS.filter(f=>f.flag&&!f.tri),flagsF=D.C_FLAGS.filter(f=>!f.flag&&!f.tri);   // r5-B：分流專用題不進通用櫃檯
  let qs=[];
  if(opt.filtered)qs=shuffle(diffs).slice(0,opt.n||1);
  else if(opt.pool){const inPool=diffs.filter(q=>opt.pool.includes(q.base));qs=shuffle(inPool.length?inPool:diffs).slice(0,opt.n||1)}
@@ -34,7 +40,7 @@ function cBuildSet(opt){
  const nFlag=opt.filtered||opt.pool?(Math.random()<.35?1:0):Math.max(1,Math.round(qs.length/3));const flagIdx=new Set(shuffle(qs.map((_,i)=>i)).slice(0,nFlag));
  const fT=shuffle(flagsT),fF=shuffle(flagsF);
  return qs.map((q,i)=>{let card;if(flagIdx.has(i)&&fT.length)card=fT.pop();else card=(Math.random()<.5&&fF.length)?fF.pop():{flag:false,scene:q.scene,trigger:''};return {q,card}})}
-function cStart(opt){clearTimers();opt=opt||{};
+function cStart(opt){clearTimers();opt=opt||{};if(opt.tri&&!opt.note)opt.note=`${wkCn(opt.tri)}・紅旗分流：先聽客人說什麼，判斷要不要先停、交給誰。這裡不選方。`;
  Cq={opt,set:cBuildSet(opt),i:0,score:0,ok:0,wrongBell:0,missFlag:0,streak:0};show('cplay');showChar(true);SAVE.plays.C++;persist();
  let nb=$('cNote');if(!nb){nb=document.createElement('div');nb.id='cNote';nb.className='cnote';$('cScene').before(nb)}nb.textContent=opt.note||'';nb.style.display=opt.note?'':'none';
  if(!Cq.set.length){show('cres');$('cresBody').innerHTML=`<h2>櫃檯還沒開</h2><div class="explain bad">${opt.note}</div><div class="row" style="margin-top:10px"><button class="btn" id="cMenu">${EMBED?'回地圖':'回主選單'}</button></div>`;$('cMenu').onclick=EMBED?toMap:goMenu;return}
@@ -43,7 +49,9 @@ function cMsg(t){$('cMsg').textContent=t}
 function splitP(t){return t.replace(/([，。！？；：」])/g,'$1\u0001').split('\u0001').filter(Boolean)}
 function chunks(scene,trigger){if(!trigger)return splitP(scene);const i=scene.indexOf(trigger);if(i<0)return [scene];
  return [...splitP(scene.slice(0,i)),trigger,...splitP(scene.slice(i+trigger.length))]}
-const RO=hs=>/(麻黃|附子)/.test(hs.join());const roTag=hs=>RO(hs)?'<span class="ro">只讀標・不選品</span>':'';
+const RO=hs=>/(麻黃|附子)/.test(hs.join());
+function cTriBody(q){if(!q.box.length)return '<div class="small" style="margin:6px 0 0">櫃檯上還沒拿出任何一盒。先判斷客人說的話。</div>';
+ return `<div class="small" style="margin:6px 0 0">櫃檯上的盒子（方表，只讀；這題不讀標、不選方）</div><div class="labels">${q.box.map(id=>`<div class="lab"><div class="hd">藍皮書・方表（臺灣中藥典基準方）${roTag(FORM[id].need)}</div><h4>${FORM[id].n}</h4><div class="chips ro-chips">${FORM[id].need.map(h=>`<span class="chip ro-chip" aria-disabled="true">${h}</span>`).join('')}</div></div>`).join('')}</div>`}const roTag=hs=>RO(hs)?'<span class="ro">只讀標・不選品</span>':'';
 /* A-fix（馬面必改 1）：作答前講清楚本題怎麼處理炮製字、方表製劑附註；結算分開列「原字差異」與「讀標分類」。
    生／炙甘草：負責人 2026-12-05 12:52 讀標分類裁定——藥味相同、唯一差別是生／炙甘草（含甘草對炙甘草）時算同一首方。
    本櫃檯把這一處當反陷阱（不點）；其他原字不同（半夏麴／半夏、乾薑／生薑）照樣要點。原字仍照證載紀錄，結算列出。 */
@@ -63,7 +71,8 @@ function cShow(){cTriOff();const it=Cq.set[Cq.i],q=it.q,card=it.card;Cq.cur={it,
  $('cProg').textContent=`${Cq.i+1}／${Cq.set.length} 題`;$('cProg').setAttribute('aria-label',`第 ${Cq.i+1} 題，共 ${Cq.set.length} 題`);/* r3 F7：手機頂列放得下的短格式 */$('cScore').textContent=Cq.score;$('cStreak').textContent='連印 ×'+Cq.streak;setChar('think');
  const sc=$('cScene');sc.className='scene';sc.innerHTML='🗣 '+chunks(card.scene,card.trigger).map(c=>`<span class="ch">${c}</span>`).join('');
  const body=$('cBody');body.innerHTML='';body.classList.remove('cdone');
- if(q.kind==='diff'){
+ if(q.kind==='tri'){body.innerHTML=cTriBody(q)}
+ else if(q.kind==='diff'){
   body.innerHTML=`<div class="small" style="margin:6px 0 0">找出<b>真正不一樣</b>的藥味：<b>右邊</b>證載多的點右邊、<b>左邊</b>方表有而證載少的點左邊、原字不同的點任一邊。同一味只是順序不同＝反陷阱，別點。${cRule(q)}蓋章只比組成、不比配比：同方＝組成相同；部分吻合＝有差但主體還在；不同方＝主體不同。</div>
   <div class="labels"><div class="lab"><div class="hd">藍皮書・方表（臺灣中藥典基準方）${roTag(q.baseHerbs)}</div><h4>${q.baseName}</h4><div class="chips" id="chB"></div></div>
   <div class="lab"><div class="hd">${q.label.lic}・${q.label.form}${q.label.recall?'・有回收紀錄，學習用':''}${roTag(q.label.herbs)}</div><h4>${q.label.name}</h4><div class="chips" id="chL"></div></div></div>
@@ -78,15 +87,17 @@ function cShow(){cTriOff();const it=Cq.set[Cq.i],q=it.q,card=it.card;Cq.cur={it,
   q.A.herbs.forEach(h=>mkChip($('chA'),h,'A'));q.B.herbs.forEach(h=>mkChip($('chBB'),h,'B2'));$('cNameDone').onclick=()=>cNameDone();
  }
  body.classList.add('locked');const tri=document.createElement('div');tri.className='triage';tri.id='cTri';
- tri.innerHTML='<button class="btn red" id="cTriBell">🔔 有紅旗，拉鈴</button><button class="btn" id="cTriGo">沒有紅旗，開始讀標 ▶</button>';
+ const isTri=q.kind==='tri';$('cBellBtn').classList.toggle('hidden',isTri);   // B-fix 建議 3：分流題只留題下一組鈕（頂列鈴藏起）
+ tri.innerHTML='<button class="btn red" id="cTriBell">🔔 有紅旗，拉鈴</button>'+(isTri?'<button class="btn" id="cTriGo">沒有紅旗 ▶</button>':'<button class="btn" id="cTriGo">沒有紅旗，開始讀標 ▶</button>');
  sc.after(tri);$('cTriBell').onclick=cBell;$('cTriGo').onclick=cGo;
  $('cBellBtn').disabled=false;$('cNextBtn').classList.add('hidden');$('cExplain').innerHTML='';
- cMsg('第一步：先聽客人說什麼。有紅旗就拉鈴；沒有才開始讀標。');
+ cMsg(isTri?'先聽客人說什麼：有紅旗就拉鈴、圈出那句；沒有就按「沒有紅旗」。'+TRI_ONLY:'第一步：先聽客人說什麼。有紅旗就拉鈴；沒有才開始讀標。');
  $('cTime').textContent='⏱ 40';Cq.timer=every(()=>{const c=Cq.cur;if(c.done||c.bell)return;c.time--;$('cTime').textContent='⏱ '+c.time;if(c.time<=0)cTimeout()},1000)}
 function cTriOff(){const t=$('cTri');if(t)t.remove()}
 function cGo(){const C=Cq.cur;if(C.done||C.bell||C.reading)return;const card=C.it.card;
  if(card.flag){Cq.missFlag++;SAVE.cStats.missFlag++;sfx('sfx_boom');shake(true);banner('漏了紅旗！');cTriOff();
-  return cFinish(false,`客人提到「${card.trigger}」，這是紅旗：應該先拉鈴、停手轉介（${card.refer}），不能直接讀標賣藥。${card.why}`)}
+  return cFinish(false,C.it.q.kind==='tri'?`客人提到「${card.trigger}」，這是紅旗：應該先拉鈴、圈出這句，交給${card.refer}。${card.why}<br><span class="small">${TRI_ONLY}</span>`:`客人提到「${card.trigger}」，這是紅旗：應該先拉鈴、停手轉介（${card.refer}），不能直接讀標賣藥。${card.why}`)}
+ if(C.it.q.kind==='tri'){Cq.ok++;Cq.streak++;Cq.score+=200;sfx('sfx_stamp');banner('沒有紅旗');return cFinish(true,`判斷正確。${card.why}`)}
  C.reading=true;cTriOff();$('cBellBtn').disabled=true;$('cBody').classList.remove('locked');sfx('sfx_pick');cMsg('沒有紅旗，開始讀標：先找多的、少的、原字不同的，再蓋章。')}
 function diffFor(q,h,side){return q.diffs.find(d=>(d.herb===h&&((d.type==='多'&&side==='L')||(d.type==='少'&&side==='B')||d.type==='原字不同'))||(d.type==='原字不同'&&h!==d.herb&&(d.herb.includes(h)||h.includes(d.herb))&&!(side==='B'?q.label.herbs:q.baseHerbs).includes(h)))}
 function mkChip(box,h,side){const c=document.createElement('span');c.className='chip';c.textContent=h;c.onclick=()=>cChip(c,h,side);box.appendChild(c)}
@@ -105,10 +116,11 @@ function cChip(el,h,side){const C=Cq.cur;if(C.done||C.bell||!C.reading||el.class
  $('cScore').textContent=Cq.score;$('cStreak').textContent='連印 ×'+Cq.streak;if(Cq.streak&&Cq.streak%3===0){banner('連印 ×'+Cq.streak+'！');sfx('sfx_combo',Cq.streak)}}
 function cBell(){const C=Cq.cur;if(C.done||C.bell||C.reading)return;C.bell=true;cTriOff();$('cBellBtn').disabled=true;sfx('sfx_bell');const card=C.it.card;
  if(card.flag){banner('紅旗！先停手');cMsg('對，先停手。圈出讓你停手的那一句。');const sc=$('cScene');sc.classList.add('pick');
+  sc.querySelectorAll('.ch').forEach(ch=>{ch.setAttribute('role','button');ch.tabIndex=0;ch.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ch.click()}}});
   sc.querySelectorAll('.ch').forEach(ch=>ch.onclick=()=>{if(C.done)return;if(ch.textContent===card.trigger){ch.classList.add('hit');sc.classList.remove('pick');Cq.score+=500;Cq.ok++;Cq.streak++;sfx('sfx_win');sparks(...rel(ch),30,'#ffd36b');
-   cFinish(true,`拉鈴轉介正確（+500）。觸發句：「${card.trigger}」。交給：${card.refer}。${card.why}<br><span class="small">這是讀標／轉介練習，不是診斷，也不是替客人挑盒子。</span>`)}
+   cFinish(true,`拉鈴轉介正確（+500）。觸發句：「${card.trigger}」。交給：${card.refer}。${card.why}<br><span class="small">${card.tri?`${TRI_ONLY}出處等級 ${card.L||''}（完整出處在附錄；措辭待中醫師或藥師審稿）。`:''}這是讀標／轉介練習，不是診斷，也不是替客人挑盒子。</span>`)}
    else{sfx('sfx_pick');ch.classList.add('miss');cMsg('不是這句，再找找讓你不敢直接賣的那句話。')}})}
- else{Cq.wrongBell++;SAVE.cStats.wrongBell++;sfx('sfx_boom');shake(false);cFinish(false,'這題客人沒有提到紅旗，要先讀標。這題不算分（不另外扣星）。該轉介時一定要轉介；只是這題要你讀標。',true)}}
+ else{Cq.wrongBell++;SAVE.cStats.wrongBell++;sfx('sfx_boom');shake(false);cFinish(false,C.it.q.kind==='tri'?`按「沒有紅旗」就對了。${card.why}<br><span class="small">這題不算分（不另外扣星）。</span>`:'這題客人沒有提到紅旗，要先讀標。這題不算分（不另外扣星）。該轉介時一定要轉介；只是這題要你讀標。',true)}}
 function cStamp(v){const C=Cq.cur;if(C.done||C.bell||!C.reading)return;const q=C.it.q,card=C.it.card;
  if(card.flag){Cq.missFlag++;SAVE.cStats.missFlag++;sfx('sfx_boom');shake(true);banner('漏了紅旗！');
   return cFinish(false,`客人提到「${card.trigger}」，這是紅旗：應該先拉鈴、停手轉介（${card.refer}），不能直接蓋章。${card.why}`)}
@@ -122,7 +134,8 @@ function cNameDone(){const C=Cq.cur;if(C.done||C.bell||!C.reading)return;const q
  const got=q.circle.filter(h=>C.found.has(h)).length,full=got===q.circle.length&&C.wrong===0;if(full){Cq.ok++;Cq.score+=300;banner('交班成功')}
  document.querySelectorAll(q.ans==='A'?'#chA .chip':'#chBB .chip').forEach(e=>{if(q.circle.includes(e.textContent)&&!e.classList.contains('ok'))e.classList.add('show')});
  cFinish(full,`圈到 ${got}/${q.circle.length}。${q.expl}`)}
-function cTimeout(){const C=Cq.cur;if(C.done)return;sfx('sfx_lose');cFinish(false,'時間到。'+(C.it.card.flag?`這題有紅旗「${C.it.card.trigger}」，要先拉鈴轉介。`:'下次先找多的、少的，再蓋章。'))}
+function cTimeout(){const C=Cq.cur;if(C.done)return;sfx('sfx_lose');const c=C.it.card,tri=C.it.q.kind==='tri';
+ cFinish(false,'時間到。'+(c.flag?`這題有紅旗「${c.trigger}」，要先拉鈴${tri?`、圈出這句，交給${c.refer}`:'轉介'}。`:tri?'這段話沒有紅旗，按「沒有紅旗」即可。':'下次先找多的、少的，再蓋章。')+(tri?`<br><span class="small">${TRI_ONLY}</span>`:''))}
 function cFinish(good,html,wrongBell){const C=Cq.cur;C.done=true;cTriOff();clearInterval(Cq.timer);SAVE.cStats.q++;if(good)SAVE.cStats.ok++;persist();
  setChar(good?'cheer':'sad',true);if(!good)Cq.streak=0;$('cScore').textContent=Cq.score;$('cBellBtn').disabled=true;
  document.querySelectorAll('#cBody .stamps .btn').forEach(b=>b.disabled=true);$('cBody').classList.add('cdone');
@@ -137,7 +150,7 @@ function cEnd(){show('cres');const n=Cq.set.length,stars=Cq.ok===n&&Cq.wrongBell
  <div class="stats"><div>分數<b>${Cq.score}</b></div><div>全對<b>${Cq.ok}/${n}</b></div><div>誤拉鈴<b>${Cq.wrongBell}</b></div><div>漏紅旗<b>${Cq.missFlag}</b></div></div>
  <div class="small">★★★ 全對、沒有誤拉鈴也沒漏紅旗　★★ 六成以上對、沒漏紅旗　★ 至少對一題</div>
  <div class="small" id="cStayNote" style="margin-top:6px">櫃檯星星留在這裡，不敲進地圖木牌</div>
- <div class="small" style="margin-top:6px">成藥字號資料日 ${D.META.dataDate}（題庫快照，轉錄）${Cq.set.some(x=>x.q.label&&/^衛署成製(009991|009710|012296)$/.test(x.q.label.lic))?'；本組 009991、009710、012296 三張證另於 2026-12-06 重開官方許可證頁核對成分':''}，上線前要逐張重查效期與回收狀態。紅旗台詞待藥師審。</div>
+ ${Cq.opt.tri?`<div class="small" style="margin-top:6px">本組是紅旗分流：只判斷要不要轉介、交給誰，不讀標、不選方。紅旗台詞待中醫師或藥師審稿。</div>`:`<div class="small" style="margin-top:6px">成藥字號資料日 ${D.META.dataDate}（題庫快照，轉錄）${Cq.set.some(x=>x.q.label&&/^衛署成製(009991|009710|012296)$/.test(x.q.label.lic))?'；本組 009991、009710、012296 三張證另於 2026-12-06 重開官方許可證頁核對成分':''}，上線前要逐張重查效期與回收狀態。紅旗台詞待藥師審。</div>`}
  ${Cq.opt.note?`<div class="small" style="margin-top:6px">${Cq.opt.note}</div>`:''}
  ${EMBED?'<div class="row" style="margin-top:10px"><button class="btn" id="cMap">回地圖</button></div>':`<div class="row" style="margin-top:10px"><button class="btn" id="cAgain">${back}</button><button class="btn alt" id="cMenu">回主選單</button></div>`}`;
  animateStars(stars);if(EMBED){$('cMap').onclick=toMap;return}$('cAgain').onclick=()=>{if(Cq.opt.from==='A')aLevelList();else if(Cq.opt.from==='B')bList();else cStart({n:5})};$('cMenu').onclick=goMenu}

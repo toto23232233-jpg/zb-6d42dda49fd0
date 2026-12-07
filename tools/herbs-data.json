@@ -1,7 +1,7 @@
 {
- "version": "r5A-herbs-169-196",
+ "version": "r5B-herbs-cold-6",
  "generated": "2026-12-06",
- "stage": "final-crosschecked（r4 四首）＋r5-A 新增 169／196 待審",
+ "stage": "final-crosschecked（r4 四首）＋r5-A 169／196 已審＋r5-B 感冒六首（馬面 B-content 必改已修，待 B-xcheck）",
  "legend": {
   "L1": "臺灣中藥典原文",
   "L2": "古籍／權威方解或官方標準原文",
@@ -168,6 +168,177 @@
    "xw_note": "",
    "xw_src": "臺灣中藥典第四版〈甘草〉印刷頁90（個論起頁88，PDF 第250頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=250",
    "gn": "補脾和胃益氣，潤肺止咳祛痰，緩急止痛，緩和藥性，調和諸藥。"
+  },
+  "桂枝": {
+   "xw": "辛、甘，溫｜歸心、肺、膀胱經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈桂枝〉印刷頁242（個論起頁241，PDF 第402頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=402",
+   "gn": "發汗解肌，溫通經脈，助陽化氣，平衝降氣。"
+  },
+  "葛根": {
+   "xw": "甘、辛，涼｜歸脾、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈葛根〉印刷頁359（個論起頁358，PDF 第519頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=519",
+   "gn": "發汗解肌，生津，透疹，止瀉。"
+  },
+  "麻黃": {
+   "xw": "辛、微苦，溫｜歸肺、膀胱經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈麻黃〉印刷頁321（個論起頁320，PDF 第481頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=481",
+   "gn": "發汗，平喘，利尿。"
+  },
+  "香附": {
+   "xw": "辛、微苦、微甘，平｜歸肝、脾、三焦經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈香附〉印刷頁232（個論起頁232，PDF 第392頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=392",
+   "gn": "理氣解鬱。"
+  },
+  "紫蘇葉": {
+   "xw": "辛，溫｜歸肺、脾經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈紫蘇葉〉印刷頁336（個論起頁334，PDF 第496頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=496",
+   "gn": "解表散寒，行氣和胃。"
+  },
+  "蔥白": {
+   "xw": "藥典未收載單味個論",
+   "xw_L": null,
+   "xw_status": "查不到",
+   "xw_note": "第四版、第五版〔未收載〕單味個論；只見於〈基準方〉處方欄（香蘇散 038、防風通聖散 109 等）。卡面顯示「藥典未收載個論」。",
+   "xw_src": "thp4.txt、thp5.txt 全文查「蔥白、葱白」、Allium fistulosum：只見於〈基準方〉處方欄與製法註",
+   "gn": ""
+  },
+  "川芎": {
+   "xw": "辛，溫｜歸肝、膽、心包經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈川芎〉印刷頁35（個論起頁34，PDF 第195頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=195",
+   "gn": "活血行氣，祛風止痛。"
+  },
+  "白芷": {
+   "xw": "辛，溫｜歸胃、大腸、肺經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈白芷〉印刷頁101（個論起頁100，PDF 第261頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=261",
+   "gn": "解表散寒，祛風除濕，消腫排膿，通竅止痛。"
+  },
+  "升麻": {
+   "xw": "辛、甘，微寒｜歸肺、脾、胃、大腸經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈升麻〉印刷頁48（個論起頁47，PDF 第208頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=208",
+   "gn": "發表透疹，清熱解毒，升陽舉陷。"
+  },
+  "赤芍": {
+   "xw": "苦，微寒｜歸肝、脾經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈赤芍〉印刷頁160（個論起頁158，PDF 第320頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=320",
+   "gn": "清熱涼血，祛瘀止痛。"
+  },
+  "金銀花": {
+   "xw": "甘，寒｜歸肺、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈金銀花〉印刷頁186（個論起頁185，PDF 第346頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=346",
+   "gn": "清熱解毒，疏散風熱。"
+  },
+  "桔梗": {
+   "xw": "苦、辛，平｜歸肺經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈桔梗〉印刷頁251（個論起頁250，PDF 第411頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=411",
+   "gn": "宣肺，祛痰，利咽，排膿。"
+  },
+  "薄荷": {
+   "xw": "辛，涼｜歸肺、肝經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈薄荷〉印刷頁412（個論起頁411，PDF 第572頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=572",
+   "gn": "宣散風熱，清利頭目，利咽，透疹。"
+  },
+  "淡竹葉": {
+   "xw": "甘、淡，寒｜歸心、胃、小腸經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈淡竹葉〉印刷頁299（個論起頁298，PDF 第459頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=459",
+   "gn": "清熱除煩，通利小便。"
+  },
+  "荊芥": {
+   "xw": "辛，微溫｜歸肺、肝經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈荊芥〉印刷頁281（個論起頁279，PDF 第441頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=441",
+   "gn": "祛風解表，透疹，消瘡。"
+  },
+  "淡豆豉": {
+   "xw": "苦、辛，涼｜歸肺、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈淡豆豉〉印刷頁300（個論起頁299，PDF 第460頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=460",
+   "gn": "解表，除煩，發汗，健胃，宣發鬱熱。"
+  },
+  "牛蒡子": {
+   "xw": "辛、苦，寒｜歸肺、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈牛蒡子〉印刷頁72（個論起頁71，PDF 第232頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=232",
+   "gn": "疏散風熱，解毒透疹，利咽散腫。"
+  },
+  "蘆根": {
+   "xw": "甘，寒｜歸肺、胃經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈蘆根〉印刷頁434（個論起頁434，PDF 第594頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=594",
+   "gn": "清肺熱，祛痰排膿，潤燥緩咳，清胃熱，生津除煩止渴，止嘔，利尿。"
+  },
+  "杏仁": {
+   "xw": "方表作杏仁，對應單味個論待確認",
+   "xw_L": null,
+   "xw_status": "部分吻合",
+   "xw_note": "對照〈苦杏仁〉：苦，微溫｜歸肺、大腸經（不是杏仁的已確認性味）",
+   "xw_src": "臺灣中藥典第四版〈苦杏仁〉印刷頁226（個論起頁224，PDF 第386頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=386",
+   "gn": "止咳平喘，潤腸通便。",
+   "xw_ref": "苦，微溫｜歸肺、大腸經",
+   "xw_ref_src": "臺灣中藥典第四版〈苦杏仁〉印刷頁226（個論起頁224，PDF 第386頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=386",
+   "xw_note_L": "L1"
+  },
+  "桑葉": {
+   "xw": "甘、苦，寒｜歸肺、肝經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈桑葉〉印刷頁249（個論起頁248，PDF 第409頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=409",
+   "gn": "疏散風熱，清肺潤燥，清肝明目。"
+  },
+  "菊花": {
+   "xw": "甘、苦，微寒｜歸肺、肝經",
+   "xw_L": "L1",
+   "xw_status": "ok",
+   "xw_note": "",
+   "xw_src": "臺灣中藥典第四版〈菊花〉印刷頁338（個論起頁337，PDF 第498頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=498",
+   "gn": "疏風清熱，解毒，平肝明目。"
   }
  },
  "pairs": {
@@ -676,6 +847,596 @@
     "status": "ok",
     "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。方表註「傳統製劑不加生薑、大棗」。"
    }
+  },
+  "guizhi": {
+   "桂枝": {
+    "role": "君",
+    "role_L": "L2",
+    "role_quote": "故桂枝所以為君也",
+    "role_src": "成無己《傷寒明理論》卷下〈諸藥方論・桂枝湯方〉 https://zh.wikisource.org/wiki/傷寒明理論",
+    "func": "發汗解肌，是解表的主力",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈桂枝〉印刷頁242（個論起頁241，PDF 第402頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=402，功能「發汗解肌，溫通經脈，助陽化氣，平衝降氣」＋臺灣中藥典第四版通則〈基準方〉023〈桂枝湯〉印刷頁115效能「解肌發表，調和營衛」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "ok",
+    "note": "同段明指桂枝為君（維基文庫原始碼此句跨行「故桂／枝所以為君也」；B-content 報告誤記為不存在，B-impl 以 curl 原始碼重核更正）。"
+   },
+   "白芍": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "是以芍藥為臣",
+    "role_src": "成無己《傷寒明理論》卷下〈諸藥方論・桂枝湯方〉 https://zh.wikisource.org/wiki/傷寒明理論",
+    "func": "養血斂陰，和桂枝一散一收",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈白芍〉印刷頁96（個論起頁95，PDF 第256頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=256，功能「養血斂陰，柔肝止痛，平抑肝陽」＋臺灣中藥典第四版通則〈基準方〉023〈桂枝湯〉印刷頁115效能「解肌發表，調和營衛」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "部分吻合",
+    "note": "原文寫「芍藥」，方表寫白芍；未分赤白。 B-impl：卡面不定階（reviews/B-content-馬面.md 必改 7：原文「芍藥」，未分赤白；改功能分析，附錄保留原名）；附錄保留所引方解原句與差異。",
+    "role_quote_kept": "是以芍藥為臣",
+    "role_src_kept": "成無己《傷寒明理論》卷下〈諸藥方論・桂枝湯方〉 https://zh.wikisource.org/wiki/傷寒明理論"
+   },
+   "炙甘草": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "而甘草為佐也",
+    "role_src": "成無己《傷寒明理論》卷下〈諸藥方論・桂枝湯方〉 https://zh.wikisource.org/wiki/傷寒明理論",
+    "func": "補脾和胃，兼調和全方",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草，印刷頁92／PDF 第286頁，已公告、尚未生效。https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html，功能「補脾和胃，益氣復脈」＋臺灣中藥典第四版通則〈基準方〉023〈桂枝湯〉印刷頁115效能「解肌發表，調和營衛」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "部分吻合",
+    "note": "原文寫「甘草」，方表寫炙甘草。 B-impl：卡面不定階（reviews/B-content-馬面.md 必改 7：原文「甘草」；改功能分析，附錄保留原名）；附錄保留所引方解原句與差異。",
+    "role_quote_kept": "而甘草為佐也",
+    "role_src_kept": "成無己《傷寒明理論》卷下〈諸藥方論・桂枝湯方〉 https://zh.wikisource.org/wiki/傷寒明理論"
+   },
+   "生薑": {
+    "role": "使",
+    "role_L": "L2",
+    "role_quote": "是以薑棗為使者也",
+    "role_src": "成無己《傷寒明理論》卷下〈諸藥方論・桂枝湯方〉 https://zh.wikisource.org/wiki/傷寒明理論",
+    "func": "發汗解表，幫桂枝散寒",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈生薑〉印刷頁414（個論起頁413，PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574，功能「發汗解表，溫中止嘔，溫肺止咳化飲」＋臺灣中藥典第四版通則〈基準方〉023〈桂枝湯〉印刷頁115效能「解肌發表，調和營衛」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "ok",
+    "note": ""
+   },
+   "大棗": {
+    "role": "使",
+    "role_L": "L2",
+    "role_quote": "是以薑棗為使者也",
+    "role_src": "成無己《傷寒明理論》卷下〈諸藥方論・桂枝湯方〉 https://zh.wikisource.org/wiki/傷寒明理論",
+    "func": "補中益氣，搭配生薑和中",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈大棗〉印刷頁13（個論起頁12，PDF 第173頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=173，功能「補中益氣，養血安神」＋臺灣中藥典第四版通則〈基準方〉023〈桂枝湯〉印刷頁115效能「解肌發表，調和營衛」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "ok",
+    "note": ""
+   }
+  },
+  "gegen": {
+   "葛根": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "葛根君桂枝解陽明肌表之邪",
+    "role_src": "《御纂醫宗金鑑》卷三十一〈葛根湯〉註（四庫全書本） https://zh.wikisource.org/wiki/御纂醫宗金鑑_(四庫全書本)/卷31",
+    "func": "發汗解肌、生津，方名就是這一味",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈葛根〉印刷頁359（個論起頁358，PDF 第519頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=519，功能「發汗解肌，生津，透疹，止瀉」＋臺灣中藥典第四版通則〈基準方〉025〈葛根湯〉印刷頁115效能「發汗解肌」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "部分吻合",
+    "note": "原文是相對桂枝的說法（以葛根為君、配桂枝），不是整方逐味分配。 B-impl：卡面不定階（reviews/B-content-馬面.md 必改 7：金鑑原句是相對桂枝的說法，卡面單字定階會擴張為整方排序）；附錄保留所引方解原句與差異。",
+    "role_quote_kept": "葛根君桂枝解陽明肌表之邪",
+    "role_src_kept": "《御纂醫宗金鑑》卷三十一〈葛根湯〉註（四庫全書本） https://zh.wikisource.org/wiki/御纂醫宗金鑑_(四庫全書本)/卷31"
+   },
+   "麻黃": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "麻黄佐桂枝發太陽榮衛之汗",
+    "role_src": "《御纂醫宗金鑑》卷三十一〈葛根湯〉註（四庫全書本） https://zh.wikisource.org/wiki/御纂醫宗金鑑_(四庫全書本)/卷31",
+    "func": "發汗，讓全方發散更強（含麻黃，只讀標）",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈麻黃〉印刷頁321（個論起頁320，PDF 第481頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=481，功能「發汗，平喘，利尿」＋臺灣中藥典第四版通則〈基準方〉025〈葛根湯〉印刷頁115效能「發汗解肌」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "部分吻合",
+    "note": "原文是「佐桂枝」，相對桂枝而言。 B-impl：卡面不定階（reviews/B-content-馬面.md 必改 7：金鑑原句「麻黃佐桂枝」，相對桂枝；卡面改功能分析）；附錄保留所引方解原句與差異。",
+    "role_quote_kept": "麻黄佐桂枝發太陽榮衛之汗",
+    "role_src_kept": "《御纂醫宗金鑑》卷三十一〈葛根湯〉註（四庫全書本） https://zh.wikisource.org/wiki/御纂醫宗金鑑_(四庫全書本)/卷31"
+   },
+   "桂枝": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "發汗解肌，和麻黃一起解表",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈桂枝〉印刷頁242（個論起頁241，PDF 第402頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=402，功能「發汗解肌，溫通經脈，助陽化氣，平衝降氣」＋臺灣中藥典第四版通則〈基準方〉025〈葛根湯〉印刷頁115效能「發汗解肌」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "白芍": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "養血斂陰，收住發散",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈白芍〉印刷頁96（個論起頁95，PDF 第256頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=256，功能「養血斂陰，柔肝止痛，平抑肝陽」＋臺灣中藥典第四版通則〈基準方〉025〈葛根湯〉印刷頁115效能「發汗解肌」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "炙甘草": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "補脾和胃，兼調和全方",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草，印刷頁92／PDF 第286頁，已公告、尚未生效。https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html，功能「補脾和胃，益氣復脈」＋臺灣中藥典第四版通則〈基準方〉025〈葛根湯〉印刷頁115效能「發汗解肌」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "生薑": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "發汗解表，幫忙散寒",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈生薑〉印刷頁414（個論起頁413，PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574，功能「發汗解表，溫中止嘔，溫肺止咳化飲」＋臺灣中藥典第四版通則〈基準方〉025〈葛根湯〉印刷頁115效能「發汗解肌」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "大棗": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "補中益氣，搭配生薑和中",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈大棗〉印刷頁13（個論起頁12，PDF 第173頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=173，功能「補中益氣，養血安神」＋臺灣中藥典第四版通則〈基準方〉025〈葛根湯〉印刷頁115效能「發汗解肌」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   }
+  },
+  "xiangsu": {
+   "陳皮": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "橘紅能兼行表裏以佐之",
+    "role_src": "汪昂《醫方集解》表裏之劑〈香蘇飲〉 https://zh.wikisource.org/wiki/醫方集解/表裏之劑",
+    "func": "理氣調中，幫香附行氣",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈陳皮〉印刷頁314（個論起頁312，PDF 第474頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=474，功能「理氣，調中，燥濕，化痰」＋臺灣中藥典第四版通則〈基準方〉038〈香蘇散〉印刷頁116效能「理氣和中，解表散寒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=138",
+    "status": "部分吻合",
+    "note": "方義寫「橘紅」，組成寫「陳皮（去白）」；方表寫陳皮。方名作香蘇飲。 B-impl：卡面不定階（reviews/B-content-馬面.md 必改 6：汪昂〈香蘇飲〉方義寫橘紅，臺灣基準方 038 p.116 為陳皮）；附錄保留所引方解原句與差異。",
+    "role_quote_kept": "橘紅能兼行表裏以佐之",
+    "role_src_kept": "汪昂《醫方集解》表裏之劑〈香蘇飲〉 https://zh.wikisource.org/wiki/醫方集解/表裏之劑"
+   },
+   "香附": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "香附行裏氣而消內壅",
+    "role_src": "汪昂《醫方集解》表裏之劑〈香蘇飲〉 https://zh.wikisource.org/wiki/醫方集解/表裏之劑",
+    "func": "理氣解鬱，對應「理氣和中」",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈香附〉印刷頁232（個論起頁232，PDF 第392頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=392，功能「理氣解鬱」＋臺灣中藥典第四版通則〈基準方〉038〈香蘇散〉印刷頁116效能「理氣和中，解表散寒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=138",
+    "status": "查不到",
+    "note": "原文描述作用但沒有君臣字；卡面只寫功能（分析，L3）。"
+   },
+   "紫蘇葉": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "紫蘇疏表氣而散外寒",
+    "role_src": "汪昂《醫方集解》表裏之劑〈香蘇飲〉 https://zh.wikisource.org/wiki/醫方集解/表裏之劑",
+    "func": "解表散寒、行氣和胃，兩頭都管",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈紫蘇葉〉印刷頁336（個論起頁334，PDF 第496頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=496，功能「解表散寒，行氣和胃」＋臺灣中藥典第四版通則〈基準方〉038〈香蘇散〉印刷頁116效能「理氣和中，解表散寒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=138",
+    "status": "查不到",
+    "note": "原文描述作用但沒有君臣字；卡面只寫功能（分析，L3）。原文寫「紫蘇」。"
+   },
+   "炙甘草": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "甘草和中，亦能解表為使也",
+    "role_src": "汪昂《醫方集解》表裏之劑〈香蘇飲〉 https://zh.wikisource.org/wiki/醫方集解/表裏之劑",
+    "func": "補脾和胃，兼調和全方",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草，印刷頁92／PDF 第286頁，已公告、尚未生效。https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html，功能「補脾和胃，益氣復脈」＋臺灣中藥典第四版通則〈基準方〉038〈香蘇散〉印刷頁116效能「理氣和中，解表散寒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=138",
+    "status": "部分吻合",
+    "note": "原文寫「甘草」，方表寫炙甘草。 B-impl：卡面不定階（reviews/B-content-馬面.md 必改 6：汪昂〈香蘇飲〉寫甘草，基準方 038 為炙甘草）；附錄保留所引方解原句與差異。",
+    "role_quote_kept": "甘草和中，亦能解表為使也",
+    "role_src_kept": "汪昂《醫方集解》表裏之劑〈香蘇飲〉 https://zh.wikisource.org/wiki/醫方集解/表裏之劑"
+   },
+   "生薑": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "發汗解表，幫紫蘇葉散寒",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈生薑〉印刷頁414（個論起頁413，PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574，功能「發汗解表，溫中止嘔，溫肺止咳化飲」＋臺灣中藥典第四版通則〈基準方〉038〈香蘇散〉印刷頁116效能「理氣和中，解表散寒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=138",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "蔥白": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "藥典未收載單味個論，本卡不寫功能",
+    "func_L": null,
+    "func_kind": "未收載",
+    "func_basis": "第四版〔未收載〕個論，沒有功能欄可依＋臺灣中藥典第四版通則〈基準方〉038〈香蘇散〉印刷頁116效能「理氣和中，解表散寒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=138",
+    "status": "查不到",
+    "note": "第四版、第五版〔未收載〕單味個論；卡面顯示「藥典未收載單味個論」，不寫功能、不顯示分析。"
+   }
+  },
+  "shishen": {
+   "陳皮": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "理氣調中，對應「理氣」",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈陳皮〉印刷頁314（個論起頁312，PDF 第474頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=474，功能「理氣，調中，燥濕，化痰」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "麻黃": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "發汗解表（含麻黃，只讀標）",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈麻黃〉印刷頁321（個論起頁320，PDF 第481頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=481，功能「發汗，平喘，利尿」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "川芎": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "行氣，祛風止痛",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈川芎〉印刷頁35（個論起頁34，PDF 第195頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=195，功能「活血行氣，祛風止痛」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "炙甘草": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "補脾和胃，兼調和全方",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草，印刷頁92／PDF 第286頁，已公告、尚未生效。https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html，功能「補脾和胃，益氣復脈」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "香附": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "理氣解鬱",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈香附〉印刷頁232（個論起頁232，PDF 第392頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=392，功能「理氣解鬱」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "紫蘇葉": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "解表散寒，行氣和胃",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈紫蘇葉〉印刷頁336（個論起頁334，PDF 第496頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=496，功能「解表散寒，行氣和胃」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "白芷": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "解表散寒，通竅止痛",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈白芷〉印刷頁101（個論起頁100，PDF 第261頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=261，功能「解表散寒，祛風除濕，消腫排膿，通竅止痛」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "升麻": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "發表，升陽",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈升麻〉印刷頁48（個論起頁47，PDF 第208頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=208，功能「發表透疹，清熱解毒，升陽舉陷」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "葛根": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "發汗解肌，生津",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈葛根〉印刷頁359（個論起頁358，PDF 第519頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=519，功能「發汗解肌，生津，透疹，止瀉」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "赤芍": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "清熱涼血，祛瘀止痛",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈赤芍〉印刷頁160（個論起頁158，PDF 第320頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=320，功能「清熱涼血，祛瘀止痛」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "生薑": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "發汗解表",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈生薑〉印刷頁414（個論起頁413，PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574，功能「發汗解表，溫中止嘔，溫肺止咳化飲」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   }
+  },
+  "yinqiao": {
+   "連翹": {
+    "role": "君",
+    "role_L": "L2",
+    "role_quote": "辛涼透表共為君藥",
+    "role_src": "衛福部國家中醫藥研究所〈銀翹散的現代研究新知〉 https://www.nricm.edu.tw/p/406-1000-6552,r11.php?Lang=zh-tw",
+    "func": "清熱解毒，方名的「翹」",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈連翹〉印刷頁312（個論起頁311，PDF 第472頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=472，功能「清熱解毒，消癰散結」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "ok",
+    "note": "官方研究機構方解（非古籍）。"
+   },
+   "金銀花": {
+    "role": "君",
+    "role_L": "L2",
+    "role_quote": "辛涼透表共為君藥",
+    "role_src": "衛福部國家中醫藥研究所〈銀翹散的現代研究新知〉 https://www.nricm.edu.tw/p/406-1000-6552,r11.php?Lang=zh-tw",
+    "func": "清熱解毒、疏散風熱，方名的「銀」",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈金銀花〉印刷頁186（個論起頁185，PDF 第346頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=346，功能「清熱解毒，疏散風熱」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "ok",
+    "note": "官方研究機構方解（非古籍）；吳鞠通自注無君臣字。"
+   },
+   "桔梗": {
+    "role": "佐",
+    "role_L": "L2",
+    "role_quote": "三者共作佐藥",
+    "role_src": "衛福部國家中醫藥研究所〈銀翹散的現代研究新知〉 https://www.nricm.edu.tw/p/406-1000-6552,r11.php?Lang=zh-tw",
+    "func": "宣肺，利咽",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈桔梗〉印刷頁251（個論起頁250，PDF 第411頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=411，功能「宣肺，祛痰，利咽，排膿」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "ok",
+    "note": "原文：桔梗、竹葉、蘆根……三者共作佐藥。"
+   },
+   "薄荷": {
+    "role": "臣",
+    "role_L": "L2",
+    "role_quote": "薄荷、牛蒡子清熱解毒利咽用為臣藥",
+    "role_src": "衛福部國家中醫藥研究所〈銀翹散的現代研究新知〉 https://www.nricm.edu.tw/p/406-1000-6552,r11.php?Lang=zh-tw",
+    "func": "宣散風熱，利咽",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈薄荷〉印刷頁412（個論起頁411，PDF 第572頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=572，功能「宣散風熱，清利頭目，利咽，透疹」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "ok",
+    "note": ""
+   },
+   "淡竹葉": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "三者共作佐藥",
+    "role_src": "衛福部國家中醫藥研究所〈銀翹散的現代研究新知〉 https://www.nricm.edu.tw/p/406-1000-6552,r11.php?Lang=zh-tw",
+    "func": "清熱除煩",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈淡竹葉〉印刷頁299（個論起頁298，PDF 第459頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=459，功能「清熱除煩，通利小便」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "部分吻合",
+    "note": "原文寫「竹葉」，方表寫淡竹葉；本課程竹葉≠淡竹葉，對應待中醫師或藥師確認。 B-impl：卡面不定階（reviews/B-content-馬面.md 必改 6：國中醫所方解寫竹葉，基準方 113 p.121 為淡竹葉（〈淡竹葉〉p.298–299））；附錄保留所引方解原句與差異。",
+    "role_quote_kept": "三者共作佐藥",
+    "role_src_kept": "衛福部國家中醫藥研究所〈銀翹散的現代研究新知〉 https://www.nricm.edu.tw/p/406-1000-6552,r11.php?Lang=zh-tw"
+   },
+   "甘草": {
+    "role": "佐使",
+    "role_L": "L2",
+    "role_quote": "甘草……是為佐使藥",
+    "role_src": "衛福部國家中醫藥研究所〈銀翹散的現代研究新知〉 https://www.nricm.edu.tw/p/406-1000-6552,r11.php?Lang=zh-tw",
+    "func": "緩和藥性，調和諸藥",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈甘草〉印刷頁90（個論起頁88，PDF 第250頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=250，功能「補脾和胃益氣，潤肺止咳祛痰，緩急止痛，緩和藥性，調和諸藥」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "ok",
+    "note": ""
+   },
+   "荊芥": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "祛風解表，幫忙透表",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈荊芥〉印刷頁281（個論起頁279，PDF 第441頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=441，功能「祛風解表，透疹，消瘡」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "淡豆豉": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "解表，宣發鬱熱",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈淡豆豉〉印刷頁300（個論起頁299，PDF 第460頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=460，功能「解表，除煩，發汗，健胃，宣發鬱熱」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "牛蒡子": {
+    "role": "臣",
+    "role_L": "L2",
+    "role_quote": "薄荷、牛蒡子清熱解毒利咽用為臣藥",
+    "role_src": "衛福部國家中醫藥研究所〈銀翹散的現代研究新知〉 https://www.nricm.edu.tw/p/406-1000-6552,r11.php?Lang=zh-tw",
+    "func": "疏散風熱，利咽",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈牛蒡子〉印刷頁72（個論起頁71，PDF 第232頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=232，功能「疏散風熱，解毒透疹，利咽散腫」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "ok",
+    "note": ""
+   },
+   "蘆根": {
+    "role": "佐",
+    "role_L": "L2",
+    "role_quote": "三者共作佐藥",
+    "role_src": "衛福部國家中醫藥研究所〈銀翹散的現代研究新知〉 https://www.nricm.edu.tw/p/406-1000-6552,r11.php?Lang=zh-tw",
+    "func": "清肺熱，生津止渴",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈蘆根〉印刷頁434（個論起頁434，PDF 第594頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=594，功能「清肺熱，祛痰排膿，潤燥緩咳，清胃熱，生津除煩止渴，止嘔，利尿」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "ok",
+    "note": ""
+   }
+  },
+  "sangju": {
+   "杏仁": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "止咳平喘（依〈苦杏仁〉個論，見部分吻合）",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈苦杏仁〉印刷頁226（個論起頁224，PDF 第386頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=386，功能「止咳平喘，潤腸通便」＋臺灣中藥典第四版通則〈基準方〉111〈桑菊飲〉印刷頁121效能「疏風清熱、宣肺止咳」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。 方表作杏仁，與〈苦杏仁〉的對應待確認；功能分析只依桑菊飲效能。"
+   },
+   "連翹": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "清熱解毒",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈連翹〉印刷頁312（個論起頁311，PDF 第472頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=472，功能「清熱解毒，消癰散結」＋臺灣中藥典第四版通則〈基準方〉111〈桑菊飲〉印刷頁121效能「疏風清熱、宣肺止咳」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "薄荷": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "宣散風熱，清利頭目",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈薄荷〉印刷頁412（個論起頁411，PDF 第572頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=572，功能「宣散風熱，清利頭目，利咽，透疹」＋臺灣中藥典第四版通則〈基準方〉111〈桑菊飲〉印刷頁121效能「疏風清熱、宣肺止咳」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "桑葉": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "疏散風熱、清肺，方名的「桑」",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈桑葉〉印刷頁249（個論起頁248，PDF 第409頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=409，功能「疏散風熱，清肺潤燥，清肝明目」＋臺灣中藥典第四版通則〈基準方〉111〈桑菊飲〉印刷頁121效能「疏風清熱、宣肺止咳」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "菊花": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "疏風清熱，方名的「菊」",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈菊花〉印刷頁338（個論起頁337，PDF 第498頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=498，功能「疏風清熱，解毒，平肝明目」＋臺灣中藥典第四版通則〈基準方〉111〈桑菊飲〉印刷頁121效能「疏風清熱、宣肺止咳」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "桔梗": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "宣肺，祛痰",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈桔梗〉印刷頁251（個論起頁250，PDF 第411頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=411，功能「宣肺，祛痰，利咽，排膿」＋臺灣中藥典第四版通則〈基準方〉111〈桑菊飲〉印刷頁121效能「疏風清熱、宣肺止咳」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "甘草": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "潤肺止咳，調和諸藥",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈甘草〉印刷頁90（個論起頁88，PDF 第250頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=250，功能「補脾和胃益氣，潤肺止咳祛痰，緩急止痛，緩和藥性，調和諸藥」＋臺灣中藥典第四版通則〈基準方〉111〈桑菊飲〉印刷頁121效能「疏風清熱、宣肺止咳」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   },
+   "蘆根": {
+    "role": null,
+    "role_L": null,
+    "role_quote": "",
+    "role_src": "",
+    "func": "清肺熱，生津",
+    "func_L": "L3",
+    "func_kind": "分析",
+    "func_basis": "臺灣中藥典第四版〈蘆根〉印刷頁434（個論起頁434，PDF 第594頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=594，功能「清肺熱，祛痰排膿，潤燥緩咳，清胃熱，生津除煩止渴，止嘔，利尿」＋臺灣中藥典第四版通則〈基準方〉111〈桑菊飲〉印刷頁121效能「疏風清熱、宣肺止咳」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
+    "status": "查不到",
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+   }
   }
  },
  "lists": {
@@ -685,18 +1446,30 @@
    "四君子湯／生薑、大棗：《醫方集解》組成有薑三片、棗二枚，方解君臣佐使只分給參、朮、苓、草；《成方便讀》寫「引以薑、棗，大和營衛」，無君臣字樣。卡面不標君臣，功能為 L3 分析。",
    "平胃散／生薑、大棗：《醫方集解》只寫「加薑、棗煎」，《醫宗金鑑》柯琴集注未提薑棗；現代方解表 403 未讀到。卡面不標君臣，功能為 L3 分析。",
    "不換金正氣散（169）八味的君臣佐使：《醫方集解》消導之劑〈平胃散〉附方只寫「本方加藿香、半夏，名藿香平胃散，又名不換金正氣散」；中藥典基準方只列處方、效能、適應症。牛頭 2026-12-06 未找到可回查的本方君臣原文（PubMed 查本方 0 筆）。卡面全部標「分析」L3。",
-   "胃苓湯（196）十一味的君臣佐使：《醫方集解》利濕之劑〈五苓散〉附方只寫「本方合平胃散，名胃苓湯」；出典《中國醫學大辭典》牛頭未取得原書頁。卡面全部標「分析」L3。"
+   "胃苓湯（196）十一味的君臣佐使：《醫方集解》利濕之劑〈五苓散〉附方只寫「本方合平胃散，名胃苓湯」；出典《中國醫學大辭典》牛頭未取得原書頁。卡面全部標「分析」L3。",
+   "感冒卷（B）：蔥白：第四版、第五版均〔未收載〕單味個論。搜尋範圍：thp4.txt、thp5.txt 全文查「蔥白」「葱白」及學名 Allium fistulosum／ALLII FISTULOSI，只出現在〈基準方〉處方欄與製法註（第四版行 11626、11724、12354、12359、12997、12999；第五版對應 6 處），沒有個論標題。缺：單味性味歸經的臺灣官方規格。",
+   "感冒卷（B）：桑菊飲全部八味的君臣佐使：《溫病條辨》卷一自注（維基文庫）無君臣字；農業部 kmweb.moa.gov.tw id=37406、中醫藥司方頁、國家中醫藥研究所站內搜尋都沒有分配；中國醫藥大學 spbcm 頁 404；港浸大方解表 403。卡面只寫功能（L3 分析）。",
+   "感冒卷（B）：十神湯全部十一味的君臣佐使：《醫方集解》發表之劑〈十神湯〉（yibian sid=613）只有「芍藥和陰氣于發汗之中」「甘草和陽氣于疎利之隊」「陳皮以導裏氣」等作用描述，無君臣字。",
+   "感冒卷（B）：葛根湯的桂枝、白芍、炙甘草、生薑、大棗；香蘇散的生薑、蔥白；銀翹散的荊芥、淡豆豉：所讀原文沒有角色。"
   ],
   "部分吻合": [
    "炙甘草性味歸經：取第五版〈甘草〉【炮製品】炙甘草原文（已公告、尚未生效）；與中國藥典 2020 年版〈炙甘草〉字句相同（轉錄頁，待官方複核）；現行第四版未記載。",
    "四君子湯／炙甘草：汪昂列使，但原文寫「甘草」；基準方 006 用炙甘草。",
    "平胃散／厚朴：柯琴列佐（已核原文）；現代教材多列臣（原表 403 未讀到）。卡面採佐。",
-   "胃苓湯／生薑、大棗：方表列入處方，但同欄註「傳統製劑不加生薑、大棗」（第四版印刷頁 128、第五版 150 同文）。卡上照方表列兩味，易寫錯欄寫明這條註記。"
+   "胃苓湯／生薑、大棗：方表列入處方，但同欄註「傳統製劑不加生薑、大棗」（第四版印刷頁 128、第五版 150 同文）。卡上照方表列兩味，易寫錯欄寫明這條註記。",
+   "感冒卷（B）：杏仁：方表寫「杏仁」，第四版個論名〈苦杏仁〉（印刷頁224起）；藥典未寫兩者對應，性味歸經暫取〈苦杏仁〉並標部分吻合。",
+   "感冒卷（B）：桂枝湯：成無己原文寫「桂」「芍藥」「甘草」，方表為桂枝、白芍、炙甘草。另《醫宗金鑑》卷三十一（四庫本）作「君以桂枝」，與成無己一致（agent 讀取，牛頭未逐字核）。",
+   "感冒卷（B）：葛根湯：《醫宗金鑑》只給葛根「君」、麻黃「佐」，且都是相對桂枝的說法。",
+   "感冒卷（B）：香蘇散：《醫方集解》方名作「香蘇飲」，方義用「橘紅」、組成用「陳皮（去白）」；只有陳皮（佐）、甘草（使）有角色字。",
+   "感冒卷（B）：銀翹散：角色出自國家中醫藥研究所（官方研究機構）方解，不是古籍；原文「竹葉」對方表「淡竹葉」。",
+   "感冒卷（B）：銀翹散：角色出自國家中醫藥研究所〈銀翹散的現代研究新知〉方解首段（官方研究機構，不是古籍）。該段講的是《溫病條辨》古方：原文作「竹葉」，並以鮮蘆根湯煎服；現行第四版方表作淡竹葉、蘆根，且蘆根列入處方。所以淡竹葉卡上只列功能分析，蘆根「佐」沿用方解並註明這個差別。"
   ],
   "無法確認": [
    "神麴性味歸經（辛、甘，溫；歸脾、胃經）：證據不足。馬面引重慶市《中藥飲片炮製規範及標準》〈六神曲〉印刷頁193，牛頭 2026-12-06 直讀該 PDF 回傳 403，未能獨立核對；兩版中藥典均〔未收載〕。要補：可開啟的該頁截圖或下載檔，或另一份官方飲片標準（例：其他省市炮製規範）交叉比對。卡面需標「非臺灣中藥典，待官方複核」。",
    "保和丸／神麴、萊菔子、半夏、茯苓、陳皮的君臣佐使：證據不足。港浸大方解表 F00176 直讀 403；安徽中醫藥大學大綱只寫「配以神曲、莱菔子等」。要補：可開啟的港浸大原表截圖，或《方劑學》規劃教材保和丸方解頁。補齊前卡面不標君臣，只寫汪昂原句與功能。",
-   "芍藥甘草湯／炙甘草的「佐」說：現代顆粒申報資料（nhsa.gov.cn）牛頭未核原文；卡面採已核的汪琥「臣」。"
+   "芍藥甘草湯／炙甘草的「佐」說：現代顆粒申報資料（nhsa.gov.cn）牛頭未核原文；卡面採已核的汪琥「臣」。",
+   "感冒卷（B）：《傷寒明理論》卷次：維基文庫版標「卷下・諸藥方論」，其他底本作卷四；要看底本。",
+   "感冒卷（B）：港浸大中藥方劑圖像數據庫銀翹散方解表（F00008）：直讀 403，搜尋摘要顯示有君臣表但未讀到，不引用。"
   ]
  }
 }

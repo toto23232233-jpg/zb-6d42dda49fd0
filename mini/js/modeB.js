@@ -1,7 +1,14 @@
 'use strict';
 // ===== B｜搶丹擂台 =====
 const POT=14;let B=null;const RO_B=id=>/(麻黃|附子)/.test(FORM[id].need.join())?'<span class="ro">只讀標・不選品</span>':'';
-function bFamilies(){return D.B_FAM.filter(f=>f.formulas.every(x=>FORM[x]))}
+/* B-fix（馬面 B-xcheck 必改 2）：擂台第十一週才開（地圖、獨立主選單、直接路由都擋）；含麻黃的家族（b5 桂枝對葛根）不進擂台，
+   葛根湯只在 A8 開卷預覽、紅旗分流與丹方卡讀標。W11 後要不要例外開放辨方，待楚江王依核可紀錄確認。 */
+const B_OPEN_WK=11;
+const bWk=()=>wkNo(QP.get('wk'));
+const bIsOpen=()=>bWk()>=B_OPEN_WK;
+function bLocked(then){openModal(`<h2>搶丹擂台還沒開</h2>搶丹擂台第十一週才開${bWk()?`（現在是${wkCn(bWk())}）`:''}。請從修煉地圖進入，地圖會依週次開放。<br><span class="small">含麻黃的方（例如葛根湯）只讀標、不選品，不進擂台。</span>`);
+ const b=$('mClose');if(EMBED){b.textContent='回地圖';b.onclick=()=>{closeModal();toMap()}}else b.onclick=()=>{closeModal();then&&then()}}
+function bFamilies(){return D.B_FAM.filter(f=>f.formulas.every(x=>FORM[x])&&!f.formulas.some(x=>FORM[x].need.includes('麻黃')))}
 function bList(){show('blist');setChar('walk');const p=$('blistBody');p.innerHTML='';
  bFamilies().forEach((F,i)=>{const s=SAVE.stars['B'+F.id]||0;const d=document.createElement('div');d.className='lv';
   d.innerHTML=`<div class="no">${i+1}</div><div class="tx"><div class="tt">${F.name}${F.readOnly?'<span class="tag">只讀標</span>':''}</div><div class="ss">${F.formulas.map(x=>FORM[x].n).join(' vs ')}${F.week?'｜'+F.week:''}</div></div><div class="stars">${'★'.repeat(s)}<span style="color:#cdbd9c">${'★'.repeat(3-s)}</span></div>`;
@@ -10,7 +17,7 @@ const bSet=id=>new Set(FORM[id].need.map(norm));
 function bCands(){const rev=B.revealed.map(norm);return B.F.formulas.filter(id=>{const s=bSet(id);if(!rev.every(h=>s.has(h)))return false;return B.allIn?s.size===new Set(rev).size:true})}
 function bStart(i){clearTimers();const F=bFamilies()[i];
  B={i,F,meWins:0,bossWins:0,hearts:3,streak:0,score:0,round:0,early:0,over:false,log:[]};
- show('bplay');showChar(true);setChar('think');$('bFam').textContent=F.name;bRound();SAVE.plays.B++;persist()}
+ show('bplay');$('bMsg').classList.remove('grow');showChar(true);setChar('think');$('bFam').textContent=F.name;bRound();SAVE.plays.B++;persist()}
 function bHud(){$('bScore').textContent=B.score;$('bMe').textContent='你 '+'●'.repeat(B.meWins)+'○'.repeat(3-B.meWins)+'　'+'♥'.repeat(B.hearts)+'♡'.repeat(3-B.hearts);$('bBoss').textContent='關主 '+'●'.repeat(B.bossWins)+'○'.repeat(3-B.bossWins);$('bStreak').textContent='連勝 ×'+B.streak}
 function bRound(){B.round++;B.target=pick(B.F.formulas);B.order=shuffle(FORM[B.target].need);B.revealed=[];B.allIn=false;B.idAt=null;B.locked=false;B.rivalAt=null;
  const pot=$('bPot');pot.innerHTML='';for(let k=0;k<POT;k++){const d=document.createElement('div');d.className='pslot';d.id='ps'+k;pot.appendChild(d)}
@@ -18,7 +25,7 @@ function bRound(){B.round++;B.target=pick(B.F.formulas);B.order=shuffle(FORM[B.t
  $('bBell').textContent='';$('bExplain').innerHTML='';let ro=$('bRO');if(!ro){ro=document.createElement('div');ro.id='bRO';ro.className='robar';$('bPot').before(ro)}ro.textContent=B.F.readOnly?'⚠ 這座擂台有含麻黃／附子類的方：只讀標、不選品。':'';ro.style.display=B.F.readOnly?'':'none';$('bNext').classList.add('hidden');
  bMsg(`第 ${B.round} 局：藥一味一味落進爐。看到能分家的那一味再按！太早按，猜中也只算 10 分。`);bHud();
  B.speed=Math.max(900,1400-B.round*60);B.tick=every(bDrop,B.speed);later(bDrop,600)}
-function bMsg(t){$('bMsg').textContent=t}
+function bMsg(t){const e=$('bMsg');e.textContent=t;fitMsg(e)}   // B-fix：同 aMsg，放不下就長高、不裁字
 function bDrop(){if(!B||B.over||B.locked)return;
  if(B.revealed.length>=B.order.length){if(!B.allIn){B.allIn=true;$('bBell').textContent='🔔 全味已入：爐裡就這些，沒有再加了';sfx('sfx_bell');checkId()}return}
  const h=B.order[B.revealed.length];B.revealed.push(h);const e=$('ps'+(B.revealed.length-1));e.textContent=h;e.classList.add('on');sfx('sfx_drop');checkId()}
