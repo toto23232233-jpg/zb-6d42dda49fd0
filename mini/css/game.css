@@ -177,7 +177,7 @@ textarea{width:100%;font-family:inherit;font-size:16px;border:2px solid #8a5a2b;
 .triage{display:flex;gap:8px;margin:8px 0}
 .triage .btn{flex:1;min-height:48px}
 .ro{display:inline-block;background:#b8321b;color:#fff;font-size:12px;border-radius:6px;padding:1px 6px;margin-left:4px}
-.robar{background:#fff0c9;border:2px solid #d99a1e;border-radius:8px;padding:4px 8px;font-size:14px;margin:4px 0;color:#7a3a00}
+.robar{background:#fff0c9;border:2px solid #d99a1e;border-radius:8px;padding:4px 8px;font-size:15px;line-height:1.35;margin:4px 0;color:#7a3a00}
 .pslot.late{opacity:.6;outline:2px dashed #fff6e0;outline-offset:-4px}
 #fbSum{user-select:text;-webkit-user-select:text}
 
@@ -221,3 +221,13 @@ textarea{width:100%;font-family:inherit;font-size:16px;border:2px solid #8a5a2b;
 .askb.bad{opacity:.55;text-decoration:line-through}
 .aq-s{font-size:15px;color:#6b3d1c}
 .slot.segdone{border:2px solid #2f7d4f;background:#eef6e6;color:#1d4d2e;font-size:15px;flex-basis:100%}
+
+/* r5-D：含麻黃安全提醒 tag＋L chip（mini 內） */
+.ro.mh{background:#fff3e0;color:#8a2a0e;border:1px solid #b8321b}
+.lchip{display:inline-block;font-size:15px;line-height:1.2;padding:0 4px;margin-left:4px;border:1px solid #7a2e12;border-radius:4px;color:#7a2e12;background:#fff;vertical-align:middle}
+.robar .lchip{font-size:15px}
+
+/* D-fix（馬面 D-xcheck 必改 2）：擂台含麻黃提醒（兩行＋完整提醒鈕，命中區 ≥44px）、結算與完整提醒面板逐行 L chip */
+.robar .mhs{font-size:15px;line-height:1.35}
+.robar .mhfull{min-height:44px;min-width:44px;font-size:15px;padding:4px 12px;margin:4px 0 0}
+.mhcard .mhs,.mhfull-list .mhs{font-size:15px;line-height:1.4;margin:4px 0;color:#8a2a0e}

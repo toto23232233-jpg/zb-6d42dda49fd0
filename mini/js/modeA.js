@@ -10,7 +10,7 @@ const aLevel=i=>i<0?A_TUT:D.A_LEVELS[i];
    它多出來的藥只當「別家磚」，結算的家族表標「只讀標・不選品」。 */
 const aRef=L=>(L.ref||[]).filter(x=>FORM[x]);
 const aAll=L=>L.pool.concat(aRef(L));
-const roMark=id=>FORM[id].need.includes('麻黃')?'<span class="ro">只讀標・不選品</span>':'';
+const roMark=id=>mhTag(FORM[id].need);   // r5-D：含麻黃改掛安全提醒（不再只讀）
 const COLORS=['#c0392b','#2f7d4f','#2b6cb0','#b7791f','#7b3fa0','#0f8b8d','#a0522d','#5a6b2a','#c2185b','#37474f','#8d6e63','#00796b','#d35400','#1a5276','#6c3483'];
 function aLevelList(){
  show('alist');setChar('walk');const p=$('alistBody');p.innerHTML='';
@@ -46,7 +46,7 @@ function aStart(i){
  $('aHint').classList.toggle('hidden',L.closed);$('aSeal').classList.toggle('hidden',!L.closed);
  $('aMsg').classList.remove('grow');{const ab=$('aAsk');if(ab)ab.hidden=true;$('aBoardWrap').classList.remove('asking')}setRound(0);$('board').innerHTML='';sizeBoard();
  for(let c=0;c<AC_COLS;c++){G.board[c]=[];for(let r=0;r<AC_ROWS;r++)G.board[c][r]=mkTile(rndHerb(),r,c,false)}
- aMsg(aRef(L).length?`開卷：只收「${FORM[L.pool[0]].n}」。${aRef(L).map(x=>FORM[x].n).join('、')}含麻黃，只讀標、不選品；多的藥是別家磚。`:L.tut?'新手爐：盤上都是四君子湯的藥。點兩顆以上相連的同名藥，收齊六味就丹成。':L.boss?`${L.boss}搶著煉同一爐！至少兩顆相連的同名藥才能點爆。`:'至少兩顆相連的同名藥才能點爆。丹單上有的才收，別家的不要碰。');
+ aMsg(L.mh?`開卷：${L.pool.map(x=>FORM[x].n).join('、')}都要收。${L.pool.filter(x=>FORM[x].need.includes('麻黃')).map(x=>FORM[x].n).join('、')}含麻黃，用前先問醫師或藥師。`:aRef(L).length?`開卷：只收「${FORM[L.pool[0]].n}」。${aRef(L).map(x=>FORM[x].n).join('、')}是只讀參照；多的藥是別家磚。`:L.tut?'新手爐：盤上都是四君子湯的藥。點兩顆以上相連的同名藥，收齊六味就丹成。':L.boss?`${L.boss}搶著煉同一爐！至少兩顆相連的同名藥才能點爆。`:'至少兩顆相連的同名藥才能點爆。丹單上有的才收，別家的不要碰。');
  if(G.ask)showAsk();
  if(L.boss)banner('關主挑戰！');
  renderHud();sizeBoard();requestAnimationFrame(sizeBoard);ensureMove();every(aTick,1000);SAVE.plays.A++;persist();

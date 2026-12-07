@@ -537,7 +537,13 @@
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第四版〈蒼朮〉印刷頁375（個論起頁374，PDF 第535頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=535，功能「燥濕健脾，發汗，祛風濕」＋臺灣中藥典第四版通則〈基準方〉197〈平胃散〉印刷頁128效能「燥濕健脾，理氣和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
     "status": "ok",
-    "note": ""
+    "note": "",
+    "infer": {
+     "tag": "動",
+     "l1": "蒼朮素：小鼠胃排空加快",
+     "l2": "推：對讀「脘腹脹滿」",
+     "L": "L3"
+    }
    },
    "生薑": {
     "role": null,
@@ -549,7 +555,13 @@
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第四版〈生薑〉印刷頁414（個論起頁413，PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574，功能「發汗解表，溫中止嘔，溫肺止咳化飲」＋臺灣中藥典第四版通則〈基準方〉197〈平胃散〉印刷頁128效能「燥濕健脾，理氣和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150。另參 香港浸會大學中藥方劑圖像數據庫〈平胃散〉方解表（轉載，待官方複核） https://www.chinesedoctor.com.hk/formula_detail.asp?formula_id=1118",
     "status": "查不到",
-    "note": "《醫方集解》只記加薑、棗煎；柯琴集注未提薑棗。現代方解表（chinesedoctor 1118）403 未能讀到。比照四君子湯薑棗處理，不標君臣。"
+    "note": "《醫方集解》只記加薑、棗煎；柯琴集注未提薑棗。現代方解表（chinesedoctor 1118）403 未能讀到。比照四君子湯薑棗處理，不標君臣。",
+    "infer": {
+     "tag": "細",
+     "l1": "6-薑辣素：體外抑制5-HT₃",
+     "l2": "推：對讀「噁心嘔吐」",
+     "L": "L3"
+    }
    },
    "大棗": {
     "role": null,
@@ -661,7 +673,13 @@
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第四版〈蒼朮〉印刷頁375（個論起頁374，PDF 第535頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=535，功能「燥濕健脾，發汗，祛風濕」＋臺灣中藥典第四版通則〈基準方〉196〈胃苓湯〉印刷頁128效能「祛濕化滯，健脾和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=150",
     "status": "ok",
-    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。"
+    "note": "《醫方集解》只寫「五苓散合平胃散」＝胃苓湯，沒有分君臣佐使；牛頭查不到本方君臣佐使的原文。卡面不標君臣，功能為 L3 分析。",
+    "infer": {
+     "tag": "動",
+     "l1": "蒼朮素：小鼠胃排空加快",
+     "l2": "推：對讀「化滯」",
+     "L": "L3"
+    }
    },
    "厚朴": {
     "role": null,
@@ -833,7 +851,21 @@
     "status": "部分吻合",
     "note": "原文寫「甘草」，方表寫炙甘草。 B-impl：卡面不定階（reviews/B-content-馬面.md 必改 7：原文「甘草」；改功能分析，附錄保留原名）；附錄保留所引方解原句與差異。",
     "role_quote_kept": "而甘草為佐也",
-    "role_src_kept": "成無己《傷寒明理論》卷下〈諸藥方論・桂枝湯方〉 https://zh.wikisource.org/wiki/傷寒明理論"
+    "role_src_kept": "成無己《傷寒明理論》卷下〈諸藥方論・桂枝湯方〉 https://zh.wikisource.org/wiki/傷寒明理論",
+    "comp_card": [
+     {
+      "t": "類固醇樣：甘草可致假性醛固酮症，低鉀水腫",
+      "L": "L2"
+     },
+     {
+      "t": "炙甘草也含甘草酸；抗發炎多為細胞動物資料",
+      "L": "L3"
+     },
+     {
+      "t": "藥師提醒：查血鉀血壓、利尿劑、重複甘草",
+      "L": "L2"
+     }
+    ]
    },
    "生薑": {
     "role": "使",
@@ -845,7 +877,13 @@
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第四版〈生薑〉印刷頁414（個論起頁413，PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574，功能「發汗解表，溫中止嘔，溫肺止咳化飲」＋臺灣中藥典第四版通則〈基準方〉023〈桂枝湯〉印刷頁115效能「解肌發表，調和營衛」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
     "status": "ok",
-    "note": ""
+    "note": "",
+    "infer": {
+     "tag": "細",
+     "l1": "6-薑辣素：體外抑制5-HT₃",
+     "l2": "推：對讀「鼻鳴乾嘔」",
+     "L": "L3"
+    }
    },
    "大棗": {
     "role": "使",
@@ -880,7 +918,7 @@
     "role_L": null,
     "role_quote": "麻黄佐桂枝發太陽榮衛之汗",
     "role_src": "《御纂醫宗金鑑》卷三十一〈葛根湯〉註（四庫全書本） https://zh.wikisource.org/wiki/御纂醫宗金鑑_(四庫全書本)/卷31",
-    "func": "發汗，讓全方發散更強（含麻黃，只讀標）",
+    "func": "發汗，讓全方發散更強（含麻黃）",
     "func_L": "L3",
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第四版〈麻黃〉印刷頁321（個論起頁320，PDF 第481頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=481，功能「發汗，平喘，利尿」＋臺灣中藥典第四版通則〈基準方〉025〈葛根湯〉印刷頁115效能「發汗解肌」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
@@ -923,7 +961,21 @@
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草，印刷頁92／PDF 第286頁，已公告、尚未生效。https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html，功能「補脾和胃，益氣復脈」＋臺灣中藥典第四版通則〈基準方〉025〈葛根湯〉印刷頁115效能「發汗解肌」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=137",
     "status": "查不到",
-    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。",
+    "comp_card": [
+     {
+      "t": "類固醇樣：甘草可致假性醛固酮症，低鉀水腫",
+      "L": "L2"
+     },
+     {
+      "t": "炙甘草也含甘草酸；抗發炎多為細胞動物資料",
+      "L": "L3"
+     },
+     {
+      "t": "藥師提醒：查血鉀血壓、利尿劑、重複甘草",
+      "L": "L2"
+     }
+    ]
    },
    "生薑": {
     "role": null,
@@ -1001,7 +1053,21 @@
     "status": "部分吻合",
     "note": "原文寫「甘草」，方表寫炙甘草。 B-impl：卡面不定階（reviews/B-content-馬面.md 必改 6：汪昂〈香蘇飲〉寫甘草，基準方 038 為炙甘草）；附錄保留所引方解原句與差異。",
     "role_quote_kept": "甘草和中，亦能解表為使也",
-    "role_src_kept": "汪昂《醫方集解》表裏之劑〈香蘇飲〉 https://zh.wikisource.org/wiki/醫方集解/表裏之劑"
+    "role_src_kept": "汪昂《醫方集解》表裏之劑〈香蘇飲〉 https://zh.wikisource.org/wiki/醫方集解/表裏之劑",
+    "comp_card": [
+     {
+      "t": "類固醇樣：甘草可致假性醛固酮症，低鉀水腫",
+      "L": "L2"
+     },
+     {
+      "t": "炙甘草也含甘草酸；抗發炎多為細胞動物資料",
+      "L": "L3"
+     },
+     {
+      "t": "藥師提醒：查血鉀血壓、利尿劑、重複甘草",
+      "L": "L2"
+     }
+    ]
    },
    "生薑": {
     "role": null,
@@ -1046,7 +1112,7 @@
     "role_L": null,
     "role_quote": "",
     "role_src": "",
-    "func": "發汗解表（含麻黃，只讀標）",
+    "func": "發汗解表（含麻黃）",
     "func_L": "L3",
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第四版〈麻黃〉印刷頁321（個論起頁320，PDF 第481頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=481，功能「發汗，平喘，利尿」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
@@ -1075,7 +1141,21 @@
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草，印刷頁92／PDF 第286頁，已公告、尚未生效。https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html，功能「補脾和胃，益氣復脈」＋臺灣中藥典第四版通則〈基準方〉102〈十神湯〉印刷頁121效能「解肌發表、理氣通陽」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
     "status": "查不到",
-    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。",
+    "comp_card": [
+     {
+      "t": "類固醇樣：甘草可致假性醛固酮症，低鉀水腫",
+      "L": "L2"
+     },
+     {
+      "t": "炙甘草也含甘草酸；抗發炎多為細胞動物資料",
+      "L": "L3"
+     },
+     {
+      "t": "藥師提醒：查血鉀血壓、利尿劑、重複甘草",
+      "L": "L2"
+     }
+    ]
    },
    "香附": {
     "role": null,
@@ -1209,7 +1289,13 @@
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第四版〈薄荷〉印刷頁412（個論起頁411，PDF 第572頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=572，功能「宣散風熱，清利頭目，利咽，透疹」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
     "status": "ok",
-    "note": ""
+    "note": "",
+    "infer": {
+     "tag": "人",
+     "l1": "薄荷醇喉糖：主觀鼻通氣感",
+     "l2": "推：客觀鼻阻力未變，無咽痛終點",
+     "L": "L3"
+    }
    },
    "淡竹葉": {
     "role": null,
@@ -1235,7 +1321,21 @@
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第四版〈甘草〉印刷頁90（個論起頁88，PDF 第250頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=250，功能「補脾和胃益氣，潤肺止咳祛痰，緩急止痛，緩和藥性，調和諸藥」＋臺灣中藥典第四版通則〈基準方〉113〈銀翹散〉印刷頁121效能「辛涼透表、清熱解毒」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
     "status": "ok",
-    "note": ""
+    "note": "",
+    "comp_card": [
+     {
+      "t": "類固醇樣：甘草可致假性醛固酮症，低鉀水腫",
+      "L": "L2"
+     },
+     {
+      "t": "細胞抑制PGE2；本方人體抗發炎未證實",
+      "L": "L3"
+     },
+     {
+      "t": "藥師提醒：查血鉀血壓、利尿劑、重複甘草",
+      "L": "L2"
+     }
+    ]
    },
    "荊芥": {
     "role": null,
@@ -1321,7 +1421,13 @@
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第四版〈薄荷〉印刷頁412（個論起頁411，PDF 第572頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=572，功能「宣散風熱，清利頭目，利咽，透疹」＋臺灣中藥典第四版通則〈基準方〉111〈桑菊飲〉印刷頁121效能「疏風清熱、宣肺止咳」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
     "status": "查不到",
-    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。",
+    "infer": {
+     "tag": "人",
+     "l1": "薄荷醇喉糖：主觀鼻通氣感",
+     "l2": "推：客觀鼻阻力未變，無咽痛終點",
+     "L": "L3"
+    }
    },
    "桑葉": {
     "role": null,
@@ -1369,7 +1475,21 @@
     "func_kind": "分析",
     "func_basis": "臺灣中藥典第四版〈甘草〉印刷頁90（個論起頁88，PDF 第250頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=250，功能「補脾和胃益氣，潤肺止咳祛痰，緩急止痛，緩和藥性，調和諸藥」＋臺灣中藥典第四版通則〈基準方〉111〈桑菊飲〉印刷頁121效能「疏風清熱、宣肺止咳」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
     "status": "查不到",
-    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。"
+    "note": "所查原文沒有明列此味君臣佐使；卡面只寫功能（分析，L3，非方解原文）。",
+    "comp_card": [
+     {
+      "t": "類固醇樣：甘草可致假性醛固酮症，低鉀水腫",
+      "L": "L2"
+     },
+     {
+      "t": "抗發炎屬細胞資料；甘草黃酮止咳是動物資料",
+      "L": "L3"
+     },
+     {
+      "t": "藥師提醒：查血鉀血壓、利尿劑、重複甘草",
+      "L": "L2"
+     }
+    ]
    },
    "蘆根": {
     "role": null,
@@ -1509,7 +1629,21 @@
     "func_basis": "臺灣中藥典第五版〈甘草〉【炮製品】炙甘草印刷頁92（已公告、尚未生效），功能「補脾和胃，益氣復脈」；第四版〔未記載〕炙甘草＋臺灣中藥典第四版通則〈基準方〉041〈藿香正氣散〉印刷頁116效能「解表化濕、理氣和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=138",
     "status": "部分吻合",
     "note": "汪昂原文寫「甘草」，方表寫「炙甘草」；汪昂把朮、苓、甘草合稱「臣使」。（C-impl：古方與現行方表藥名或炮製不同，卡面不定階，功能為 L3 分析；古方稱謂與原句見附錄）",
-    "role_quote_ctx": "朮苓甘草益脾去濕，以輔正氣為臣使也"
+    "role_quote_ctx": "朮苓甘草益脾去濕，以輔正氣為臣使也",
+    "comp_card": [
+     {
+      "t": "類固醇樣：甘草可致假性醛固酮症，低鉀水腫",
+      "L": "L2"
+     },
+     {
+      "t": "炙甘草也含甘草酸；抗發炎多為細胞動物資料",
+      "L": "L3"
+     },
+     {
+      "t": "藥師提醒：查血鉀血壓、利尿劑、重複甘草",
+      "L": "L2"
+     }
+    ]
    },
    "藿香": {
     "role": "君",
@@ -1613,7 +1747,13 @@
     "func_basis": "臺灣中藥典第四版〈生薑〉印刷頁414（PDF 第574頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=574＋臺灣中藥典第四版通則〈基準方〉187〈二陳湯〉印刷頁127效能「燥濕化痰，理氣和中」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=149",
     "status": "ok",
     "note": "汪昂組成寫「加薑煎」並註「薑能製半夏之毒」，沒有分君臣。卡面不標君臣，功能為 L3 分析。",
-    "role_quote_ctx": "薑能製半夏之毒"
+    "role_quote_ctx": "薑能製半夏之毒",
+    "infer": {
+     "tag": "細",
+     "l1": "6-薑辣素：體外抑制5-HT₃",
+     "l2": "推：對讀「噁心嘔吐」",
+     "L": "L3"
+    }
    }
   },
   "shensu": {
@@ -1667,7 +1807,21 @@
     "func_basis": "臺灣中藥典第四版〈甘草〉印刷頁90（PDF 第250頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=250＋臺灣中藥典第四版通則〈基準方〉037〈參蘇飲〉印刷頁116效能「益氣解表、宣肺化痰」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=138",
     "status": "ok",
     "note": "汪昂這段方解只說各組藥的作用，沒有寫君臣佐使；卡面不標君臣，功能為 L3 分析。",
-    "role_quote_ctx": "勞傷宜補中，故用參苓甘草"
+    "role_quote_ctx": "勞傷宜補中，故用參苓甘草",
+    "comp_card": [
+     {
+      "t": "類固醇樣：甘草可致假性醛固酮症，低鉀水腫",
+      "L": "L2"
+     },
+     {
+      "t": "止咳：甘草黃酮有動物資料，本方人體未證實",
+      "L": "L3"
+     },
+     {
+      "t": "藥師提醒：查血鉀血壓、利尿劑、重複甘草",
+      "L": "L2"
+     }
+    ]
    },
    "木香": {
     "role": null,
@@ -1732,7 +1886,13 @@
     "func_basis": "臺灣中藥典第四版〈前胡〉印刷頁196（PDF 第356頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=356＋臺灣中藥典第四版通則〈基準方〉037〈參蘇飲〉印刷頁116效能「益氣解表、宣肺化痰」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=138",
     "status": "ok",
     "note": "汪昂這段方解只說各組藥的作用，沒有寫君臣佐使；卡面不標君臣，功能為 L3 分析。",
-    "role_quote_ctx": "風寒宜解表，故用蘇葛前胡"
+    "role_quote_ctx": "風寒宜解表，故用蘇葛前胡",
+    "infer": {
+     "tag": "離",
+     "l1": "前胡甲素：兔氣管鬆弛",
+     "l2": "推：對讀「咳嗽」",
+     "L": "L3"
+    }
    },
    "人參": {
     "role": null,
@@ -1838,7 +1998,13 @@
     "func_basis": "臺灣中藥典第四版〈前胡〉印刷頁196（PDF 第356頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=356＋臺灣中藥典第四版通則〈基準方〉112〈杏蘇散〉印刷頁121效能「溫散風寒、宣肺化痰」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
     "status": "ok",
     "note": "吳瑭方論原句另提「芩」，是加減語境，兩版基準方 112 沒有黃芩；原句只留附錄。卡面不定階，功能為 L3 分析。",
-    "role_quote_ctx": "以蘇葉、前胡辛溫之輕者達表；枳、杏、前、芩從下降"
+    "role_quote_ctx": "以蘇葉、前胡辛溫之輕者達表；枳、杏、前、芩從下降",
+    "infer": {
+     "tag": "離",
+     "l1": "前胡甲素：兔氣管鬆弛",
+     "l2": "推：對讀「痰嗽」",
+     "L": "L3"
+    }
    },
    "桔梗": {
     "role": null,
@@ -1877,7 +2043,21 @@
     "func_basis": "臺灣中藥典第四版〈甘草〉印刷頁90（PDF 第250頁） https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=250＋臺灣中藥典第四版通則〈基準方〉112〈杏蘇散〉印刷頁121效能「溫散風寒、宣肺化痰」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=143",
     "status": "ok",
     "note": "吳瑭方論只說各組藥的作用，沒有寫君臣佐使；卡面不標君臣，功能為 L3 分析。",
-    "role_quote_ctx": "甘、桔從上開"
+    "role_quote_ctx": "甘、桔從上開",
+    "comp_card": [
+     {
+      "t": "類固醇樣：甘草可致假性醛固酮症，低鉀水腫",
+      "L": "L2"
+     },
+     {
+      "t": "止咳：甘草黃酮有動物資料，本方人體未證實",
+      "L": "L3"
+     },
+     {
+      "t": "藥師提醒：查血鉀血壓、利尿劑、重複甘草",
+      "L": "L2"
+     }
+    ]
    },
    "生薑": {
     "role": null,
@@ -1970,6 +2150,453 @@
    "感冒卷（B）：《傷寒明理論》卷次：維基文庫版標「卷下・諸藥方論」，其他底本作卷四；要看底本。",
    "感冒卷（B）：港浸大中藥方劑圖像數據庫銀翹散方解表（F00008）：直讀 403，搜尋摘要顯示有君臣表但未讀到，不引用。",
    "方向 C：古籍原刻或可靠影本未核（「桔／橘」等校字），待官方複核；現代方劑學教材角色未指定，現有分工依 L3。"
+  ]
+ },
+ "gancao_comp": {
+  "title": "甘草「成分與作用」：小卡三行的完整說明（給藥師）",
+  "scope": "範圍：遊戲裡有甘草或炙甘草的 9 首感冒方（桂枝湯 023、葛根湯 025、香蘇散 038、十神湯 102、藿香正氣散 041 用炙甘草；銀翹散 113、桑菊飲 111、參蘇飲 037、杏蘇散 112 用甘草）。二陳湯 187、平胃散 197 等非感冒方不加這段。內容是讀書教材，不是療效宣稱，也不是用藥建議；措辭待藥師核閱。",
+  "secs": [
+   [
+    "一、藥典規格（L1）",
+    [
+     "第四版（現行）〈甘草〉：原藥材甘草酸不得少於 2.0%（印刷頁 88），【飲片】不得少於 1.8%（印刷頁 90），水抽提物不得少於 20.0%；甘草酸以液相層析測定（檢測波長 254 nm，印刷頁 89–90）。〈甘草濃縮製劑（顆粒、散）〉每 1 g 所含甘草酸不得少於 21 mg（印刷頁 455）。這些是品質下限，不是用量。",
+     "第五版（已公告、尚未生效，2027-07-01 生效）〈甘草〉印刷頁 90、92 保留原藥材與飲片下限，新增【炮製品】炙甘草甘草酸不得少於 1.0%，功能「補脾和胃，益氣復脈」。",
+     "第四版〈甘草〉個論〔未記載〕獨立炙甘草炮製品分節；通則〈基準方〉有炙甘草處方名稱。兩版〈甘草〉個論都〔未記載〕黃酮含量規格，也〔未記載〕假性醛固酮、血壓、低血鉀警語（注意事項只有十八反）。"
+    ]
+   ],
+   [
+    "二、成分（L2）",
+    [
+     "甘草酸（glycyrrhizic acid／glycyrrhizin）是三萜皂苷，也是藥典含量指標；甘草次酸（glycyrrhetinic acid）是它的苷元。口服後多先轉成甘草次酸：經腸道菌水解後主要以甘草次酸吸收（Ploeger 2001，藥動模型文章）。",
+     "黃酮類：甘草苷（liquiritin）、其芹糖苷（liquiritin apioside）、甘草素（liquiritigenin）、異甘草苷、異甘草素（isoliquiritigenin）、licochalcone A，都是研究成分舉例。不同基原、炮製及製劑，不宜用同一組成或含量推定。"
+    ]
+   ],
+   [
+    "三、「像類固醇」：哪一面成立（L2）",
+    [
+     "成立的是礦物皮質素那一面：腎臟 11β-HSD2 把皮質醇轉成 cortisone（對礦物皮質素受體活性低）。甘草次酸及其代謝物抑制這個酵素，皮質醇因而活化礦物皮質素受體，造成鈉水滯留、排鉀增加、血壓升高與低血鉀，嚴重時肌無力或心律不整；典型可見腎素與醛固酮受抑制（假性醛固酮增多症）。人體研究（Stewart 1987）、組織研究（Edwards 1988）與日本厚生勞動省「偽アルドステロン症」對應手冊互相支持。",
+     "抗發炎那一面：人體皮膚研究觀察到甘草次酸增強外用 hydrocortisone 的血管收縮反應（Teelucksingh 1990）；感冒方口服後的全身抗發炎效果，仍缺直接臨床證據。受體結合資料（Armanini 1983）屬體外結合，倍數比較的實驗條件待原文核對，本附錄不列倍數。",
+     "一句話給藥師：甘草本身不是類固醇；它讓身體自己的皮質醇多作用在礦物皮質素受體，副作用可能像類固醇過量；抗發炎多半是細胞或動物資料。"
+    ]
+   ],
+   [
+    "四、抗發炎、抗過敏、止咳：各自的研究模型（L2 原著；連到各方是 L3 分析）",
+    [
+     "甘草酸抑制 PGE2 生成：大鼠腹腔巨噬細胞（Ohuchi 1981，細胞）。",
+     "甘草酸結合 HMGB1、抑制其細胞激素活性：體外結合與細胞活性（Mollica 2007）。",
+     "異甘草素抑制 NLRP3 發炎體活化：細胞與小鼠（Honda 2014）。這是黃酮，不是甘草酸。",
+     "甘草酸、licochalcone A 抑制肥大細胞脫顆粒：細胞與小鼠假過敏模型（Wang 2022）。",
+     "止咳：liquiritin apioside 等在天竺鼠有止咳作用（Kamei 2003）；小鼠個別化合物的止咳、祛痰結果（Kuang 2018）。止咳與祛痰分開看。歐盟草藥專論 §4.1 另有「感冒伴咳嗽時作祛痰」的傳統使用條目，屬傳統使用，不與人體抗發炎研究合列。",
+     "人體資料只在限定情境：術前甘草液漱口減少術後咽痛（Ruetzler 2013 RCT；Kuriyama 2019 統合分析）——局部漱口途徑；慢性咳嗽含片試驗；急性上呼吸道感染的桔梗湯安慰劑對照試驗，短期主要結果未達顯著。這些配方、族群、終點和使用途徑都與遊戲裡的方不同。",
+     "各方：十神湯等炙甘草方，研究材料和本方炙甘草製劑不同，整方中炙甘草的臨床貢獻未建立。銀翹散：卡面第二行只寫細胞資料（甘草酸抑制 PGE2），並註明本方人體抗發炎未證實。甘草漱口的人體研究是術前局部漱口，終點是術後咽痛與拔管後咳嗽，不能推及口服銀翹散的抗發炎療效；本方口服後的咽痛效果與甘草的個別貢獻仍待直接研究。桑菊飲：卡面第二行的止咳是甘草黃酮（liquiritin apioside 等）的動物資料，抗發炎是細胞資料。"
+    ]
+   ],
+   [
+    "五、藥師實務（L2）",
+    [
+     "歐盟草藥專論 Rev.1：§4.3 禁忌是成分過敏；§4.4 高血壓、心、肝、腎疾病及低血鉀列為不建議使用；§4.5 併用利尿劑、強心配醣體、糖皮質素、刺激性瀉劑或其他可加重電解質失衡的藥，不建議併用；孕哺依 §4.6 原文。β2 致效劑、胰島素是日本手冊另列的降鉀因子。",
+     "毛地黃：曾有併用個案報告（Harada 2002）；低血鉀會增加毛地黃毒性風險，但這不等於證實直接的藥動交互作用。",
+     "CYP3A4：歐盟專論要求留意，人體研究觀察到 midazolam 暴露降低；不要泛化到所有受質或所有甘草方。",
+     "長期或大量是風險因子，短期也有案例。重複來源要一起看：甘草、炙甘草及含甘草酸製劑（日本炙甘草湯醫療用仿單 §3.1 組成是日局シャカンゾウ，同樣列低血鉀、血壓警語；產品警語節次：葛根湯、炙甘草湯醫療用仿單 §8.2、8.3 重要基本注意、§10.2 併用注意、§11.1 重大副作用〈偽アルドステロン症〉）。卡面第一行「類固醇樣：甘草可致假性醛固酮症」的主詞是甘草（含炙甘草），指可能發生的不良反應，不是每次都發生；血壓升高寫在第三行藥師提醒與本節。",
+     "日本一般用漢方 2021 年改正通知按品項附註，特定標示以甘草最大配合量達門檻為條件，不是所有品項都套同一串警語；1978 年通知是歷史原文，現行效力待確認。依本案「全部不寫一日量」，本附錄不列每日配合量、食品暴露上限與試驗攝取量。"
+    ]
+   ]
+  ],
+  "per_formula_note": "小卡第二行依方的效能挑重點（L3 分析）：銀翹散（辛涼透表、清熱解毒；適應症有咽痛）寫抗發炎面，只寫細胞資料並註明本方人體抗發炎未證實；桑菊飲（疏風清熱、宣肺止咳）寫抗發炎＋止咳，止咳明示是甘草黃酮的動物資料；參蘇飲、杏蘇散（主治有咳嗽、痰嗽）寫止咳面；其餘用炙甘草的五首寫「炙甘草也含甘草酸」。角色欄（本方角色）不變：只有銀翹散「佐使」有方解原文（L2）；桂枝湯成無己方論有「甘草為佐」（原文寫甘草、方表寫炙甘草，轉錄待官方複核），卡面維持功能分析。",
+  "lists": {
+   "查不到": [
+    "臺灣中藥典第四版、第五版〈甘草〉個論〔未記載〕黃酮含量規格與假性醛固酮、血壓、低血鉀警語；第四版個論〔未記載〕炙甘草炮製品分節。",
+    "PubMed 以 licorice／glycyrrhizin＋common cold／URTI／anti-inflammatory／cough／sore throat 查，未找到直接驗證本遊戲各口服方中甘草具糖皮質素樣臨床抗發炎療效的研究。",
+    "日本厚勞省通知庫未找到可指認廢止 1978 年通知相關上限的原始文件。"
+   ],
+   "部分吻合": [
+    "「甘草在感冒製劑中可能有類似類固醇的功效」：礦物皮質素樣副作用有人體直接支持；局部皮膚試驗支持甘草次酸增強外用 hydrocortisone；口服感冒方的抗發炎療效缺直接證據。",
+    "古方原句寫「甘草」、現行方表寫「炙甘草」（桂枝湯、香蘇散、藿香正氣散）：原句只放附錄，卡面不定階。"
+   ],
+   "無法確認": [
+    "受體親和力倍數與部分次要數值（Armanini 1983 原始表格未核足），不列卡面。",
+    "日本 1978 年通知的數字寫法差異與現行效力（證據衝突；需原件掃描或後續正式通知）。",
+    "香蘇散、參蘇飲、藿香正氣散方解的古籍底本未全部取得，轉錄來源待官方複核。"
+   ]
+  },
+  "refs": [
+   [
+    "T4a",
+    "臺灣中藥典第四版〈甘草〉印刷頁88（個論起頁，PDF 第248頁）：「本品所含水抽提物不得少於 20.0%，甘草酸(Glycyrrhizic acid)不得少於 2.0%。」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=248"
+   ],
+   [
+    "T4b",
+    "臺灣中藥典第四版〈甘草〉印刷頁89–90（PDF 第249–250頁）含量測定：甘草酸 HPLC 254 nm；印刷頁90【飲片】甘草「甘草酸不得少於 1.8%」；性味與歸經「甘，平。歸心、肺、脾、胃經」；功能「補脾和胃益氣，潤肺止咳祛痰，緩急止痛，緩和藥性，調和諸藥」；注意事項「本品慎與海藻、大戟、甘遂及芫花同用」。 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=250"
+   ],
+   [
+    "T4c",
+    "臺灣中藥典第四版〈甘草濃縮製劑（顆粒、散）〉印刷頁455（PDF 第615頁）：「本品每 1 g 所含甘草酸(Glycyrrhizic acid, C42H62O16)不得少於 21 mg。」 https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=615"
+   ],
+   [
+    "T5a",
+    "臺灣中藥典第五版〈甘草〉印刷頁90（PDF 第284頁）原藥材甘草酸不得少於 2.0%；印刷頁92（PDF 第286頁）【飲片】甘草酸不得少於 1.8%；【炮製品】炙甘草「本品所含甘草酸不得少於 1.0%」，蜜炙法（通則 8101），功能「補脾和胃，益氣復脈」，注意事項同甘草。第五版已公告、尚未生效（116-07-01 生效）。 https://dep.mohw.gov.tw/docmap/cp-759-88571-108.html"
+   ],
+   [
+    "P_ploeger",
+    "Ploeger B, et al. The pharmacokinetics of glycyrrhizic acid evaluated by physiologically based pharmacokinetic modeling. Drug Metab Rev 2001;33(2):125-47. PMID 11495500 https://pubmed.ncbi.nlm.nih.gov/11495500/"
+   ],
+   [
+    "P_stewart",
+    "Stewart PM, et al. Mineralocorticoid activity of liquorice: 11-beta-hydroxysteroid dehydrogenase deficiency comes of age. Lancet 1987;2(8563):821-4. PMID 2889032（人體，7 名健康志願者） https://pubmed.ncbi.nlm.nih.gov/2889032/"
+   ],
+   [
+    "P_edwards",
+    "Edwards CR, et al. Localisation of 11 beta-hydroxysteroid dehydrogenase—tissue specific protector of the mineralocorticoid receptor. Lancet 1988;2(8618):986-9. PMID 2902493（大鼠） https://pubmed.ncbi.nlm.nih.gov/2902493/"
+   ],
+   [
+    "JPMAN",
+    "厚生労働省 重篤副作用疾患別対応マニュアル「偽アルドステロン症」令和4年2月改定 https://www.pmda.go.jp/files/000245267.pdf"
+   ],
+   [
+    "P_teel",
+    "Teelucksingh S, et al. Potentiation of hydrocortisone activity in skin by glycyrrhetinic acid. Lancet 1990;335:1060-3. PMID 1970371（人體皮膚血管收縮試驗＋小鼠皮膚） https://pubmed.ncbi.nlm.nih.gov/1970371/"
+   ],
+   [
+    "P_armanini",
+    "Armanini D, et al. Affinity of liquorice derivatives for mineralocorticoid and glucocorticoid receptors. Clin Endocrinol (Oxf) 1983;19:609-12. PMID 6315264（體外受體結合） https://pubmed.ncbi.nlm.nih.gov/6315264/"
+   ],
+   [
+    "P_ohuchi",
+    "Ohuchi K, et al. Glycyrrhizin inhibits prostaglandin E2 production by activated peritoneal macrophages from rats. Prostaglandins Med 1981;7:457-63. PMID 6798590（大鼠巨噬細胞） https://pubmed.ncbi.nlm.nih.gov/6798590/"
+   ],
+   [
+    "P_mollica",
+    "Mollica L, et al. Glycyrrhizin binds to high-mobility group box 1 protein and inhibits its cytokine activities. Chem Biol 2007;14:431-41. PMID 17462578（體外） https://pubmed.ncbi.nlm.nih.gov/17462578/"
+   ],
+   [
+    "P_honda",
+    "Honda H, et al. Isoliquiritigenin is a potent inhibitor of NLRP3 inflammasome activation… J Leukoc Biol 2014;96:1087-100. PMID 25210146（細胞＋小鼠） https://pubmed.ncbi.nlm.nih.gov/25210146/"
+   ],
+   [
+    "P_wangmast",
+    "Wang L, et al. Anti-pseudo-allergic components in licorice extract inhibit mast cell degranulation and calcium influx. Chin J Nat Med 2022;20:421-31. PMID 35750382（細胞＋小鼠） https://pubmed.ncbi.nlm.nih.gov/35750382/"
+   ],
+   [
+    "P_kamei03",
+    "Kamei J, et al. Antitussive principles of Glycyrrhizae radix… Eur J Pharmacol 2003;469:159-63. PMID 12782198（天竺鼠） https://pubmed.ncbi.nlm.nih.gov/12782198/"
+   ],
+   [
+    "P_kuang",
+    "Kuang Y, et al. Antitussive and expectorant activities of licorice and its major compounds. Bioorg Med Chem 2018;26:278-84. PMID 29224994（小鼠原著，非綜述） https://pubmed.ncbi.nlm.nih.gov/29224994/"
+   ],
+   [
+    "P_ruetzler",
+    "Ruetzler K, et al. Anesth Analg 2013;117:614-21. PMID 23921656（人體 RCT，雙盲） https://pubmed.ncbi.nlm.nih.gov/23921656/"
+   ],
+   [
+    "P_kuriyama",
+    "Kuriyama A, et al. Topical application of licorice for prevention of postoperative sore throat in adults: A systematic review and meta-analysis. J Clin Anesth 2019;54:25-32. PMID 30391446（人體 RCT 統合分析，5 篇） https://pubmed.ncbi.nlm.nih.gov/30391446/"
+   ],
+   [
+    "EMA",
+    "EMA/HMPC European Union herbal monograph on Glycyrrhiza glabra L. and/or G. inflata Bat. and/or G. uralensis Fisch., radix, Revision 1（EMA/HMPC/108399/2024，2026-03-04 採認；取代 2012 年版 EMA/HMPC/571119/2010）§4.2、4.4、4.5、4.6 https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-glycyrrhiza-glabra-l-glycyrrhiza-inflata-bat-glycyrrhiza-uralensis-fisch-radix-revision-1_en.pdf"
+   ],
+   [
+    "P_harada",
+    "Harada T, et al. Congestive heart failure caused by digitalis toxicity in an elderly man taking a licorice-containing chinese herbal laxative. Cardiology 2002;98(4):218. PMID 12566654（個案信函，無摘要） https://pubmed.ncbi.nlm.nih.gov/12566654/"
+   ],
+   [
+    "JPOTC",
+    "「一般用漢方製剤の添付文書等に記載する使用上の注意」平成23年10月14日 薬食安発1014第7号・薬食審査発1014第8号（令和3年5月13日改正版彙整）https://www.mhlw.go.jp/content/11120000/000778901.pdf"
+   ],
+   [
+    "JP1978",
+    "厚生省薬務局長通知「グリチルリチン酸等を含有する医薬品の取扱いについて」昭和53年2月13日 薬発第158号 https://www.mhlw.go.jp/web/t_doc?dataId=00ta6972&dataType=1&pageNo=1（現行效力：有藥師網站稱 200 mg 上限於平成28年廢止，未找到原始廢止通知，無法確認）"
+   ],
+   [
+    "JPPI",
+    "ツムラ葛根湯エキス顆粒（医療用）添付文書 2026年8月改訂 第2版 §8.2、8.3、10.2、11.1 https://www.pmda.go.jp/PmdaSearch/iyakuDetail/460026_5200013D1123_1_14 ；ツムラ炙甘草湯エキス顆粒（医療用）添付文書 §2、3.1、8.2、8.3、10.2、11.1 https://www.pmda.go.jp/PmdaSearch/iyakuDetail/460026_5200066D1036_1_09"
+   ],
+   [
+    "慢性咳嗽含片試驗",
+    "PMID 32147070 https://pubmed.ncbi.nlm.nih.gov/32147070/"
+   ],
+   [
+    "桔梗湯急性上呼吸道感染試驗",
+    "全文與表 2–3 https://pmc.ncbi.nlm.nih.gov/articles/PMC6761347/"
+   ],
+   [
+    "人體 CYP3A 試驗",
+    "PMID 20393696 https://pubmed.ncbi.nlm.nih.gov/20393696/"
+   ],
+   [
+    "NIH NCCIH 甘草安全資料",
+    "https://www.nccih.nih.gov/health/licorice-root"
+   ]
+  ],
+  "status": "待藥師核閱（安全文字與來源定位）"
+ },
+ "infer_pilot": {
+  "title": "成分（推論）先試 9 組（負責人 2026-12-07 11:29 裁示：讀書教材，推論可以放寬，但要寫得出根據、可查證）",
+  "how": "小卡「成分（推論）」兩行：第一行開頭的模型字（人＝人體資料；動＝活體動物；離＝離體組織；細＝細胞／體外；綜＝只有綜述；推＝沒有對應研究，只是推論）＋成分＋研究終點；第二行「推：」是把研究終點和方表效能、適應症對讀的推論。這是成分推論，不是適應症，也不是療效宣稱（L3）。其餘 112 組等負責人看過畫面再上。",
+  "src": "資料：integrate-1206/r5-abc/content/E/formula-components.json（E-fix2 版本）pair_component.card_line／card_hook；完整研究材料、模型、終點與出處見該檔與 content/E/sources-E.md。",
+  "items": [
+   {
+    "f": "pingwei",
+    "herb": "蒼朮",
+    "card_line": "動・蒼朮素：小鼠胃排空加快",
+    "card_hook": "推：對讀「脘腹脹滿」",
+    "tag": "動",
+    "tag_mean": "活體動物",
+    "components": [
+     "蒼朮素"
+    ],
+    "mech": [
+     {
+      "material": "單體蒼朮素",
+      "model": "細胞／體外（人胃平滑肌細胞）＋活體動物",
+      "endpoint": "ghrelin 受體；小鼠胃排空",
+      "tag": "細",
+      "refs": [
+       "PMID28883883"
+      ]
+     }
+    ],
+    "status": "A"
+   },
+   {
+    "f": "pingwei",
+    "herb": "生薑",
+    "card_line": "細・6-薑辣素：體外抑制5-HT₃",
+    "card_hook": "推：對讀「噁心嘔吐」",
+    "tag": "細",
+    "tag_mean": "細胞／體外",
+    "components": [
+     "6-薑辣素"
+    ],
+    "mech": [
+     {
+      "material": "單體 6-薑辣素、6-shogaol；薑萃取",
+      "model": "細胞／體外＋離體人體組織",
+      "endpoint": "人類 5-HT3 受體活化受抑制（非競爭性）",
+      "tag": "細",
+      "refs": [
+       "PMID23490018"
+      ]
+     },
+     {
+      "material": "單體薑辣素類",
+      "model": "細胞／體外＋離體動物組織",
+      "endpoint": "5-HT3 通道陽離子流入；天竺鼠迴腸收縮",
+      "tag": "細",
+      "refs": [
+       "PMID16364290"
+      ]
+     }
+    ],
+    "status": "A"
+   },
+   {
+    "f": "weiling",
+    "herb": "蒼朮",
+    "card_line": "動・蒼朮素：小鼠胃排空加快",
+    "card_hook": "推：對讀「化滯」",
+    "tag": "動",
+    "tag_mean": "活體動物",
+    "components": [
+     "蒼朮素"
+    ],
+    "mech": [
+     {
+      "material": "單體蒼朮素",
+      "model": "細胞／體外（人胃平滑肌細胞）＋活體動物",
+      "endpoint": "ghrelin 受體；小鼠胃排空",
+      "tag": "細",
+      "refs": [
+       "PMID28883883"
+      ]
+     }
+    ],
+    "status": "A"
+   },
+   {
+    "f": "guizhi",
+    "herb": "生薑",
+    "card_line": "細・6-薑辣素：體外抑制5-HT₃",
+    "card_hook": "推：對讀「鼻鳴乾嘔」",
+    "tag": "細",
+    "tag_mean": "細胞／體外",
+    "components": [
+     "6-薑辣素"
+    ],
+    "mech": [
+     {
+      "material": "單體 6-薑辣素、6-shogaol；薑萃取",
+      "model": "細胞／體外＋離體人體組織",
+      "endpoint": "人類 5-HT3 受體活化受抑制（非競爭性）",
+      "tag": "細",
+      "refs": [
+       "PMID23490018"
+      ]
+     },
+     {
+      "material": "單體薑辣素類",
+      "model": "細胞／體外＋離體動物組織",
+      "endpoint": "5-HT3 通道陽離子流入；天竺鼠迴腸收縮",
+      "tag": "細",
+      "refs": [
+       "PMID16364290"
+      ]
+     }
+    ],
+    "status": "A"
+   },
+   {
+    "f": "yinqiao",
+    "herb": "薄荷",
+    "card_line": "人・薄荷醇喉糖：主觀鼻通氣感",
+    "card_hook": "推：客觀鼻阻力未變，無咽痛終點",
+    "tag": "人",
+    "tag_mean": "人體資料（再看材料是不是本方）",
+    "components": [
+     "薄荷醇（研究）；總揮發油（藥典品管）"
+    ],
+    "mech": [
+     {
+      "material": "薄荷醇喉糖",
+      "model": "人體試驗（他製劑）",
+      "endpoint": "感冒鼻塞：主觀通氣感改善，客觀鼻阻力無差異；無咽痛終點",
+      "tag": "人",
+      "refs": [
+       "PMID1981905"
+      ]
+     },
+     {
+      "material": "單體薄荷醇",
+      "model": "細胞／體外",
+      "endpoint": "TRPM8 冷覺受體活化",
+      "tag": "細",
+      "refs": [
+       "PMID11882888"
+      ]
+     }
+    ],
+    "status": "A"
+   },
+   {
+    "f": "sangju",
+    "herb": "薄荷",
+    "card_line": "人・薄荷醇喉糖：主觀鼻通氣感",
+    "card_hook": "推：客觀鼻阻力未變，無咽痛終點",
+    "tag": "人",
+    "tag_mean": "人體資料（再看材料是不是本方）",
+    "components": [
+     "薄荷醇（研究）；總揮發油（藥典品管）"
+    ],
+    "mech": [
+     {
+      "material": "薄荷醇喉糖",
+      "model": "人體試驗（他製劑）",
+      "endpoint": "感冒鼻塞：主觀通氣感改善，客觀鼻阻力無差異；無咽痛終點",
+      "tag": "人",
+      "refs": [
+       "PMID1981905"
+      ]
+     },
+     {
+      "material": "單體薄荷醇",
+      "model": "細胞／體外",
+      "endpoint": "TRPM8 冷覺受體活化",
+      "tag": "細",
+      "refs": [
+       "PMID11882888"
+      ]
+     }
+    ],
+    "status": "A"
+   },
+   {
+    "f": "shensu",
+    "herb": "前胡",
+    "card_line": "離・前胡甲素：兔氣管鬆弛",
+    "card_hook": "推：對讀「咳嗽」",
+    "tag": "離",
+    "tag_mean": "離體組織（動物或人體）",
+    "components": [
+     "白花前胡甲素"
+    ],
+    "mech": [
+     {
+      "material": "分離的前胡吡喃香豆素（含甲素）",
+      "model": "離體動物組織（兔氣管、肺動脈）",
+      "endpoint": "KCl 收縮的兔氣管鬆弛",
+      "tag": "離",
+      "refs": [
+       "PMID10513627"
+      ]
+     }
+    ],
+    "status": "A"
+   },
+   {
+    "f": "xingsu",
+    "herb": "前胡",
+    "card_line": "離・前胡甲素：兔氣管鬆弛",
+    "card_hook": "推：對讀「痰嗽」",
+    "tag": "離",
+    "tag_mean": "離體組織（動物或人體）",
+    "components": [
+     "白花前胡甲素"
+    ],
+    "mech": [
+     {
+      "material": "分離的前胡吡喃香豆素（含甲素）",
+      "model": "離體動物組織（兔氣管、肺動脈）",
+      "endpoint": "KCl 收縮的兔氣管鬆弛",
+      "tag": "離",
+      "refs": [
+       "PMID10513627"
+      ]
+     }
+    ],
+    "status": "A"
+   },
+   {
+    "f": "erchen",
+    "herb": "生薑",
+    "card_line": "細・6-薑辣素：體外抑制5-HT₃",
+    "card_hook": "推：對讀「噁心嘔吐」",
+    "tag": "細",
+    "tag_mean": "細胞／體外",
+    "components": [
+     "6-薑辣素"
+    ],
+    "mech": [
+     {
+      "material": "單體 6-薑辣素、6-shogaol；薑萃取",
+      "model": "細胞／體外＋離體人體組織",
+      "endpoint": "人類 5-HT3 受體活化受抑制（非競爭性）",
+      "tag": "細",
+      "refs": [
+       "PMID23490018"
+      ]
+     },
+     {
+      "material": "單體薑辣素類",
+      "model": "細胞／體外＋離體動物組織",
+      "endpoint": "5-HT3 通道陽離子流入；天竺鼠迴腸收縮",
+      "tag": "細",
+      "refs": [
+       "PMID16364290"
+      ]
+     },
+     {
+      "material": "薑萃取；單體 6-薑辣素",
+      "model": "活體動物",
+      "endpoint": "LPS 小鼠迴腸發炎與腸屏障蛋白",
+      "tag": "動",
+      "refs": [
+       "PMID34309869"
+      ]
+     }
+    ],
+    "status": "A"
+   }
   ]
  }
 }

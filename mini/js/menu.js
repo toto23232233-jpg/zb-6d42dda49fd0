@@ -9,7 +9,8 @@ const HOW={
 function openModal(html){$('modalBox').innerHTML=html+'<div class="row" style="margin-top:12px"><button class="btn" id="mClose">知道了</button></div>';$('modal').classList.remove('hidden');$('mClose').onclick=closeModal}
 function closeModal(){$('modal').classList.add('hidden')}
 function howTo(k,then){openModal(HOW[k]);$('mClose').onclick=()=>{closeModal();SAVE['seen'+k]=1;persist();then&&then()}}
-function enter(k){sfx('sfx_pick');if(k==='B'&&!bIsOpen())return bLocked();const go={A:aLevelList,B:bList,C:()=>cStart({n:5})}[k];if(!SAVE['seen'+k])howTo(k,go);else go()}
+function enter(k){sfx('sfx_pick');   // D-fix（負責人 14:17）：小遊戲不照週次鎖，B 不再擋 W11
+ const go={A:aLevelList,B:bList,C:()=>cStart({n:5})}[k];if(!SAVE['seen'+k])howTo(k,go);else go()}
 // --- 回饋：只產生一段文字，按「複製」後由助教自己貼給負責人；不上傳任何東西 ---
 const FB={fun:0,read:0,learn:0};
 function openFeedback(){const r=(k,q)=>`<div class="rate"><span class="q">${q}</span>${[1,2,3,4,5].map(n=>`<button data-k="${k}" data-n="${n}" class="${FB[k]===n?'on':''}">${n}</button>`).join('')}</div>`;
@@ -39,7 +40,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(EMBED)document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('modal').classList.contains('hidden')){closeModal();return}askMap()});
  document.querySelectorAll('[data-fb]').forEach(b=>b.onclick=openFeedback);
  document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{muted=!muted;document.querySelectorAll('[data-sound]').forEach(x=>x.textContent=muted?'🔇':'🔊')});
- $('howA').onclick=()=>howTo('A');$('howB').onclick=()=>howTo('B');if(!bIsOpen()){const m=$('goB').querySelector('p');if(m)m.textContent='第十一週才開（請從修煉地圖進入）。'}$('howC').onclick=()=>howTo('C');
+ $('howA').onclick=()=>howTo('A');$('howB').onclick=()=>howTo('B');$('howC').onclick=()=>howTo('C');
  $('aHint').onclick=aHint;$('aSeal').onclick=aSeal;$('aRetry').onclick=()=>{$('aRetry').classList.add('hidden');aStart(G.i)};
  $('bNext').onclick=()=>bRound();$('cBellBtn').onclick=cBell;
  $('clearSave').onclick=()=>{if(confirm('清除這支手機上的星星與紀錄？'))clearSave()};
@@ -48,12 +49,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  // 嵌入：a=0 新手爐、a=N 第 N 關；bf=家族 id（b4、x1）；c=1&wk=W7&fam=197,196&n=2&src=W7 封籤櫃檯（依週次／家族篩題；n 題數 1–5；src＝回報星星的 id 尾碼）
  if(EMBED){const go=()=>{
    if(q.has('a')){const n=+q.get('a'),i=n===0?-1:n-1;if(i<0&&!SAVE.seenA)return howTo('A',()=>aStart(i));return aStart(i)}
-   if(q.has('bf')){if(!bIsOpen())return bLocked();const i=bFamilies().findIndex(f=>f.id===q.get('bf'));if(i>=0)return SAVE.seenB?bStart(i):howTo('B',()=>bStart(i));return bLocked()}   // B-fix 必改 2
+   if(q.has('bf')){const i=bFamilies().findIndex(f=>f.id===q.get('bf'));if(i>=0)return SAVE.seenB?bStart(i):howTo('B',()=>bStart(i));return bLocked()}   // B-fix 必改 2
    // r5-B：c=1&tri=W3／W4／W5＝紅旗分流專用入口（該週紅旗題全出；不是選方）
    if(q.has('c')&&q.get('tri'))return cStart({tri:q.get('tri'),src:q.get('src')||q.get('tri')});
    if(q.has('c'))return cStart({n:Math.max(1,Math.min(5,+q.get('n')||3)),wk:q.get('wk')||'',fam:q.get('fam')||'',src:q.get('src')||q.get('fam')||q.get('wk')||'run'});
    aLevelList()};show('alist');go();return}
  goMenu();
- if(q.get('a'))aStart(+q.get('a')-1);if(q.get('b')){if(bIsOpen())bStart(+q.get('b')-1);else bLocked()}if(q.get('c'))cStart({n:5,wk:q.get('wk')||'',fam:q.get('fam')||''});
+ if(q.get('a'))aStart(+q.get('a')-1);if(q.get('b')){const i=+q.get('b')-1;if(bFamilies()[i])bStart(i);else bLocked()}if(q.get('c'))cStart({n:5,wk:q.get('wk')||'',fam:q.get('fam')||''});
 });
 window.__t={cShow,cEnd,get G(){return G},get B(){return B},get Cq(){return Cq},get VIEW(){return VIEW},aStart,bStart,cStart,goMenu,aLevelList,bList,fbSummary,openFeedback,set muted(v){muted=v}};

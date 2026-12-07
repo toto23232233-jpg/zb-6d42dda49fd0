@@ -1,17 +1,16 @@
 'use strict';
 // ===== B｜搶丹擂台 =====
-const POT=14;let B=null;const RO_B=id=>/(麻黃|附子)/.test(FORM[id].need.join())?'<span class="ro">只讀標・不選品</span>':'';
-/* B-fix（馬面 B-xcheck 必改 2）：擂台第十一週才開（地圖、獨立主選單、直接路由都擋）；含麻黃的家族（b5 桂枝對葛根）不進擂台，
-   葛根湯只在 A8 開卷預覽、紅旗分流與丹方卡讀標。W11 後要不要例外開放辨方，待楚江王依核可紀錄確認。 */
-const B_OPEN_WK=11;
-const bWk=()=>wkNo(QP.get('wk'));
-const bIsOpen=()=>bWk()>=B_OPEN_WK;
-function bLocked(then){openModal(`<h2>搶丹擂台還沒開</h2>搶丹擂台第十一週才開${bWk()?`（現在是${wkCn(bWk())}）`:''}。請從修煉地圖進入，地圖會依週次開放。<br><span class="small">含麻黃的方（例如葛根湯）只讀標、不選品，不進擂台。</span>`);
+const POT=14;let B=null;const RO_B=id=>/附子/.test(FORM[id].need.join())?'<span class="ro">只讀標・不選品</span>':mhTag(FORM[id].need);   // r5-D：含麻黃改掛安全提醒
+/* B-fix（馬面 B-xcheck 必改 2）：擂台第十一週才開（地圖、獨立主選單、直接路由都擋）；r5-D（負責人 2026-12-07 10:12「含麻黃的要放」）：
+   含麻黃家族（b5 桂枝對葛根）改成正式擂台家族（仍受 W11 閘門管），擂台頂部掛含麻黃安全提醒＋L3。 */
+/* D-fix（負責人 2026-12-07 14:17 裁示，楚江王轉達）：獨立小遊戲不照週次鎖關、全部開放；擂台原本的 W11 閘門拿掉（主線進度與星數不受影響）。
+   bLocked 只剩「網址指定的擂台家族不存在」時用。 */
+function bLocked(then){openModal(`<h2>找不到這座擂台</h2>網址指定的擂台不存在，請從擂台清單選一座。`);
  const b=$('mClose');if(EMBED){b.textContent='回地圖';b.onclick=()=>{closeModal();toMap()}}else b.onclick=()=>{closeModal();then&&then()}}
-function bFamilies(){return D.B_FAM.filter(f=>f.formulas.every(x=>FORM[x])&&!f.formulas.some(x=>FORM[x].need.includes('麻黃')))}
+function bFamilies(){return D.B_FAM.filter(f=>f.formulas.every(x=>FORM[x]))}   // r5-D：含麻黃家族 b5 桂枝對葛根；D-fix 必改 1：b7 香蘇對十神（十神湯 102）
 function bList(){show('blist');setChar('walk');const p=$('blistBody');p.innerHTML='';
  bFamilies().forEach((F,i)=>{const s=SAVE.stars['B'+F.id]||0;const d=document.createElement('div');d.className='lv';
-  d.innerHTML=`<div class="no">${i+1}</div><div class="tx"><div class="tt">${F.name}${F.readOnly?'<span class="tag">只讀標</span>':''}</div><div class="ss">${F.formulas.map(x=>FORM[x].n).join(' vs ')}${F.week?'｜'+F.week:''}</div></div><div class="stars">${'★'.repeat(s)}<span style="color:#cdbd9c">${'★'.repeat(3-s)}</span></div>`;
+  d.innerHTML=`<div class="no">${i+1}</div><div class="tx"><div class="tt">${F.name}${F.readOnly?'<span class="tag">只讀標</span>':''}</div><div class="ss">${F.formulas.map(x=>FORM[x].n+mhTag(FORM[x].need)).join(' vs ')}${F.week?'｜'+F.week:''}</div></div><div class="stars">${'★'.repeat(s)}<span style="color:#cdbd9c">${'★'.repeat(3-s)}</span></div>`;
   d.onclick=()=>{sfx('sfx_pick');bStart(i)};p.appendChild(d)})}
 const bSet=id=>new Set(FORM[id].need.map(norm));
 function bCands(){const rev=B.revealed.map(norm);return B.F.formulas.filter(id=>{const s=bSet(id);if(!rev.every(h=>s.has(h)))return false;return B.allIn?s.size===new Set(rev).size:true})}
@@ -22,9 +21,12 @@ function bHud(){$('bScore').textContent=B.score;$('bMe').textContent='你 '+'●
 function bRound(){B.round++;B.target=pick(B.F.formulas);B.order=shuffle(FORM[B.target].need);B.revealed=[];B.allIn=false;B.idAt=null;B.locked=false;B.rivalAt=null;
  const pot=$('bPot');pot.innerHTML='';for(let k=0;k<POT;k++){const d=document.createElement('div');d.className='pslot';d.id='ps'+k;pot.appendChild(d)}
  const ch=$('bChoices');ch.innerHTML='';shuffle(B.F.formulas).forEach(id=>{const b=document.createElement('button');b.className='btn';b.textContent=FORM[id].n;b.onclick=()=>bPress(id,b);ch.appendChild(b)});
- $('bBell').textContent='';$('bExplain').innerHTML='';let ro=$('bRO');if(!ro){ro=document.createElement('div');ro.id='bRO';ro.className='robar';$('bPot').before(ro)}ro.textContent=B.F.readOnly?'⚠ 這座擂台有含麻黃／附子類的方：只讀標、不選品。':'';ro.style.display=B.F.readOnly?'':'none';$('bNext').classList.add('hidden');
+ $('bBell').textContent='';$('bExplain').innerHTML='';let ro=$('bRO');if(!ro){ro=document.createElement('div');ro.id='bRO';ro.className='robar';$('bPot').before(ro)}{const mh=B.F.formulas.some(x=>FORM[x].need.includes('麻黃'));ro.innerHTML=B.F.readOnly?'⚠ 這座擂台有含附子類的方：只讀標、不選品。':mh?'<div class="mhs">⚠ 這座擂台有含麻黃的方：慢性病、孕哺或在用藥，先問醫師或藥師'+lchip('L3')+'</div><div class="mhs">已吃含擬麻黃鹼的感冒藥，先別自行併用'+lchip('L3')+'</div><button class="btn alt mhfull" id="bMhFull" type="button">完整提醒（暫停）</button>':'';if(mh)$('bMhFull').onclick=bMhFull;ro.style.display=(B.F.readOnly||mh)?'':'none';}$('bNext').classList.add('hidden');
  bMsg(`第 ${B.round} 局：藥一味一味落進爐。看到能分家的那一味再按！太早按，猜中也只算 10 分。`);bHud();
  B.speed=Math.max(900,1400-B.round*60);B.tick=every(bDrop,B.speed);later(bDrop,600)}
+function bMhFull(){const live=B&&!B.over&&!B.locked;if(live)clearTimers();
+ openModal('<h2>含麻黃・完整提醒</h2><div class="mhfull-list">'+mhSafeHtml(B.F.formulas)+'</div><div class="small">L3＝依公告推導、待專業審稿；L2＝官方方頁。完整出處在主遊戲附錄〈含麻黃安全提醒〉。這是讀標練習，不是替人選藥。</div>'+(live?'<div class="small">看提醒時擂台暫停，按「知道了」繼續。</div>':''));
+ $('mClose').onclick=()=>{closeModal();if(live&&B&&!B.over&&!B.locked){B.tick=every(bDrop,B.speed);if(B.idAt!==null)B.rivalAt=later(()=>{if(!B.locked)bRivalWins()},900+Math.random()*1500)}}}
 function bMsg(t){const e=$('bMsg');e.textContent=t;fitMsg(e)}   // B-fix：同 aMsg，放不下就長高、不裁字
 function bDrop(){if(!B||B.over||B.locked)return;
  if(B.revealed.length>=B.order.length){if(!B.allIn){B.allIn=true;$('bBell').textContent='🔔 全味已入：爐裡就這些，沒有再加了';sfx('sfx_bell');checkId()}return}
@@ -63,6 +65,7 @@ function bMatchEnd(win,why){B.over=true;clearTimers();show('bres');showChar(true
  <div class="stats"><div>分數<b>${B.score}</b></div><div>局數<b>${B.meWins}:${B.bossWins}</b></div><div>猜的<b>${B.early}</b></div><div>爐壁<b>${B.hearts}</b></div></div>
  ${why?`<div class="explain bad">${why}</div>`:''}
  <div class="card" style="margin:6px 0">${treeHtml(B.F.formulas)}</div>
+ ${mhSafeLines(B.F.formulas).length?`<div class="card mhcard" style="margin:6px 0"><b>含麻黃・完整提醒</b>${mhSafeHtml(B.F.formulas)}</div>`:''}
  ${B.F.note?`<div class="small">${B.F.note}</div>`:''}
  <div class="small">★ 贏　★★ 爐壁剩 2 格以上　★★★ 爐壁全滿而且一次都沒有用猜的</div>
  ${EMBED?'<div class="row" style="margin-top:10px"><button class="btn" id="bToC">接封籤櫃檯 ▶</button><button class="btn alt" id="bMap">回地圖</button></div>'

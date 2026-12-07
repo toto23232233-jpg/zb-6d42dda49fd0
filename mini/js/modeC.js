@@ -49,9 +49,9 @@ function cMsg(t){$('cMsg').textContent=t}
 function splitP(t){return t.replace(/([，。！？；：」])/g,'$1\u0001').split('\u0001').filter(Boolean)}
 function chunks(scene,trigger){if(!trigger)return splitP(scene);const i=scene.indexOf(trigger);if(i<0)return [scene];
  return [...splitP(scene.slice(0,i)),trigger,...splitP(scene.slice(i+trigger.length))]}
-const RO=hs=>/(麻黃|附子)/.test(hs.join());
+const RO=hs=>/附子/.test(hs.join());   // r5-D：含麻黃不再只讀，改掛安全提醒（mhTag）
 function cTriBody(q){if(!q.box.length)return '<div class="small" style="margin:6px 0 0">櫃檯上還沒拿出任何一盒。先判斷客人說的話。</div>';
- return `<div class="small" style="margin:6px 0 0">櫃檯上的盒子（方表，只讀；這題不讀標、不選方）</div><div class="labels">${q.box.map(id=>`<div class="lab"><div class="hd">藍皮書・方表（臺灣中藥典基準方）${roTag(FORM[id].need)}</div><h4>${FORM[id].n}</h4><div class="chips ro-chips">${FORM[id].need.map(h=>`<span class="chip ro-chip" aria-disabled="true">${h}</span>`).join('')}</div></div>`).join('')}</div>`}const roTag=hs=>RO(hs)?'<span class="ro">只讀標・不選品</span>':'';
+ return `<div class="small" style="margin:6px 0 0">櫃檯上的盒子（方表，只讀；這題不讀標、不選方）</div><div class="labels">${q.box.map(id=>`<div class="lab"><div class="hd">藍皮書・方表（臺灣中藥典基準方）${roTag(FORM[id].need)}</div><h4>${FORM[id].n}</h4><div class="chips ro-chips">${FORM[id].need.map(h=>`<span class="chip ro-chip" aria-disabled="true">${h}</span>`).join('')}</div></div>`).join('')}</div>`}const roTag=hs=>RO(hs)?'<span class="ro">只讀標・不選品</span>':mhTag(hs);
 /* A-fix（馬面必改 1）：作答前講清楚本題怎麼處理炮製字、方表製劑附註；結算分開列「原字差異」與「讀標分類」。
    生／炙甘草：負責人 2026-12-05 12:52 讀標分類裁定——藥味相同、唯一差別是生／炙甘草（含甘草對炙甘草）時算同一首方。
    本櫃檯把這一處當反陷阱（不點）；其他原字不同（半夏麴／半夏、乾薑／生薑）照樣要點。原字仍照證載紀錄，結算列出。 */

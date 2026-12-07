@@ -77,6 +77,17 @@ function later(fn,ms){const t=setTimeout(()=>{TIMERS.delete(t);fn()},ms);TIMERS.
 function clearTimers(){TIMERS.forEach(t=>{clearInterval(t);clearTimeout(t)});TIMERS.clear()}
 function show(v){VIEW=v;app.classList.toggle('playing',/play$/.test(v));document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$('v-'+v).classList.remove('hidden');app.classList.remove('blazing','fever')}
 function goMenu(){clearTimers();show('menu');renderMenu();setChar('walk')}
+/* r5-D（負責人 2026-12-07 10:12「含麻黃的要放」）：含麻黃方改成正式內容（可收集、可進擂台），不再標「只讀標・不選品」；
+   改掛一行安全提醒＋L chip（措辭依 B 的 S1–S5，L3＝依公告推導、待專業審稿；完整出處在主遊戲附錄 sources.html#cold-safety）。附子類仍只讀標。 */
+const MH_TAG='<span class="ro mh">含麻黃・用前先問醫師或藥師<span class="lchip" aria-label="證據等級 L3">L3</span></span>';
+const mhTag=hs=>hs.includes('麻黃')?MH_TAG:'';
+/* D-fix（馬面 D-xcheck 必改 2）：擂台內可直接看到併用提醒。文字同主遊戲 tools/formulas-cold.json 的 safety（葛根湯 025、十神湯 102），
+   通用兩行 L3（依公告推導、待專業審稿）；十神湯專屬慎服 L2（中醫藥司方頁）。完整出處在主遊戲附錄 sources.html#cold-safety。 */
+const MH_SAFE={all:[['含麻黃：慢性病（高血壓、心臟病、甲狀腺、攝護腺）、孕哺或在用藥，先問醫師或藥師','L3'],['已吃含擬麻黃鹼的感冒藥，先別自行併用，帶藥盒請藥師確認','L3']],
+ '102':[['十神湯官方提醒：高血壓、心臟病、體虛多汗者慎服','L2']]};
+const lchip=lv=>`<span class="lchip" aria-label="證據等級 ${lv}">${lv}</span>`;
+function mhSafeLines(ids){const mh=ids.filter(x=>FORM[x].need.includes('麻黃'));if(!mh.length)return [];return MH_SAFE.all.concat(...mh.map(x=>MH_SAFE[x]||[]))}
+function mhSafeHtml(ids,cls){return mhSafeLines(ids).map(([t,l])=>`<div class="${cls||'mhs'}">${t}${lchip(l)}</div>`).join('')}
 // 家族差集（由方表自動算，避免手寫錯）
 function famDiff(aId,bId){const a=FORM[aId].need,b=FORM[bId].need;
  const add=b.filter(h=>!a.some(x=>norm(x)===norm(h)));const less=a.filter(h=>!b.some(x=>norm(x)===norm(h)));
@@ -86,7 +97,7 @@ function treeHtml(pool){
  const ids=pool.slice().sort((x,y)=>FORM[x].need.length-FORM[y].need.length);
  const base=ids[0];let h=`<div class="tree"><span class="f">${FORM[base].n}</span>（${FORM[base].need.length} 味）`;
  ids.slice(1).forEach(id=>{const d=famDiff(base,id);
-  h+=`<br>　↳ <span class="f">${FORM[id].n}</span>${FORM[id].need.includes('麻黃')?'<span class="ro">只讀標・不選品</span>':''}：`+(d.add.length?`<span class="add">多 ${d.add.join('、')}</span>`:'')+(d.less.length?`；<span class="less">少 ${d.less.join('、')}</span>`:'')+(d.orig.length?`；<span class="orig">原字 ${d.orig.map(p=>p[0]+'→'+p[1]).join('、')}（算同一味）</span>`:'')});
+  h+=`<br>　↳ <span class="f">${FORM[id].n}</span>${mhTag(FORM[id].need)}：`+(d.add.length?`<span class="add">多 ${d.add.join('、')}</span>`:'')+(d.less.length?`；<span class="less">少 ${d.less.join('、')}</span>`:'')+(d.orig.length?`；<span class="orig">原字 ${d.orig.map(p=>p[0]+'→'+p[1]).join('、')}（算同一味）</span>`:'')});
  return h+'<div class="small">按藥味集合排列，不代表歷史先後；甘草／炙甘草在方表原字不同，算同一味。</div></div>'}
 function starsHtml(n){return [1,2,3].map(i=>`<span class="st${i}">★</span>`).join('')}
 function animateStars(n){const box=document.querySelector('.view:not(.hidden) .bigstars');if(!box)return;const ss=box.querySelectorAll('span');[1,2,3].forEach(i=>{const e=ss[i-1];if(!e||i>n)return;e.style.animationDelay=(300*i)+'ms';e.classList.add('on');later(()=>{sfx('sfx_star',i);const [x,y]=rel(e);sparks(x,y,18,'#ffd36b')},300*i)})}
