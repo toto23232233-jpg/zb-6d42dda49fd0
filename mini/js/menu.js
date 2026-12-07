@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('clearSave').onclick=()=>{if(confirm('清除這支手機上的星星與紀錄？'))clearSave()};
  fitFx();
  const q=QP;
- // 嵌入：a=0 新手爐、a=N 第 N 關；bf=家族 id（b4、x1）；c=1&wk=W7&fam=197,169,196&n=4&src=W7 封籤櫃檯（依週次／家族篩題；n 題數 1–5；src＝回報星星的 id 尾碼）
+ // 嵌入：a=0 新手爐、a=N 第 N 關；bf=家族 id（b4、x1）；c=1&wk=W7&fam=197,196&n=2&src=W7 封籤櫃檯（依週次／家族篩題；n 題數 1–5；src＝回報星星的 id 尾碼）
  if(EMBED){const go=()=>{
    if(q.has('a')){const n=+q.get('a'),i=n===0?-1:n-1;if(i<0&&!SAVE.seenA)return howTo('A',()=>aStart(i));return aStart(i)}
    if(q.has('bf')){if(!bIsOpen())return bLocked();const i=bFamilies().findIndex(f=>f.id===q.get('bf'));if(i>=0)return SAVE.seenB?bStart(i):howTo('B',()=>bStart(i));return bLocked()}   // B-fix 必改 2
@@ -56,4 +56,4 @@ document.addEventListener('DOMContentLoaded',()=>{
  goMenu();
  if(q.get('a'))aStart(+q.get('a')-1);if(q.get('b')){if(bIsOpen())bStart(+q.get('b')-1);else bLocked()}if(q.get('c'))cStart({n:5,wk:q.get('wk')||'',fam:q.get('fam')||''});
 });
-window.__t={cShow,get G(){return G},get B(){return B},get Cq(){return Cq},get VIEW(){return VIEW},aStart,bStart,cStart,goMenu,aLevelList,bList,fbSummary,openFeedback,set muted(v){muted=v}};
+window.__t={cShow,cEnd,get G(){return G},get B(){return B},get Cq(){return Cq},get VIEW(){return VIEW},aStart,bStart,cStart,goMenu,aLevelList,bList,fbSummary,openFeedback,set muted(v){muted=v}};

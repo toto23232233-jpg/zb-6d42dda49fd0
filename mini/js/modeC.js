@@ -142,6 +142,8 @@ function cFinish(good,html,wrongBell){const C=Cq.cur;C.done=true;cTriOff();clear
  $('cExplain').innerHTML=`<div class="explain ${good?'good':'bad'}">${good?'✔ ':'✘ '}${html}</div>`;cMsg(good?'漂亮！':'看一下說明，再下一題。');
  const nb=$('cNextBtn');nb.classList.remove('hidden');nb.textContent=Cq.i<Cq.set.length-1?'下一題 ▶':'看結果 ▶';nb.onclick=()=>{if(Cq.i<Cq.set.length-1){Cq.i++;cShow()}else cEnd()};
  later(()=>{const e=$('cNextBtn');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'end'})},100)}
+// C-fix 必改 2：只列「本局實際出現、且題庫有重開紀錄（label.rechk）」的證號，不再寫死三張
+function cRechk(){const m=new Map();Cq.set.forEach(x=>{const l=x.q.label;if(l&&l.rechk&&l.lic){const n=l.lic.replace(/^衛署成製/,'');const a=m.get(l.rechk)||[];if(!a.includes(n))a.push(n);m.set(l.rechk,a)}});return [...m].map(([d,a])=>`；本組 ${a.join('、')} ${a.length>1?a.length+' 張':''}證另於 ${d} 重開官方許可證頁核對成分`).join('')}
 function cEnd(){show('cres');const n=Cq.set.length,stars=Cq.ok===n&&Cq.wrongBell===0&&Cq.missFlag===0?3:Cq.ok>=Math.ceil(n*.6)&&Cq.missFlag===0?2:Cq.ok>=1?1:0;
  const key='C'+(Cq.opt.from||'run');SAVE.stars[key]=Math.max(SAVE.stars[key]||0,stars);persist();
  post({type:'result',id:'C-'+(Cq.opt.src||Cq.opt.fam||Cq.opt.wk||'run'),stars});sfx(stars?'sfx_win':'sfx_lose');setChar(stars?'cheer':'sad',true);
@@ -150,7 +152,7 @@ function cEnd(){show('cres');const n=Cq.set.length,stars=Cq.ok===n&&Cq.wrongBell
  <div class="stats"><div>分數<b>${Cq.score}</b></div><div>全對<b>${Cq.ok}/${n}</b></div><div>誤拉鈴<b>${Cq.wrongBell}</b></div><div>漏紅旗<b>${Cq.missFlag}</b></div></div>
  <div class="small">★★★ 全對、沒有誤拉鈴也沒漏紅旗　★★ 六成以上對、沒漏紅旗　★ 至少對一題</div>
  <div class="small" id="cStayNote" style="margin-top:6px">櫃檯星星留在這裡，不敲進地圖木牌</div>
- ${Cq.opt.tri?`<div class="small" style="margin-top:6px">本組是紅旗分流：只判斷要不要轉介、交給誰，不讀標、不選方。紅旗台詞待中醫師或藥師審稿。</div>`:`<div class="small" style="margin-top:6px">成藥字號資料日 ${D.META.dataDate}（題庫快照，轉錄）${Cq.set.some(x=>x.q.label&&/^衛署成製(009991|009710|012296)$/.test(x.q.label.lic))?'；本組 009991、009710、012296 三張證另於 2026-12-06 重開官方許可證頁核對成分':''}，上線前要逐張重查效期與回收狀態。紅旗台詞待藥師審。</div>`}
+ ${Cq.opt.tri?`<div class="small" style="margin-top:6px">本組是紅旗分流：只判斷要不要轉介、交給誰，不讀標、不選方。紅旗台詞待中醫師或藥師審稿。</div>`:`<div class="small" style="margin-top:6px">成藥字號資料日 ${D.META.dataDate}（題庫快照，轉錄）${cRechk()}，上線前要逐張重查效期與回收狀態。紅旗台詞待藥師審。</div>`}
  ${Cq.opt.note?`<div class="small" style="margin-top:6px">${Cq.opt.note}</div>`:''}
  ${EMBED?'<div class="row" style="margin-top:10px"><button class="btn" id="cMap">回地圖</button></div>':`<div class="row" style="margin-top:10px"><button class="btn" id="cAgain">${back}</button><button class="btn alt" id="cMenu">回主選單</button></div>`}`;
  animateStars(stars);if(EMBED){$('cMap').onclick=toMap;return}$('cAgain').onclick=()=>{if(Cq.opt.from==='A')aLevelList();else if(Cq.opt.from==='B')bList();else cStart({n:5})};$('cMenu').onclick=goMenu}

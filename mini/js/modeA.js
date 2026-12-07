@@ -26,8 +26,12 @@ function makeRounds(L){
   const up=r.some((x,i)=>i&&FORM[x].need.some(h=>!FORM[r[i-1]].need.some(y=>norm(y)===norm(h))));
   const distinct=new Set(r).size;if(up&&(L.pool.length<3||L.n<3||distinct===L.pool.length))return r}
  return L.pool.slice(0,L.n)}
-const needSet=()=>G.cur.need;
-const aliasIdx=h=>{const a=ALIAS[h];return a?needSet().indexOf(a):-1};
+/* r5-C（方向 C；馬面 C-content 必改 11）：拆屏關（L.split）。每張丹單先過「先問」屏（L.ask[方號]：兩組易混原字，只有方表原字算對，點錯扣爐壁），
+   再照方表順序一段一段點（L.segs[方號]；沒有分段的方＝整張方表一段）。段內丹單格只列本段藥味，前段點齊的收成一行小字。
+   換單只在整張丹單完成後（屏與屏之間）。拆屏關逐字給分：甘草／炙甘草別名不給半格、不連鎖給分、不算完成。
+   干擾磚只取「本關另一首方」的獨有味（kinds＝兩方聯集扣掉當張方表全部藥味），每段最多 3 種。 */
+const needSet=()=>G.seg||G.cur.need;
+const aliasIdx=h=>{if(G.L.split)return -1;const a=ALIAS[h];return a?needSet().indexOf(a):-1};
 const isNeed=h=>needSet().includes(h);
 const isHalf=h=>!isNeed(h)&&aliasIdx(h)>=0;
 function whoHas(h){const f=aAll(G.L).map(x=>FORM[x]).find(f=>f!==G.cur&&f.need.includes(h));return f?f.n:'別首方'}
@@ -40,9 +44,10 @@ function aStart(i){
  show('aplay');showChar(true);setChar('think');
  $('aLv').textContent=L.tut?`新手・${L.name}`:`第 ${L.id} 關・${L.name}`;$('aRival').classList.toggle('hidden',!L.rival);$('aRivalLbl').textContent=L.boss||'';
  $('aHint').classList.toggle('hidden',L.closed);$('aSeal').classList.toggle('hidden',!L.closed);
- $('aMsg').classList.remove('grow');setRound(0);$('board').innerHTML='';sizeBoard();
+ $('aMsg').classList.remove('grow');{const ab=$('aAsk');if(ab)ab.hidden=true;$('aBoardWrap').classList.remove('asking')}setRound(0);$('board').innerHTML='';sizeBoard();
  for(let c=0;c<AC_COLS;c++){G.board[c]=[];for(let r=0;r<AC_ROWS;r++)G.board[c][r]=mkTile(rndHerb(),r,c,false)}
  aMsg(aRef(L).length?`開卷：只收「${FORM[L.pool[0]].n}」。${aRef(L).map(x=>FORM[x].n).join('、')}含麻黃，只讀標、不選品；多的藥是別家磚。`:L.tut?'新手爐：盤上都是四君子湯的藥。點兩顆以上相連的同名藥，收齊六味就丹成。':L.boss?`${L.boss}搶著煉同一爐！至少兩顆相連的同名藥才能點爆。`:'至少兩顆相連的同名藥才能點爆。丹單上有的才收，別家的不要碰。');
+ if(G.ask)showAsk();
  if(L.boss)banner('關主挑戰！');
  renderHud();sizeBoard();requestAnimationFrame(sizeBoard);ensureMove();every(aTick,1000);SAVE.plays.A++;persist();
 }
@@ -52,10 +57,33 @@ function sizeBoard(){const w=$('aBoardWrap');if(!w.clientWidth)return;const ww=M
  if(G&&G.board.length)G.board.forEach(col=>col.forEach(t=>t&&styleTile(t)))}
 window.addEventListener('resize',()=>{if(VIEW==='aplay'){fitMsg($('aMsg'));sizeBoard()}});
 if(window.ResizeObserver)new ResizeObserver(()=>{if(VIEW==='aplay'&&G)sizeBoard()}).observe($('aBoardWrap'));
-function setRound(k){G.round=k;G.cur=FORM[G.rounds[k]];G.slots=G.cur.need.map(()=>0);G.feverDone=false;
- const pool=G.kinds.filter(h=>!isNeed(h)&&!isHalf(h));G.decoys=shuffle(pool).slice(0,3);
- G.aliasKinds=G.cur.need.filter(h=>ALIAS[h]&&G.kinds.includes(ALIAS[h])).map(h=>ALIAS[h]);
- $('aTgt').textContent=G.cur.n;$('aTag').textContent='丹單 '+(k+1)+'/'+G.rounds.length;renderSlots()}
+function setRound(k){G.round=k;G.cur=FORM[G.rounds[k]];G.feverDone=false;
+ const id=G.rounds[k];G.segs=G.L.split?((G.L.segs||{})[id]||[G.cur.need]):null;G.segI=0;G.seg=G.segs?G.segs[0]:null;G.slots=needSet().map(()=>0);
+ const pool=G.kinds.filter(h=>!G.cur.need.includes(h)&&!isHalf(h));G.decoys=shuffle(pool).slice(0,3);
+ G.aliasKinds=G.L.split?[]:G.cur.need.filter(h=>ALIAS[h]&&G.kinds.includes(ALIAS[h])).map(h=>ALIAS[h]);
+ $('aTgt').textContent=G.cur.n;aTagTxt();
+ G.ask=G.L.split&&(G.L.ask||{})[id]?{id,pairs:G.L.ask[id].map(p=>({right:p[0],opts:shuffle(p),ok:false}))}:null;
+ renderSlots();if(G.ask)showAsk()}
+function aTagTxt(){$('aTag').textContent='丹單 '+(G.round+1)+'/'+G.rounds.length+(G.segs&&G.segs.length>1?'・段 '+(G.segI+1)+'/'+G.segs.length:'')}
+function segRange(){let a=1;for(let i=0;i<G.segI;i++)a+=G.segs[i].length;return [a,a+G.seg.length-1]}
+// 先問屏：盤面先遮起來（不計時），兩組原字對都點對才進方表第 1 段
+function showAsk(){const w=$('aBoardWrap');let box=$('aAsk');if(!box){box=document.createElement('div');box.id='aAsk';box.className='aask';box.setAttribute('role','group');w.appendChild(box)}
+ w.classList.add('asking');G.lock=true;box.hidden=false;
+ box.innerHTML=`<div class="aq-t">先問：「${G.cur.n}」方表寫哪一個？</div>`+G.ask.pairs.map((p,i)=>`<div class="aq-row" data-i="${i}">`+p.opts.map(h=>`<button type="button" class="btn alt askb${p.ok?(h===p.right?' ok':''):''}" data-i="${i}" data-h="${h}"${p.ok?' disabled':''}>${p.ok&&h===p.right?'✔ ':''}${h}</button>`).join('')+'</div>').join('')+
+  `<div class="aq-s">只有方表原字算對；點錯扣爐壁。</div>`;
+ box.querySelectorAll('.askb').forEach(b=>b.addEventListener('click',()=>askTap(b)));
+ aMsg(`拆屏：先問兩組易混原字，再照方表${G.segs.length>1?'一段一段':'整張'}點藥。`)}
+function askTap(b){if(!G||G.over||!G.ask)return;const p=G.ask.pairs[+b.dataset.i],h=b.dataset.h;if(p.ok||b.disabled)return;
+ if(h===p.right){p.ok=true;sfx('sfx_slot');b.classList.add('ok');b.textContent='✔ '+h;b.parentElement.querySelectorAll('.askb').forEach(x=>{x.disabled=true});aMsg(`對：方表寫「${h}」。`);
+  if(G.ask.pairs.every(x=>x.ok))later(()=>{if(!G||G.over)return;G.ask=null;$('aAsk').hidden=true;$('aBoardWrap').classList.remove('asking');G.lock=false;renderSlots();sizeBoard();
+   aMsg(G.segs.length>1?`先問過關！照方表第 1 段點藥（第 1–${G.seg.length} 味）。`:'先問過關！照方表點藥。');ensureMove()},RM()?200:600)}
+ else{b.disabled=true;b.classList.add('bad');G.streak=0;G.wall--;G.boom++;SAVE.aStats.boom++;sfx('sfx_boom');shake(true,b);setChar('sad',true);
+  aMsg(`方表寫的不是「${h}」，爐壁 −1。再看一次另一個。`);renderHud();if(G.wall<=0)aEnd(false,'爐壁裂開了，先問錯太多次。')}}
+// 一段點齊：還有下一段就換屏（整盤重抽成新一段的藥＋干擾磚），最後一段才換單
+function segDone(){if(G.segs&&G.segI<G.segs.length-1){G.segI++;G.seg=G.segs[G.segI];G.slots=G.seg.map(()=>0);G.feverDone=false;
+  sfx('sfx_round');banner('下一段');G.board.forEach(col=>col.forEach(b=>{if(b&&!b.fire)setHerb(b,rndHerb())}));renderSlots();aTagTxt();
+  const [a,z]=segRange();aMsg(`第 ${G.segI} 段點齊！接著方表第 ${a}–${z} 味。`);G.lock=false;ensureMove();return}
+ return nextRound()}
 function rndHerb(){const pool=[];needSet().forEach((h,i)=>pool.push(...Array(G.slots[i]===2?2:6).fill(h)));
  G.aliasKinds.forEach(h=>pool.push(h,h));const n=pool.length;
  G.decoys.forEach(h=>pool.push(...Array(Math.max(2,Math.round(n*.25/Math.max(1,G.decoys.length)))).fill(h)));return pick(pool)}
@@ -69,16 +97,18 @@ function mkTile(herb,r,c,above){const el=document.createElement('div');el.classN
  el.addEventListener('click',()=>aTap(t));return t}
 function setHerb(t,h){t.herb=h;t.el.innerHTML=tileHtml(t);styleTile(t)}
 function renderSlots(){const s=$('aSlots');s.innerHTML='';
+ if(G.ask){const q=document.createElement('span');q.className='slot';q.textContent='先問屏：答完兩組才開盤';s.appendChild(q);return}
+ if(G.segs&&G.segI>0){const d=document.createElement('span');d.className='slot segdone';d.textContent='已點齊：'+G.segs.slice(0,G.segI).flat().join('、');s.appendChild(d)}
  if(G.L.closed){G.cur.need.forEach((h,i)=>{if(G.slots[i]>0){const d=document.createElement('span');d.className='slot '+(G.slots[i]===2?'full':'half');d.id='slot'+i;d.textContent=h;s.appendChild(d)}});
   const q=document.createElement('span');q.className='slot';q.textContent='闔書：藥味不列，自己判斷再封爐';s.appendChild(q);return}
- G.cur.need.forEach((h,i)=>{const d=document.createElement('span');d.className='slot'+(G.slots[i]===2?' full':G.slots[i]===1?' half':'');d.id='slot'+i;d.textContent=h;s.appendChild(d)})}
+ needSet().forEach((h,i)=>{const d=document.createElement('span');d.className='slot'+(G.slots[i]===2?' full':G.slots[i]===1?' half':'');d.id='slot'+i;d.textContent=h;s.appendChild(d)})}   // r5-C：拆屏關只列本段
 function renderHud(){$('aScore').textContent=Math.round(G.score);$('aCombo').textContent='連擊 ×'+G.streak;$('aTime').textContent='⏱ '+Math.max(0,G.time);
  $('aFire').querySelector('i').style.width=Math.min(100,G.fire)+'%';$('aFire').classList.toggle('full',G.fire>=100);
  $('aRivalBar').querySelector('i').style.width=Math.min(100,G.rival)+'%';$('aWall').textContent='爐壁 '+'♥'.repeat(Math.max(0,G.wall))+'♡'.repeat(3-Math.max(0,G.wall))}
 /* B-fix（馬面 B-xcheck 必改 3）：訊息框固定三行高；放不下時改成自動長高（同一關內不再縮回，免得盤面一直跳），字級不縮、不裁字 */
 function fitMsg(e){if(e&&e.scrollHeight>e.clientHeight+1)e.classList.add('grow')}
 function aMsg(t){const e=$('aMsg');e.textContent=t;fitMsg(e)}
-function aTick(){if(!G||G.over||VIEW!=='aplay')return;G.time--;if(G.L.rival)G.rival+=G.L.rival;
+function aTick(){if(!G||G.over||VIEW!=='aplay'||G.ask)return;G.time--;if(G.L.rival)G.rival+=G.L.rival;
  if(G.blaze>0&&--G.blaze===0)app.classList.remove('blazing');if(G.fever>0&&--G.fever===0)app.classList.remove('fever');
  renderHud();if(G.L.rival&&G.rival>=100)return aEnd(false,'關主搶先煉成了！');if(G.time<=0)aEnd(false,'時間到，丹爐熄火了。')}
 function group(t){const seen=new Set([t]),q=[t];while(q.length){const a=q.pop();[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dc,dr])=>{const c=a.c+dc,r=a.r+dr;if(c<0||c>=AC_COLS||r<0||r>=AC_ROWS)return;const b=G.board[c][r];if(b&&!seen.has(b)&&!b.fire&&b.herb===t.herb){seen.add(b);q.push(b)}})}return [...seen]}
@@ -109,7 +139,7 @@ function aTap(t){
  renderHud();
  later(()=>{if(!G||G.over)return;if(G.wall<=0)return aEnd(false,'爐壁裂開了，炸爐三次！');
   if(G.fire>=100&&G.blaze===0)blaze();
-  if(G.slots.every(s=>s===2)&&!G.L.closed)return nextRound();
+  if(G.slots.every(s=>s===2)&&!G.L.closed)return segDone();
   G.lock=false;ensureMove()},330);
 }
 function fillSlot(i){renderSlots();const el=$('slot'+i);if(el){el.classList.add('pulse');const [x,y]=rel(el);sparks(x,y,8,'#7adf7a')}sfx('sfx_slot')}
@@ -125,14 +155,14 @@ function burn(t){G.lock=true;sfx('sfx_boom');shake(true);const chain=fireArea(t)
  for(let i=0;i<chain.length;i++){const b=chain[i];if(b.fire&&b!==t)fireArea(b).forEach(x=>{if(!seen.has(x)){seen.add(x);chain.push(x)}})}
  if(!seen.has(t))chain.push(t);let pts=0,back=0;
  chain.forEach(b=>{const [x,y]=rel(b.el);sparks(x,y,8,'#e9c36b');if(b.fire)return;const nd=needSet().indexOf(b.herb),hi=aliasIdx(b.herb);
-  if(nd>=0){if(G.slots[nd]<2)G.slots[nd]=2;pts+=15}else if(hi>=0){if(G.slots[hi]<1)G.slots[hi]=1;pts+=10}else{back++;pts+=30;if(back<=3)flyBack(b)}});
- G.score+=pts;G.fire=Math.min(100,G.fire+12);const [x,y]=rel(t.el);floatTxt(x,y,'+'+pts,'good');banner(chain.filter(b=>b.fire).length>1?'連環爆！':'丹火爆！');
- aMsg(back?`這張丹單用不到的 ${back} 顆，退回藥櫃（不扣火候）。`:'丹火把周圍都清開了。');renderSlots();
+  if(nd>=0){if(G.slots[nd]<2)G.slots[nd]=2;pts+=15}else if(hi>=0){if(G.slots[hi]<1)G.slots[hi]=1;pts+=10}else{back++;if(!G.L.split)pts+=30;if(back<=3)flyBack(b)}});   // C-fix 必改 3：拆屏關的非方表字（干擾磚）退回藥櫃＝零分、不動格數
+ G.score+=pts;G.fire=Math.min(100,G.fire+12);const [x,y]=rel(t.el);if(pts)floatTxt(x,y,'+'+pts,'good');banner(chain.filter(b=>b.fire).length>1?'連環爆！':'丹火爆！');
+ aMsg(back?`這張丹單用不到的 ${back} 顆，退回藥櫃（不扣火候${G.L.split?'、不加分':''}）。`:'丹火把周圍都清開了。');renderSlots();
  chain.forEach(b=>{b.el.classList.add('pop');later(()=>b.el.remove(),200);G.board[b.c][b.r]=null});gravity();checkFever();renderHud();
- later(()=>{if(G.slots.every(s=>s===2)&&!G.L.closed)return nextRound();G.lock=false;ensureMove()},420)}
+ later(()=>{if(G.slots.every(s=>s===2)&&!G.L.closed)return segDone();G.lock=false;ensureMove()},420)}
 function blaze(){G.blaze=8;G.fire=0;app.classList.add('blazing');banner('火候滿・退回藥櫃！');sfx('sfx_blaze');setChar('cheer',true);shake(true);let k=0;
  G.board.forEach(col=>col.forEach(b=>{if(b&&!b.fire&&!isNeed(b.herb)&&!isHalf(b.herb)){k++;if(k<=3)flyBack(b);sparks(...rel(b.el),10,'#e9c36b');b.el.classList.add('pop');const el=b.el;later(()=>el.remove(),200);G.board[b.c][b.r]=null}}));
- G.score+=k*20;aMsg(`火候滿了！這張丹單用不到的 ${k} 顆退回藥櫃，8 秒內分數 ×2。`);gravity();renderHud()}
+ if(!G.L.split)G.score+=k*20;aMsg(`火候滿了！這張丹單用不到的 ${k} 顆退回藥櫃${G.L.split?'（不加分）':''}，8 秒內分數 ×2。`);gravity();renderHud()}   // C-fix 必改 3：拆屏關清盤不加分
 function goodGroups(){const out=[];G.board.forEach(col=>col.forEach(b=>{if(!b)return;if(b.fire){out.push(b);return}if((isNeed(b.herb)||isHalf(b.herb))&&group(b).length>=2)out.push(b)}));return out}
 function ensureMove(){if(!G||G.over)return;if(goodGroups().length)return;
  // 沒有可收的群 → 翻爐（扣 3 秒），不偷偷把磚換成答案
@@ -149,9 +179,10 @@ function aSeal(){if(!G||G.over||G.lock||!G.L.closed)return;
 function nextRound(){const old=G.cur;floatTxt(...rel($('aTgt')),'效能欄：'+old.eff,'good');
  if(G.round>=G.rounds.length-1)return aEnd(true);
  sfx('sfx_round');setChar('cheer',true);banner('一爐成！');G.score+=100;setRound(G.round+1);
+ if(G.L.split)G.board.forEach(col=>col.forEach(b=>{if(b&&!b.fire)setHerb(b,rndHerb())}));   // r5-C：拆屏關換單＝換屏，整盤重抽（干擾磚每屏最多 3 種、只取另一首方獨有味）
  const nw=G.cur,add=nw.need.filter(h=>!old.need.some(x=>norm(x)===norm(h))),less=old.need.filter(h=>!nw.need.some(x=>norm(x)===norm(h)));
- aMsg(G.L.closed?`客人改單！換成「${nw.n}」。闔書：差在哪自己判斷。`:`客人改單！換成「${nw.n}」：`+(add.length?'多 '+add.join('、')+'。':'')+(less.length?'少 '+less.join('、')+'。':'')+'剛才的別家磚，現在不一定還是別家的。');
- renderHud();G.lock=true;later(()=>{G.lock=false;ensureMove()},800)}
+ aMsg(G.L.closed?`客人改單！換成「${nw.n}」。闔書：差在哪自己判斷。`:G.L.split?`客人改單！換成「${nw.n}」。先答兩組易混原字，再照方表點。`:`客人改單！換成「${nw.n}」：`+(add.length?'多 '+add.join('、')+'。':'')+(less.length?'少 '+less.join('、')+'。':'')+'剛才的別家磚，現在不一定還是別家的。');
+ renderHud();if(!G.ask){G.lock=true;later(()=>{if(G.ask)return;G.lock=false;ensureMove()},800)}}
 function aEnd(win,why){if(!G||G.over)return;G.over=true;clearTimers();
  if(!win){sfx('sfx_lose');setChar('sad',true);banner('再試一次');aMsg(why);$('aSeal').classList.add('hidden');$('aHint').classList.add('hidden');$('aRetry').classList.remove('hidden');return}
  sfx('sfx_win');setChar('cheer',true);banner('丹成！');const stars=G.boom===0&&G.hints<=1?3:G.boom<=1?2:1;
