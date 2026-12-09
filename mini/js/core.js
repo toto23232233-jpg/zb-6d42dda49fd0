@@ -92,14 +92,19 @@ const MH_SAFE={all:[['含麻黃：慢性病（高血壓、心臟病、甲狀腺�
 const lchip=lv=>`<span class="lchip" aria-label="證據等級 ${lv}">${lv}</span>`;
 function mhSafeLines(ids){const mh=ids.filter(x=>FORM[x].need.includes('麻黃'));if(!mh.length)return [];return MH_SAFE.all.concat(...mh.map(x=>MH_SAFE[x]||[]))}
 function mhSafeHtml(ids,cls){return mhSafeLines(ids).map(([t,l])=>`<div class="${cls||'mhs'}">${t}${lchip(l)}</div>`).join('')}
+/* G-fix（負責人 2026-12-08「改15／有特例就寫一下」）：雙解散 109s 方表 15 味，生薑、蔥白是煎煮時另加的引子（FORM.yin）。
+   比較兄弟方時把引子算進集合（防風通聖散方表也有薑蔥），薑蔥就不會被當成辨別點；畫面上的「N 味」仍只數方表。 */
+const yinOf=id=>FORM[id].yin||[];
+const fullNeed=id=>FORM[id].need.concat(yinOf(id));
+const yinTxt=id=>yinOf(id).length?`另：${yinOf(id).join('、')}煎煮時另加（引子）`:'';
 // 家族差集（由方表自動算，避免手寫錯）
-function famDiff(aId,bId){const a=FORM[aId].need,b=FORM[bId].need;
+function famDiff(aId,bId){const a=fullNeed(aId),b=fullNeed(bId);
  const add=b.filter(h=>!a.some(x=>norm(x)===norm(h)));const less=a.filter(h=>!b.some(x=>norm(x)===norm(h)));
  const orig=b.filter(h=>ALIAS[h]&&a.includes(ALIAS[h])&&!a.includes(h)).map(h=>[ALIAS[h],h]);
  return {add,less,orig}}
 function treeHtml(pool){
  const ids=pool.slice().sort((x,y)=>FORM[x].need.length-FORM[y].need.length);
- const base=ids[0];let h=`<div class="tree"><span class="f">${FORM[base].n}</span>（${FORM[base].need.length} 味）`;
+ const base=ids[0];let h=`<div class="tree"><span class="f">${FORM[base].n}</span>（${FORM[base].need.length} 味${yinOf(base).length?'；'+yinTxt(base):''}）`;
  ids.slice(1).forEach(id=>{const d=famDiff(base,id);
   h+=`<br>　↳ <span class="f">${FORM[id].n}</span>${mhTag(FORM[id].need)}：`+(d.add.length?`<span class="add">多 ${d.add.join('、')}</span>`:'')+(d.less.length?`；<span class="less">少 ${d.less.join('、')}</span>`:'')+(d.orig.length?`；<span class="orig">原字 ${d.orig.map(p=>p[0]+'→'+p[1]).join('、')}（算同一味）</span>`:'')});
  return h+'<div class="small">按藥味集合排列，不代表歷史先後；甘草／炙甘草在方表原字不同，算同一味。</div></div>'}

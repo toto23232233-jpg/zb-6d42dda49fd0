@@ -35,7 +35,7 @@ const aliasIdx=h=>{if(G.L.split)return -1;const a=ALIAS[h];return a?needSet().in
 const isNeed=h=>needSet().includes(h);
 const isHalf=h=>!isNeed(h)&&aliasIdx(h)>=0;
 function whoHas(h){const f=aAll(G.L).map(x=>FORM[x]).find(f=>f!==G.cur&&f.need.includes(h));return f?f.n:'別首方'}
-function sigHerbs(){const others=aAll(G.L).filter(x=>FORM[x]!==G.cur).map(x=>FORM[x].need.map(norm));
+function sigHerbs(){const others=aAll(G.L).filter(x=>FORM[x]!==G.cur).map(x=>fullNeed(x).map(norm));   // G-fix：引子算進兄弟方集合
  return needSet().filter(h=>others.some(o=>!o.includes(norm(h))))}
 function aStart(i){
  clearTimers();aGrid();const L=aLevel(i);const rounds=makeRounds(L);
@@ -59,7 +59,7 @@ window.addEventListener('resize',()=>{if(VIEW==='aplay'){fitMsg($('aMsg'));sizeB
 if(window.ResizeObserver)new ResizeObserver(()=>{if(VIEW==='aplay'&&G)sizeBoard()}).observe($('aBoardWrap'));
 function setRound(k){G.round=k;G.cur=FORM[G.rounds[k]];G.feverDone=false;
  const id=G.rounds[k];G.segs=G.L.split?((G.L.segs||{})[id]||[G.cur.need]):null;G.segI=0;G.seg=G.segs?G.segs[0]:null;G.slots=needSet().map(()=>0);
- const pool=G.kinds.filter(h=>!G.cur.need.includes(h)&&!isHalf(h));G.decoys=shuffle(pool).slice(0,3);
+ const pool=G.kinds.filter(h=>!G.cur.need.includes(h)&&!(G.cur.yin||[]).includes(h)&&!isHalf(h));G.decoys=shuffle(pool).slice(0,3);   // G-fix：雙解散的引子（生薑、蔥白）不當干擾磚，免得被當成考點
  G.aliasKinds=G.L.split?[]:G.cur.need.filter(h=>ALIAS[h]&&G.kinds.includes(ALIAS[h])).map(h=>ALIAS[h]);
  $('aTgt').textContent=G.cur.n;aTagTxt();
  G.ask=G.L.split&&(G.L.ask||{})[id]?{id,pairs:G.L.ask[id].map(p=>({right:p[0],opts:shuffle(p),ok:false}))}:null;

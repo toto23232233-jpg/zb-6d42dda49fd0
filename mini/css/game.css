@@ -123,6 +123,7 @@ textarea{width:100%;font-family:inherit;font-size:16px;border:2px solid #8a5a2b;
 .pslot{min-height:44px;border-radius:8px;background:#7a5634;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1.2;color:#fff6e0;text-align:center;overflow-wrap:anywhere;padding:2px}
 .pslot.on{background:linear-gradient(#fff8e8,#f0dcb4);color:#3a2010;animation:drop .3s}
 .pslot.key{background:#ffe08a;box-shadow:0 0 0 3px #e2541c}
+.pslot.on.yin{background:#e3efd9;color:#24451a;box-shadow:inset 0 0 0 3px #5a8a3a}   /* G-fix：雙解散引子（煎煮時另加）淺綠格 */
 .choices{display:flex;flex-direction:column;gap:8px}
 .choices .btn{font-size:21px}
 .bell{font-size:17px;text-align:center;color:#8a2e14;min-height:22px}

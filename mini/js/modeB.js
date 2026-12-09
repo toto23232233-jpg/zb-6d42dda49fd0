@@ -12,14 +12,14 @@ function bList(){show('blist');setChar('walk');const p=$('blistBody');p.innerHTM
  bFamilies().forEach((F,i)=>{const s=SAVE.stars['B'+F.id]||0;const d=document.createElement('div');d.className='lv';
   d.innerHTML=`<div class="no">${i+1}</div><div class="tx"><div class="tt">${F.name}${F.readOnly?'<span class="tag">只讀標</span>':''}</div><div class="ss">${F.formulas.map(x=>FORM[x].n+mhTag(FORM[x].need)).join(' vs ')}${F.week?'｜'+F.week:''}</div></div><div class="stars">${'★'.repeat(s)}<span style="color:#cdbd9c">${'★'.repeat(3-s)}</span></div>`;
   d.onclick=()=>{sfx('sfx_pick');bStart(i)};p.appendChild(d)})}
-const bSet=id=>new Set(FORM[id].need.map(norm));
+const bSet=id=>new Set(fullNeed(id).map(norm));   // G-fix：引子（雙解散的生薑、蔥白）算進集合，兩方都有就不是分家線索
 function bCands(){const rev=B.revealed.map(norm);return B.F.formulas.filter(id=>{const s=bSet(id);if(!rev.every(h=>s.has(h)))return false;return B.allIn?s.size===new Set(rev).size:true})}
 function bStart(i){clearTimers();const F=bFamilies()[i];
  B={i,F,meWins:0,bossWins:0,hearts:3,streak:0,score:0,round:0,early:0,over:false,log:[]};
  show('bplay');$('bMsg').classList.remove('grow');showChar(true);setChar('think');$('bFam').textContent=F.name;bRound();SAVE.plays.B++;persist()}
 function bHud(){$('bScore').textContent=B.score;$('bMe').textContent='你 '+'●'.repeat(B.meWins)+'○'.repeat(3-B.meWins)+'　'+'♥'.repeat(B.hearts)+'♡'.repeat(3-B.hearts);$('bBoss').textContent='關主 '+'●'.repeat(B.bossWins)+'○'.repeat(3-B.bossWins);$('bStreak').textContent='連勝 ×'+B.streak}
-function bRound(){B.round++;B.target=pick(B.F.formulas);B.order=shuffle(FORM[B.target].need);B.revealed=[];B.allIn=false;B.idAt=null;B.locked=false;B.rivalAt=null;
- B.pot=Math.max(POT,...B.F.formulas.map(x=>FORM[x].need.length));   // r5-F：防風通聖散 19 味、雙解散 17 項，爐格依家族最多味數（其餘家族仍 14 格）
+function bRound(){B.round++;B.target=pick(B.F.formulas);B.order=shuffle(fullNeed(B.target));B.revealed=[];B.allIn=false;B.idAt=null;B.locked=false;B.rivalAt=null;
+ B.pot=Math.max(POT,...B.F.formulas.map(x=>fullNeed(x).length));   // r5-F：爐格依家族最多味數（其餘家族仍 14 格）；G-fix：防風通聖散 19 味＝19 格，雙解散方表 15 味＋引子 2＝落 17 格
  const pot=$('bPot');pot.innerHTML='';pot.classList.toggle('big',B.pot>14);for(let k=0;k<B.pot;k++){const d=document.createElement('div');d.className='pslot';d.id='ps'+k;pot.appendChild(d)}
  const ch=$('bChoices');ch.innerHTML='';shuffle(B.F.formulas).forEach(id=>{const b=document.createElement('button');b.className='btn';b.textContent=FORM[id].n;b.onclick=()=>bPress(id,b);ch.appendChild(b)});
  $('bBell').textContent='';$('bExplain').innerHTML='';let ro=$('bRO');if(!ro){ro=document.createElement('div');ro.id='bRO';ro.className='robar';$('bPot').before(ro)}{const mh=B.F.formulas.some(x=>FORM[x].need.includes('麻黃'));ro.innerHTML=B.F.readOnly?'⚠ 這座擂台有含附子類的方：只讀標、不選品。':mh?'<div class="mhs">⚠ 這座擂台有含麻黃的方：慢性病、孕哺或在用藥，先問醫師或藥師'+lchip('L3')+'</div><div class="mhs">已吃含擬麻黃鹼的感冒藥，先別自行併用'+lchip('L3')+'</div><div class="mhrow">'+(B.F.formulas.some(x=>FORM[x].need.includes('大黃'))?'<div class="mhs xia">⚠ 含瀉下藥大黃、芒硝：藥典列孕婦慎用'+lchip('L1')+'</div>':'')+'<button class="btn alt mhfull" id="bMhFull" type="button">完整提醒（暫停）</button></div>':'';if(mh)$('bMhFull').onclick=bMhFull;ro.style.display=(B.F.readOnly||mh)?'':'none';}$('bNext').classList.add('hidden');
@@ -31,7 +31,7 @@ function bMhFull(){const live=B&&!B.over&&!B.locked;if(live)clearTimers();
 function bMsg(t){const e=$('bMsg');e.textContent=t;fitMsg(e)}   // B-fix：同 aMsg，放不下就長高、不裁字
 function bDrop(){if(!B||B.over||B.locked)return;
  if(B.revealed.length>=B.order.length){if(!B.allIn){B.allIn=true;$('bBell').textContent='🔔 全味已入：爐裡就這些，沒有再加了';sfx('sfx_bell');checkId()}return}
- const h=B.order[B.revealed.length];B.revealed.push(h);const e=$('ps'+(B.revealed.length-1));e.textContent=h;e.classList.add('on');sfx('sfx_drop');checkId()}
+ const h=B.order[B.revealed.length];B.revealed.push(h);const e=$('ps'+(B.revealed.length-1));e.textContent=h;e.classList.add('on');sfx('sfx_drop');checkId()}   // G-fix2（馬面 G-xcheck 必改 1）：作答中兩方同名藥格樣式一致，引子淺綠格與提示留到 bShowEvidence 揭曉
 function checkId(){if(B.idAt!==null)return;if(bCands().length===1){B.idAt=B.revealed.length;
  const delay=900+Math.random()*1500;B.rivalAt=later(()=>{if(!B.locked)bRivalWins()},delay)}}
 function bPress(id,btn){if(!B||B.over||B.locked)return;const cands=bCands();
@@ -50,12 +50,12 @@ function bAfter(){clearTimers();document.querySelectorAll('#bChoices .btn').forE
  $('bNext').classList.remove('hidden')}
 function bShowEvidence(){const t=B.target,others=B.F.formulas.filter(x=>x!==t),seen=B.revealed.length;
  const keyH=FORM[t].need.filter(h=>others.some(o=>!bSet(o).has(norm(h))));
- B.order.forEach((h,k)=>{const e=$('ps'+k);if(!e)return;e.textContent=h;e.classList.add('on');if(k>=seen)e.classList.add('late');if(keyH.includes(h))e.classList.add('key')});
+ B.order.forEach((h,k)=>{const e=$('ps'+k);if(!e)return;e.textContent=h;e.classList.add('on');if(yinOf(t).includes(h)){e.classList.add('yin');e.title=h+'：煎煮時另加（引子）'}if(k>=seen)e.classList.add('late');if(keyH.includes(h))e.classList.add('key')});
  const sub=others.filter(o=>[...bSet(o)].every(h=>bSet(t).has(h)));
  const isBase=others.some(o=>[...bSet(t)].every(h=>bSet(o).has(h)));
  let h=`<div class="card" style="margin:6px 0"><b>答案：${FORM[t].n}</b>${isBase?'<span class="tag blue">完整一首</span>':''}${RO_B(t)}<br>`;
  h+=isBase?`${FORM[t].n}是完整的一首方（效能：${FORM[t].eff}），不是「還沒加完」的半成品；要等全味入爐、確認沒有別的味，才能判定。`:`能分家的味：<b>${keyH.join('、')||'（只差原字）'}</b>（黃框）。`;
- h+='<div class="small" style="margin-top:4px">'+(seen<B.order.length?`你按的時候爐裡有 ${seen} 味；虛線格是揭曉後才補上的。<br>`:'')+B.F.formulas.map(id=>`${FORM[id].n}${RO_B(id)}：${FORM[id].need.join('、')}`).join('<br>')+'</div></div>';
+ h+='<div class="small" style="margin-top:4px">'+(seen<B.order.length?`你按的時候爐裡已落 ${seen} 格；虛線格是揭曉後才補上的。<br>`:'')+B.F.formulas.map(id=>`${FORM[id].n}${RO_B(id)}：${FORM[id].need.join('、')}（${FORM[id].need.length} 味）${yinOf(id).length?'<br>　'+yinTxt(id)+(id===t?'（淺綠格）':'')+'；本關取方書煎法對照，雙解散另列引子（L3 教學整理），不是分家線索':''}`).join('<br>')+(B.F.formulas.some(x=>yinOf(x).length)?'<br>臺灣中藥典第四版基準方 109 方表另註傳統製劑不加生薑、蔥白'+lchip('L1')+'；市售品要逐張讀證載。':'')+'</div></div>';   // G-fix2 必改 2：引子口徑標 L3，保留藥典例外與市售逐證界線
  $('bExplain').innerHTML=h}
 function bMatchEnd(win,why){B.over=true;clearTimers();show('bres');showChar(true);
  const stars=!win?0:(B.hearts===3&&B.early===0?3:B.hearts>=2?2:1);
